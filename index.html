@@ -249,6 +249,65 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .upsell{margin:12px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;}
 .upsell button{flex:none;background:var(--cy);color:#001418;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.8rem;}
 .tot.save{color:var(--ok);}
+/* cinta de anuncios */
+.cinta{background:linear-gradient(90deg,var(--cy2),var(--cy));color:#001418;overflow:hidden;height:34px;display:flex;align-items:center;font-size:.82rem;font-weight:600;white-space:nowrap;}
+.cinta-track{display:flex;width:max-content;animation:cinta var(--dur,30s) linear infinite;}
+.cinta-track > div{display:flex;}
+.cinta-track span{padding:0 28px;position:relative;}
+.cinta-track span::after{content:"•";position:absolute;right:-4px;opacity:.5;}
+.cinta:hover .cinta-track{animation-play-state:paused;}
+@keyframes cinta{to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){.cinta{overflow-x:auto;}.cinta-track{animation:none !important;}}
+/* urgencia */
+.urg-mini{font-size:.72rem;color:var(--ok);font-weight:600;}
+.urg{display:flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cy);}
+.urg::before,.urg::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--cy2));}
+.urg::after{background:linear-gradient(90deg,var(--cy2),transparent);}
+.urg span{text-align:center;}
+/* selector de ofertas */
+.ofertas{display:flex;flex-direction:column;gap:12px;}
+.oferta{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;}
+.oferta:hover{border-color:var(--cy2);}
+.oferta.on{border-color:var(--cy);background:rgba(45,226,238,.07);box-shadow:0 0 0 3px rgba(45,226,238,.12);}
+.oferta .tag{position:absolute;top:-10px;right:14px;background:var(--cy);color:#001418;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:6px;}
+.ofimg{display:flex;}
+.ofimg img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--card);border:1px solid var(--line);}
+.ofimg.dos img + img{margin-left:-14px;}
+.ofimg img.espejo{transform:scaleX(-1);}
+.oftxt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.oftxt b{font-family:'Sora',system-ui,sans-serif;font-size:.98rem;}
+.oftxt em{font-style:normal;background:var(--cy);color:#001418;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;}
+.oftxt small{color:var(--ok);font-size:.74rem;}
+.ofpre{display:flex;flex-direction:column;align-items:flex-end;}
+.ofpre strong{font-family:'Sora',system-ui,sans-serif;font-size:1.02rem;}
+.ofpre s{color:var(--muted);font-size:.76rem;}
+/* sellos */
+.sellos{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--ok);}
+.sellos.cart{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:10px;font-size:.74rem;}
+/* picker */
+.picker{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(400px,calc(100% - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;z-index:43;padding:16px;opacity:0;pointer-events:none;transition:.2s;}
+.picker.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
+.pk-head{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;}
+.pk-head img{width:52px;height:52px;border-radius:10px;object-fit:cover;}
+.pk-head b{display:block;font-size:.95rem;}
+.pk-head small{color:var(--muted);}
+.pk-q{margin:14px 0 8px;font-weight:600;font-size:.9rem;}
+.pk-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pk-ops .opt{padding:12px;}
+.pk-par{width:100%;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.pk-par small{font-weight:500;opacity:.8;}
+.pk-urg{text-align:center;font-size:.76rem;color:var(--ok);margin-top:10px;}
+@media (max-width:780px){.picker{top:auto;bottom:0;left:0;width:100%;transform:translateY(30px);border-radius:18px 18px 0 0;padding-bottom:22px;}.picker.on{transform:none;}}
+/* formulario del carrito */
+.fhead{font-family:'Sora',system-ui,sans-serif;font-size:.95rem;margin:16px 0 2px;}
+.field .opc{color:var(--muted);font-weight:400;}
+.field select:disabled{opacity:.5;}
+.field .err,.field input.err,.field select.err{border-color:var(--bad) !important;box-shadow:0 0 0 3px rgba(255,107,107,.15);}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.9rem;cursor:pointer;}
+.check input{width:20px;height:20px;accent-color:var(--cy);}
+.tl{font-size:.7rem;color:var(--muted);font-weight:400;}
+.wa-btn svg{width:20px;height:20px;fill:currentColor;}
+
 .sec{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;}
 .sec h4,.uso h4{font-family:'Sora',system-ui,sans-serif;font-size:.98rem;margin-bottom:10px;}
 .ideal{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -313,6 +372,8 @@ footer.site a{color:var(--cy);text-decoration:none;}
     </button>
   </div>
 </div>
+
+<div class="cinta" aria-label="Novedades de Nex Vital"><div class="cinta-track" id="cintaTrack"></div></div>
 
 <a class="banner" id="banner" href="#catalogo" aria-label="Envío gratis a todo Paraguay por tiempo limitado. Ver productos">
   <picture>
@@ -410,6 +471,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
 </aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-label="Elegir opción"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -464,6 +526,7 @@ const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").
 const urlSlug = s => slug(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("on"),2800); }
 function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const WA_PATH = '<path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.1-1.55A9.93 9.93 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.34-2 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.4c.26-.3.57-.37.76-.37h.55c.18 0 .42-.07.65.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/>';
 const waLink = txt => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(txt)}`;
 
 /* Acepta: nombre de archivo del repo (rodillera-1.jpg), link https directo o link de Google Drive */
@@ -567,7 +630,7 @@ const tope = (p, op) => { const s = stockOp(p, op); return s === null ? CONFIG.M
 const descuento = p => p.promo ? Math.round((1 - p.promo/p.precio)*100) : 0;
 const tieneCombo = p => p.combo > 0 && p.combo < final(p) * 2 && (!p.opciones.length || p.opciones.length >= 2);
 const ahorroCombo = p => tieneCombo(p) ? final(p) * 2 - p.combo : 0;
-const pctCombo = p => tieneCombo(p) ? Math.round(ahorroCombo(p) / (final(p) * 2) * 100) : 0;
+const pctCombo = p => tieneCombo(p) ? Math.round((1 - p.combo / (p.precio * 2)) * 100) : 0;   // frente al precio original
 const textoCombo = p => p.comboTexto || (p.opciones.length ? `1 de cada ${p.opTitulo.toLowerCase()}` : "2 unidades");
 const opDisponibles = p => p.opciones.filter(o => o.stock === null || o.stock > 0);
 /* cantidad de combos armables: sin opciones, de a 2; con opciones, 2 opciones distintas por combo */
@@ -610,11 +673,12 @@ function cardHTML(p){
     if(tieneCombo(p)) b.push(`<span class="badge star">Combo par</span>`);
     if(pocas(p)) b.push(`<span class="badge low">¡Últimas unidades!</span>`);
   }
-  const btn = agotado(p) ? "Sin stock" : (p.opciones.length ? `Elegir ${esc(p.opTitulo.toLowerCase())}` : "Agregar al carrito");
+  const btn = agotado(p) ? "Sin stock" : "Agregar al carrito";
   return `<article class="card" data-id="${esc(p.id)}">
     <div class="ph">${imgTag(p.fotos[0], p.nombre, true)}<div class="badges">${b.join("")}</div></div>
     <div class="info"><span class="cat">${esc(p.categoria)}</span><h3>${esc(p.nombre)}</h3>
       <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}${tieneCombo(p) ? `<span class="combo-tag">Par: ${gs(p.combo)}</span>` : ""}</div>
+      <span class="urg-mini">🚚 Envío gratis · por tiempo limitado</span>
       <button class="add" data-add="${esc(p.id)}" ${agotado(p)?"disabled":""}>${btn}</button></div>
   </article>`;
 }
@@ -706,7 +770,7 @@ function render(){
 const ahorroPct = p => Math.max(descuento(p), pctCombo(p));
 function clicEnTarjeta(e){
   const add = e.target.closest("[data-add]");
-  if(add){ e.stopPropagation(); const p = find(add.dataset.add); if(p && p.opciones.length) abrirFicha(p.id); else agregar(add.dataset.add, 1, ""); return; }
+  if(add){ e.stopPropagation(); const p = find(add.dataset.add); if(p && p.opciones.length) abrirPicker(p); else agregar(add.dataset.add, 1, ""); return; }
   const c = e.target.closest(".card"); if(c) abrirFicha(c.dataset.id);
 }
 ["grid","railOfertas","railDestacados"].forEach(id => $(id).addEventListener("click", clicEnTarjeta));
@@ -727,28 +791,44 @@ function datosEstructurados(){
 let fichaAbierta = null, fichaConHistorial = false;
 const linkProducto = p => location.origin + location.pathname + "#p/" + p.id;
 
-let SEL = "";
+let SEL = "", OFERTA = "1";
+/* tarjeta de oferta (selector "Llevá 1" / "Llevá el par") */
+function ofertaHTML(p, tipo, sel){
+  const foto = p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`;
+  const par = tipo === "par";
+  const precio = par ? p.combo : final(p);
+  const tachado = par ? (p.promo ? p.precio * 2 : final(p) * 2) : (p.promo ? p.precio : 0);
+  const pct = tachado ? Math.round((1 - precio / tachado) * 100) : 0;
+  const titulo = par ? "Llevá el par" : "Llevá 1";
+  const sub = par ? `${esc(textoCombo(p))} · Envío gratis` : "Envío gratis";
+  return `<button class="oferta ${sel ? "on" : ""}" data-of="${tipo}" type="button">
+    ${par ? `<span class="tag">Más conveniente</span>` : ""}
+    <span class="ofimg ${par ? "dos" : ""}">${foto}${par ? foto.replace("<img ", '<img class="espejo" ') : ""}</span>
+    <span class="oftxt"><b>${titulo}</b>${pct > 0 ? ` <em>Ahorrá ${pct}%</em>` : ""}<small>${sub}</small></span>
+    <span class="ofpre"><strong>${gs(precio)}</strong>${tachado > precio ? `<s>${gs(tachado)}</s>` : ""}</span>
+  </button>`;
+}
 function abrirFicha(id, desdeLink){
   const p = find(id); if(!p) return;
   const ag = agotado(p), conOp = p.opciones.length > 0;
   const disp = opDisponibles(p);
+  const comboOK = tieneCombo(p) && !ag && (!conOp || disp.length >= 2);
+  OFERTA = comboOK ? "par" : "1";
   SEL = conOp && disp.length === 1 && p.opciones.length === 1 ? disp[0].nombre : "";
   const fotos = p.fotos.length ? p.fotos : [""];
   const opsHTML = conOp ? `<div class="opts" id="mOpts"><span>Elegí ${esc(p.opTitulo.toLowerCase())}:</span><div class="row">${p.opciones.map(o => {
       const sin = o.stock !== null && o.stock <= 0;
       return `<button class="opt ${o.nombre===SEL?"on":""}" data-op="${esc(o.nombre)}" ${sin?"disabled":""}>${esc(o.nombre)}${sin?" · agotado":""}</button>`; }).join("")}</div></div>` : "";
-  const comboOK = tieneCombo(p) && !ag && (!conOp || disp.length >= 2);
-  const comboHTML = tieneCombo(p) ? `<div class="combo"><div><b>Combo par: ${gs(p.combo)}</b><span>${esc(textoCombo(p))} · <em>ahorrás ${gs(ahorroCombo(p))}</em></span></div>
-      ${comboOK ? `<button class="btn btn-pri" id="mCombo">Llevar el par</button>` : `<span>Combo sin stock por ahora</span>`}</div>` : "";
   const sec = (t, html) => `<div class="sec"><h4>${t}</h4>${html}</div>`;
-  const benHTML = p.beneficios.length ? sec("Beneficios", `<ul class="feats">${p.beneficios.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`) : "";
+  const lista = arr => `<ul class="feats">${arr.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
+  const benHTML = p.beneficios.length ? sec("Beneficios", lista(p.beneficios)) : "";
   const idealHTML = p.idealPara.length ? sec("¿Para quién es?", `<div class="ideal">${p.idealPara.map(t => {
       const m = t.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*(.*)$/u), ico = m ? m[1] : "✔️", txt = m ? m[2] : t;
       const k = txt.match(/^([^:]{2,40}):\s*(.+)$/);
       return `<div><i>${esc(ico)}</i><span>${k ? `<b>${esc(k[1])}</b>${esc(k[2])}` : esc(txt)}</span></div>`; }).join("")}</div>`) : "";
-  const notaHTML = p.nota ? `<p class="aviso">ⓘ ${esc(p.nota)}</p>` : "";
-  const featsHTML = p.caracteristicas.length ? sec("Características", `<ul class="feats">${p.caracteristicas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`) : "";
+  const featsHTML = p.caracteristicas.length ? sec("Características", lista(p.caracteristicas)) : "";
   const usoHTML = p.uso.length ? `<div class="uso sec"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
+  const notaHTML = p.nota ? `<p class="aviso">ⓘ ${esc(p.nota)}</p>` : "";
   $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
     <div class="grid2">
       <div class="gal">
@@ -757,18 +837,15 @@ function abrirFicha(id, desdeLink){
       </div>
       <div class="mtxt"><span class="cat" style="color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;">${esc(p.categoria)}</span>
         <h2>${esc(p.nombre)}</h2>
-        <div class="price"><strong style="font-size:1.4rem">${gs(final(p))}</strong>${p.promo?`<s>${gs(p.precio)}</s> <span class="badge" style="position:static">-${descuento(p)}%</span>`:""}${conOp?` <span class="stockline">por unidad</span>`:""}</div>
-        <div class="stockline" id="mStock"></div>
         <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
-        ${opsHTML}
+        <div class="urg"><span>🚚 Envío gratis a todo Paraguay · por tiempo limitado</span></div>
+        <div class="ofertas" id="mOfertas">${ofertaHTML(p, "1", OFERTA === "1")}${tieneCombo(p) ? ofertaHTML(p, "par", OFERTA === "par") : ""}</div>
+        ${tieneCombo(p) && !comboOK ? `<div class="stockline low">El par no está disponible por ahora: falta stock de un lado.</div>` : ""}
+        <div id="mOptsWrap" class="${OFERTA === "1" ? "" : "hidden"}">${opsHTML}</div>
+        <div class="stockline" id="mStock"></div>
         <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
-        ${comboHTML}
-        <div class="note">🚚 Envío gratis a todo Paraguay por tiempo limitado · 💵 Pagás al recibir en Asunción y Central</div>
-        ${benHTML}
-        ${idealHTML}
-        ${featsHTML}
-        ${usoHTML}
-        ${notaHTML}
+        <div class="sellos"><span>✓ Compra segura: confirmás tu pedido por WhatsApp antes de pagar</span><span>✓ En Asunción y Central pagás al recibir</span></div>
+        ${benHTML}${idealHTML}${featsHTML}${usoHTML}${notaHTML}
         <div class="mbtns">
           <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
           <button class="btn btn-sec" id="mShare">↗ Compartir</button>
@@ -777,21 +854,24 @@ function abrirFicha(id, desdeLink){
     </div>`;
   $("modal").classList.add("on"); $("overlay").classList.add("on"); $("modal").scrollTop = 0;
   const pintarStock = () => {
-    const el = $("mStock"); let s, txt = "";
+    const el = $("mStock"); let txt = "";
     if(ag) txt = "Sin stock por ahora";
-    else if(conOp && !SEL) txt = "";
-    else { s = stockOp(p, SEL); txt = s === null ? "" : (s <= 0 ? "Sin stock" : (s <= CONFIG.POCAS_UNIDADES ? `¡Quedan solo ${s} unidades${conOp ? " (" + SEL + ")" : ""}!` : "Disponible")); }
-    el.textContent = txt; el.classList.toggle("low", !!txt && txt !== "Disponible"); el.classList.toggle("hidden", !txt);
+    else if(OFERTA === "1" && (!conOp || SEL)){ const s = stockOp(p, SEL); if(s !== null) txt = s <= 0 ? "Sin stock" : (s <= CONFIG.POCAS_UNIDADES ? `¡Quedan solo ${s} unidades${conOp ? " (" + SEL + ")" : ""}!` : ""); }
+    el.textContent = txt; el.classList.toggle("low", !!txt); el.classList.toggle("hidden", !txt);
   };
   pintarStock();
   $("mClose").onclick = cerrarTodo;
+  $("mOfertas").onclick = e => { const b = e.target.closest("[data-of]"); if(!b) return;
+    if(b.dataset.of === "par" && !comboOK){ toast("El par no está disponible por ahora."); return; }
+    OFERTA = b.dataset.of; $("mOfertas").querySelectorAll(".oferta").forEach(x => x.classList.toggle("on", x === b));
+    $("mOptsWrap").classList.toggle("hidden", OFERTA !== "1"); pintarStock(); };
   if(conOp) $("mOpts").onclick = e => { const b = e.target.closest("[data-op]"); if(!b || b.disabled) return; SEL = b.dataset.op;
     $("mOpts").classList.remove("need"); $("mOpts").querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); pintarStock(); };
   if(!ag) $("mAdd").onclick = () => {
+    if(OFERTA === "par"){ agregarCombo(p); return; }
     if(conOp && !SEL){ const o = $("mOpts"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); o.scrollIntoView({block:"center", behavior:"smooth"}); toast(`Elegí ${p.opTitulo.toLowerCase()} antes de agregar.`); return; }
     agregar(id, 1, conOp ? SEL : "");
   };
-  if(comboOK) $("mCombo").onclick = () => agregarCombo(p);
   $("mShare").onclick = () => compartir(p);
   const track = $("gTrack"), thumbs = $("gThumbs");
   if(thumbs){
@@ -804,6 +884,28 @@ function abrirFicha(id, desdeLink){
   else if(!desdeLink) fichaConHistorial = false;
   document.title = p.nombre + " | Nex Vital";
 }
+
+/* selector rápido de opción desde la tarjeta del catálogo */
+function abrirPicker(p){
+  const disp = opDisponibles(p), comboOK = tieneCombo(p) && disp.length >= 2;
+  const foto = p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`;
+  $("picker").innerHTML = `<div class="pk-head">${foto}<div><b>${esc(p.nombre)}</b><small>${gs(final(p))} c/u${p.promo ? ` · <s>${gs(p.precio)}</s>` : ""}</small></div><button class="x" data-pk-close aria-label="Cerrar">×</button></div>
+    <p class="pk-q">¿Qué ${esc(p.opTitulo.toLowerCase())} querés?</p>
+    <div class="pk-ops">${p.opciones.map(o => { const sin = o.stock !== null && o.stock <= 0;
+      return `<button class="opt" data-pk-op="${esc(o.nombre)}" ${sin ? "disabled" : ""}>${esc(o.nombre)}${sin ? " · agotado" : ""}</button>`; }).join("")}</div>
+    ${comboOK ? `<button class="btn btn-pri pk-par" data-pk-par>Llevá el par · ${gs(p.combo)} <small>Ahorrás ${gs(ahorroCombo(p))}</small></button>` : ""}
+    <p class="pk-urg">🚚 Envío gratis a todo Paraguay · por tiempo limitado</p>`;
+  $("picker").dataset.id = p.id;
+  $("picker").classList.add("on"); $("overlay").classList.add("on");
+}
+function cerrarPicker(){ $("picker").classList.remove("on"); if(!$("drawer").classList.contains("on") && !fichaAbierta) $("overlay").classList.remove("on"); }
+$("picker").addEventListener("click", e => {
+  const p = find($("picker").dataset.id); if(!p) return;
+  if(e.target.closest("[data-pk-close]")){ cerrarPicker(); return; }
+  const op = e.target.closest("[data-pk-op]");
+  if(op && !op.disabled){ $("picker").classList.remove("on"); agregar(p.id, 1, op.dataset.pkOp); return; }
+  if(e.target.closest("[data-pk-par]")){ $("picker").classList.remove("on"); agregarCombo(p); }
+});
 function compartir(p){
   const url = linkProducto(p), txt = `Mirá este producto de Nex Vital: ${p.nombre} – ${gs(final(p))}`;
   if(navigator.share){ navigator.share({title: p.nombre, text: txt, url}).catch(() => {}); return; }
@@ -896,11 +998,17 @@ function sugerenciaCombo(info){
 }
 
 const ZONAS = {
-  central: { nombre: "Asunción o Central", envio: "Gratis", pagos: ["Efectivo al recibir", "Transferencia"], nota: "Delivery gratis (promo por tiempo limitado). Pagás al recibir. Coordinamos horario y dirección por WhatsApp." },
-  interior: { nombre: "Interior del país", envio: "Gratis", pagos: ["Transferencia", "Giro", "Depósito"], nota: "Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp." }
+  central: { pagos: ["Efectivo al recibir", "Transferencia"], nota: "Delivery gratis (promo por tiempo limitado). Pagás al recibir. Coordinamos horario y dirección por WhatsApp." },
+  interior: { pagos: ["Transferencia", "Giro", "Depósito"], nota: "Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp." }
 };
-let ZONA = store("nv_zona") || "", PAGO = "", NOMBRE = store("nv_nombre") || "", CIUDAD = store("nv_ciudad") || "";
-if(!ZONAS[ZONA]) ZONA = "";
+/* departamentos y ciudades (distritos) de Paraguay: 17 departamentos + Asunción, 263 distritos */
+const DEPTOS = {"Asunción":["Asunción"],"Central":["Areguá","Capiatá","Fernando de la Mora","Guarambaré","Itá","Itauguá","Julián Augusto Saldívar","Lambaré","Limpio","Luque","Mariano Roque Alonso","Nueva Italia","Ñemby","San Antonio","San Lorenzo","Villa Elisa","Villeta","Ypacaraí","Ypané"],"Alto Paraguay":["Bahía Negra","Capitán Carmelo Peralta","Fuerte Olimpo","Puerto Casado"],"Alto Paraná":["Ciudad del Este","Doctor Juan León Mallorquín","Doctor Raúl Peña","Domingo Martínez de Irala","Hernandarias","Iruña","Itakyry","Juan Emiliano O'Leary","Los Cedrales","Mbaracayú","Minga Guazú","Minga Porá","Naranjal","Ñacunday","Presidente Franco","San Alberto","San Cristóbal","Santa Fe del Paraná","Santa Rita","Santa Rosa del Monday","Tavapy","Yguazú"],"Amambay":["Bella Vista Norte","Capitán Bado","Cerro Corá","Karapaí","Pedro Juan Caballero","Zanja Pytá"],"Boquerón":["Boquerón","Filadelfia","Loma Plata","Mariscal José Félix Estigarribia"],"Caaguazú":["Caaguazú","Carayaó","Coronel Oviedo","Doctor Cecilio Báez","Doctor Juan Eulogio Estigarribia","Doctor Juan Manuel Frutos","José Domingo Ocampos","La Pastora","Mariscal Francisco Solano López","Nueva Londres","Nueva Toledo","Raúl Arsenio Oviedo","Regimiento de Infantería Tres Corrales","Repatriación","San Joaquín","San José de los Arroyos","Santa Rosa del Mbutuy","Simón Bolívar","Tembiaporá","Tres de Febrero","Vaquería","Yhú"],"Caazapá":["Abaí","Buena Vista","Caazapá","Doctor Moisés Santiago Bertoni","Fulgencio Yegros","General Higinio Morínigo","Maciel","San Juan Nepomuceno","Tavaí","Tres de Mayo","Yuty"],"Canindeyú":["Corpus Christi","Curuguaty","General Francisco Caballero Álvarez","Itanará","Katueté","La Paloma del Espíritu Santo","Laurel","Maracaná","Nueva Esperanza","Puerto Adela","Salto del Guairá","Villa Ygatimí","Yasy Cañy","Yby Pytá","Ybyrarobaná","Ypejhú"],"Concepción":["Arroyito","Azotey","Belén","Concepción","Horqueta","Itacuá","Loreto","Paso Barreto","Paso Horqueta","San Alfredo","San Carlos del Apa","San Lázaro","Sargento José Félix López","Yby Yaú"],"Cordillera":["Altos","Arroyos y Esteros","Atyrá","Caacupé","Caraguatay","Emboscada","Eusebio Ayala","Isla Pucú","Itacurubí de la Cordillera","Juan de Mena","Loma Grande","Mbocayaty del Yhaguy","Nueva Colombia","Piribebuy","Primero de Marzo","San Bernardino","San José Obrero","Santa Elena","Tobatí","Valenzuela"],"Guairá":["Borja","Capitán Mauricio José Troche","Coronel Martínez","Doctor Botrell","Félix Pérez Cardozo","General Eugenio Alejandrino Garay","Independencia","Itapé","Iturbe","José A. Fassardi","Mbocayaty del Guairá","Natalicio Talavera","Ñumí","Paso Yobái","San Salvador","Tebicuary","Villarrica","Yataity del Guairá"],"Itapúa":["Alto Verá","Bella Vista","Cambyretá","Capitán Meza","Capitán Miranda","Carlos Antonio López","Carmen del Paraná","Coronel José Félix Bogado","Edelira","Encarnación","Fram","General Artigas","General Delgado","Hohenau","Itapúa Poty","Jesús de Tavarangüé","José Leandro Oviedo","La Paz","Mayor Julio Dionisio Otaño","Natalio","Nueva Alborada","Obligado","Pirapó","San Cosme y Damián","San Juan del Paraná","San Pedro del Paraná","San Rafael del Paraná","Tomás Romero Pereira","Trinidad","Yatytay"],"Misiones":["Ayolas","San Ignacio Guazú","San Juan Bautista","San Miguel","San Patricio","Santa María de Fe","Santa Rosa de Lima","Santiago","Villa Florida","Yabebyry"],"Ñeembucú":["Alberdi","Cerrito","Desmochados","General José Eduvigis Díaz","Guazú Cuá","Humaitá","Isla Umbú","Laureles","Mayor José Martínez","Paso de Patria","Pilar","San Juan Bautista de Ñeembucú","Tacuaras","Villa Franca","Villa Oliva","Villalbín"],"Paraguarí":["Acahay","Caapucú","Carapeguá","Escobar","General Bernardino Caballero","La Colmena","María Antonia","Mbuyapey","Paraguarí","Pirayú","Quiindy","Quyquyhó","San Roque González de Santa Cruz","Sapucai","Tebicuarymí","Yaguarón","Ybycuí","Ybytymí"],"Presidente Hayes":["Benjamín Aceval","Campo Aceval","General José María Bruguez","José Falcón","Nanawa","Nueva Asunción","Puerto Pinasco","Teniente Esteban Martínez","Teniente Primero Manuel Irala Fernández","Villa Hayes"],"San Pedro":["Antequera","Capiibary","Choré","General Elizardo Aquino","General Isidoro Resquín","Guayaibí","Itacurubí del Rosario","Liberación","Lima","Nueva Germania","San José del Rosario","San Estanislao","San Pablo","San Pedro de Ycuamandiyú","San Vicente Pancholo","Santa Rosa del Aguaray","Tacuatí","Unión","Veinticinco de Diciembre","Villa del Rosario","Yataity del Norte","Yrybucuá"]};
+const zonaDe = d => (d === "Asunción" || d === "Central") ? "central" : (DEPTOS[d] ? "interior" : "");
+const FORM = Object.assign({nombre:"", depto:"", ciudad:"", dir:"", pago:"", factura:false, ruc:"", razon:""}, store("nv_form") || {});
+if(!DEPTOS[FORM.depto]){ FORM.depto = ""; FORM.ciudad = ""; }
+if(FORM.ciudad && !DEPTOS[FORM.depto].includes(FORM.ciudad)) FORM.ciudad = "";
+const guardarForm = () => store("nv_form", FORM);
+const rucOK = v => /^\d{3,9}(-\d)?$/.test(String(v).replace(/[.\s]/g, ""));
 
 function renderCart(){
   const n = CART.reduce((s, c) => s + c.cantidad, 0);
@@ -915,19 +1023,28 @@ function renderCart(){
         <div><span class="qty"><button data-m ${a} aria-label="Menos">−</button><span>${ci.cantidad}</span><button data-p ${a} aria-label="Más">+</button></span> <button class="rm" data-r ${a}>Quitar</button></div></div>
       <strong>${gs(final(p) * ci.cantidad)}</strong></div>`; }).join("")
     + (sug ? `<div class="note upsell"><span>💡 ${esc(sug.txt)}</span><button data-up="${esc(sug.p.id)}" data-op="${esc(sug.op)}">Agregar</button></div>` : "");
-  const z = ZONAS[ZONA];
-  if(z && !z.pagos.includes(PAGO)) PAGO = z.pagos[0];
+  const zona = zonaDe(FORM.depto), z = ZONAS[zona];
+  if(z && !z.pagos.includes(FORM.pago)) FORM.pago = z.pagos[0];
+  const ciudades = FORM.depto ? DEPTOS[FORM.depto] : [];
   foot.innerHTML = `
     <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(info.bruto)}</span></div>
     ${info.combos.map(c => `<div class="tot save"><span>Combo par${c.k > 1 ? " x" + c.k : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
-    <div class="tot save"><span>Envío</span><span id="envioTxt">Gratis</span></div>
+    <div class="tot save"><span>Envío <small class="tl">por tiempo limitado</small></span><span id="envioTxt">Gratis</span></div>
     <div class="tot big"><span>Total</span><span>${gs(info.total)}</span></div>
-    <label class="field">Tu nombre<input id="fNombre" value="${esc(NOMBRE)}" placeholder="Nombre y apellido" autocomplete="name"></label>
-    <label class="field">¿Dónde recibís el pedido?<select id="fZona"><option value="">Elegí tu zona</option><option value="central" ${ZONA==="central"?"selected":""}>Asunción o Central</option><option value="interior" ${ZONA==="interior"?"selected":""}>Interior del país</option></select></label>
-    <label class="field ${z?"":"hidden"}" id="rowCiudad">Ciudad o barrio<input id="fCiudad" value="${esc(CIUDAD)}" placeholder="Ej: Luque, Barrio Sajonia..."></label>
-    <label class="field ${z?"":"hidden"}" id="rowPago">Forma de pago<select id="fPago">${z ? z.pagos.map(x => `<option ${x===PAGO?"selected":""}>${x}</option>`).join("") : ""}</select></label>
-    <div class="note ${ZONA==="interior"?"warn":""} ${z?"":"hidden"}" id="zNote">${z ? esc(z.nota) : ""}</div>
-    <button class="btn wa-btn" id="pedir" ${z?"":"disabled"}>Enviar pedido por WhatsApp</button>`;
+    <h4 class="fhead">Tus datos para el envío</h4>
+    <label class="field">Nombre y apellido *<input id="fNombre" value="${esc(FORM.nombre)}" placeholder="Ej: Juan Pérez" autocomplete="name"></label>
+    <label class="field">Departamento *<select id="fDepto"><option value="">Elegí tu departamento</option>${Object.keys(DEPTOS).map(d => `<option ${d===FORM.depto?"selected":""}>${esc(d)}</option>`).join("")}</select></label>
+    <label class="field">Ciudad *<select id="fCiudad" ${FORM.depto ? "" : "disabled"}><option value="">${FORM.depto ? "Elegí tu ciudad" : "Primero elegí el departamento"}</option>${ciudades.map(c => `<option ${c===FORM.ciudad?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    <label class="field">Barrio o dirección <span class="opc">(opcional)</span><input id="fDir" value="${esc(FORM.dir)}" placeholder="Ej: Barrio San Vicente, cerca de la iglesia" autocomplete="street-address"></label>
+    <label class="field ${z ? "" : "hidden"}">Forma de pago *<select id="fPago">${z ? z.pagos.map(x => `<option ${x===FORM.pago?"selected":""}>${x}</option>`).join("") : ""}</select></label>
+    <div class="note ${zona==="interior"?"warn":""} ${z ? "" : "hidden"}">${z ? esc(z.nota) : ""}</div>
+    <label class="check"><input type="checkbox" id="fFactura" ${FORM.factura ? "checked" : ""}> Quiero factura</label>
+    <div id="rowFactura" class="${FORM.factura ? "" : "hidden"}">
+      <label class="field">RUC o cédula *<input id="fRuc" value="${esc(FORM.ruc)}" placeholder="Ej: 1234567-8" inputmode="numeric" autocomplete="off"></label>
+      <label class="field">Nombre o razón social *<input id="fRazon" value="${esc(FORM.razon)}" placeholder="Como debe salir en la factura" autocomplete="organization"></label>
+    </div>
+    <button class="btn wa-btn" id="pedir"><svg viewBox="0 0 24 24" aria-hidden="true">${WA_PATH}</svg> Hacer pedido por WhatsApp</button>
+    <div class="sellos cart"><span>✓ Compra segura</span><span>✓ Envío gratis</span><span>✓ En Asunción y Central pagás al recibir</span></div>`;
 }
 $("cartBody").addEventListener("click", e => {
   const up = e.target.closest("[data-up]");
@@ -937,26 +1054,41 @@ $("cartBody").addEventListener("click", e => {
   if(b.hasAttribute("data-m")) cambiar(id, op, -1); else if(b.hasAttribute("data-p")) cambiar(id, op, 1); else quitar(id, op);
 });
 $("cartFoot").addEventListener("input", e => {
-  if(e.target.id === "fNombre"){ NOMBRE = e.target.value; store("nv_nombre", NOMBRE); }
-  if(e.target.id === "fCiudad"){ CIUDAD = e.target.value; store("nv_ciudad", CIUDAD); }
+  const t = e.target, map = {fNombre:"nombre", fDir:"dir", fRuc:"ruc", fRazon:"razon"};
+  if(map[t.id]){ FORM[map[t.id]] = t.value; t.classList.remove("err"); guardarForm(); }
 });
 $("cartFoot").addEventListener("change", e => {
-  if(e.target.id === "fZona"){ ZONA = e.target.value; store("nv_zona", ZONA); PAGO = ""; renderCart(); }
-  if(e.target.id === "fPago"){ PAGO = e.target.value; }
+  const t = e.target;
+  if(t.id === "fDepto"){ FORM.depto = t.value; FORM.ciudad = ""; FORM.pago = ""; guardarForm(); renderCart(); const c = $("fCiudad"); if(c && !c.disabled) c.focus(); }
+  if(t.id === "fCiudad"){ FORM.ciudad = t.value; t.classList.remove("err"); guardarForm(); }
+  if(t.id === "fPago"){ FORM.pago = t.value; guardarForm(); }
+  if(t.id === "fFactura"){ FORM.factura = t.checked; guardarForm(); $("rowFactura").classList.toggle("hidden", !t.checked); if(t.checked) $("fRuc").focus(); }
 });
 $("cartFoot").addEventListener("click", e => {
   if(!e.target.closest("#pedir")) return;
-  const z = ZONAS[ZONA]; if(!z){ toast("Elegí tu zona de entrega."); return; }
-  if(!NOMBRE.trim()){ toast("Escribí tu nombre para el pedido."); $("fNombre").focus(); return; }
-  const info = calcular();
+  const faltan = [], marcar = id => { const el = $(id); if(el) el.classList.add("err"); };
+  if(!FORM.nombre.trim()){ faltan.push("tu nombre"); marcar("fNombre"); }
+  if(!FORM.depto){ faltan.push("el departamento"); marcar("fDepto"); }
+  if(!FORM.ciudad){ faltan.push("la ciudad"); marcar("fCiudad"); }
+  if(FORM.factura){
+    if(!rucOK(FORM.ruc)){ faltan.push("un RUC o cédula válido"); marcar("fRuc"); }
+    if(!FORM.razon.trim()){ faltan.push("el nombre o razón social"); marcar("fRazon"); }
+  }
+  if(faltan.length){ toast("Completá " + faltan.join(", ") + "."); const p = $("cartFoot").querySelector(".err"); if(p) p.focus(); return; }
+  const zona = zonaDe(FORM.depto), z = ZONAS[zona], info = calcular();
   const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre}${ci.op ? ` (${p.opTitulo}: ${ci.op})` : ""} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
   const combos = info.combos.map(c => `Combo par${c.k > 1 ? " x" + c.k : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
-  const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "", `*Total productos: ${gs(info.total)}*`,
-    `Entrega: ${z.nombre} (envío gratis)`, `Pago: ${PAGO || z.pagos[0]}`, `Nombre: ${NOMBRE.trim()}`, CIUDAD.trim() ? `Ciudad/barrio: ${CIUDAD.trim()}` : "", "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "")).join("\n");
+  const ciudad = FORM.depto === "Asunción" ? "Asunción" : `${FORM.ciudad} (${FORM.depto})`;
+  const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "",
+    `*Total: ${gs(info.total)}* · Envío gratis`, "",
+    `Nombre: ${FORM.nombre.trim()}`, `Ciudad: ${ciudad}`, FORM.dir.trim() ? `Dirección: ${FORM.dir.trim()}` : "",
+    `Pago: ${FORM.pago || z.pagos[0]}${zona === "interior" ? " (por adelantado)" : ""}`,
+    FORM.factura ? `Factura: Sí · RUC/CI: ${FORM.ruc.replace(/\s/g, "")} · Razón social: ${FORM.razon.trim()}` : "Factura: No",
+    "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "" && i > 0)).join("\n");
   window.open(waLink(msg), "_blank", "noopener");
 });
 function abrirCarrito(){ cerrarFicha(); $("drawer").classList.add("on"); $("overlay").classList.add("on"); }
-function cerrarTodo(){ cerrarFicha(); $("drawer").classList.remove("on"); $("overlay").classList.remove("on"); }
+function cerrarTodo(){ $("picker").classList.remove("on"); cerrarFicha(); $("drawer").classList.remove("on"); $("overlay").classList.remove("on"); }
 $("cartBtn").onclick = abrirCarrito; $("cartClose").onclick = cerrarTodo; $("overlay").onclick = cerrarTodo;
 document.addEventListener("keydown", e => { if(e.key === "Escape") cerrarTodo(); });
 
@@ -979,6 +1111,22 @@ async function cargarFAQ(){
 const waBase = waLink("Hola Nex Vital! Quiero hacer una consulta.");
 ["heroWa","footWa","waFloat"].forEach(id => $(id).href = waBase);
 $("yr").textContent = new Date().getFullYear();
+/* cinta de anuncios: mensajes por defecto o de la pestaña "Anuncios" (columna Mensaje) */
+const ANUNCIOS = ["🚚 Envío gratis a todo Paraguay · por tiempo limitado", "💵 Pagás al recibir en Asunción y Central", "✨ Productos en tendencia para tu bienestar", "💬 Atención personalizada por WhatsApp"];
+function pintarCinta(msgs){
+  const una = msgs.map(m => `<span>${esc(m)}</span>`).join("");
+  $("cintaTrack").innerHTML = `<div>${una}</div><div aria-hidden="true">${una}</div>`;
+  $("cintaTrack").style.setProperty("--dur", Math.max(18, msgs.join(" ").length * 0.32) + "s");
+}
+async function cargarCinta(){
+  pintarCinta(ANUNCIOS);
+  if(!CONFIG.SHEET_ID) return;
+  try{
+    const rows = await leerPestana("Anuncios");
+    const msgs = rows.map(r => String(r.Mensaje || "").trim()).filter(Boolean);
+    if(msgs.length) pintarCinta(msgs);
+  }catch(e){}
+}
 /* portada: si no hay imagen, se muestra la portada de texto */
 function sinPortada(){ const b = $("banner"); if(b) b.classList.add("hidden"); $("hero").classList.remove("hidden"); }
 /* beneficios: en celular pasan solos cada 3 s; se pausa si el usuario los toca */
@@ -994,6 +1142,7 @@ function sinPortada(){ const b = $("banner"); if(b) b.classList.add("hidden"); $
 })();
 cargar();
 cargarFAQ();
+cargarCinta();
 </script>
 </body>
 </html>
