@@ -4,9 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nex Vital | Tienda online en Paraguay</title>
-<meta name="description" content="Nex Vital: productos de salud, bienestar, juguetes y más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo el país.">
+<meta name="description" content="Nex Vital: productos de salud, bienestar, juguetes, ropa y más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo Paraguay.">
 <meta name="theme-color" content="#05090c">
+<link rel="canonical" href="https://nexvital26-maker.github.io/nexvital/">
 <link rel="icon" href="logo.jpg.jpeg">
+<link rel="apple-touch-icon" href="logo.jpg.jpeg">
+
+<!-- Vista previa al compartir el link (WhatsApp, Facebook, Instagram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nex Vital">
+<meta property="og:locale" content="es_PY">
+<meta property="og:title" content="Nex Vital | Tienda online en Paraguay">
+<meta property="og:description" content="Salud, bienestar, juguetes y más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo el país.">
+<meta property="og:url" content="https://nexvital26-maker.github.io/nexvital/">
+<meta property="og:image" content="https://nexvital26-maker.github.io/nexvital/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nexvital26-maker.github.io/nexvital/compartir.jpg">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"OnlineStore","name":"Nex Vital","url":"https://nexvital26-maker.github.io/nexvital/","logo":"https://nexvital26-maker.github.io/nexvital/logo.jpg.jpeg","telephone":"+595994423270","areaServed":"PY","address":{"@type":"PostalAddress","addressCountry":"PY"}}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,6 +62,9 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .cart-btn:hover{border-color:var(--cy2);}
 .cart-btn svg{width:20px;height:20px;stroke:var(--text);fill:none;stroke-width:2;}
 .cart-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:var(--cy);color:#001418;font-size:.72rem;font-weight:700;display:none;place-items:center;padding:0 5px;}
+.navlinks{display:flex;gap:4px;}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.88rem;padding:8px 10px;border-radius:10px;}
+.navlinks a:hover{color:var(--text);background:var(--bg2);}
 
 /* ---- portada ---- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
@@ -60,28 +83,42 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .hero-logo{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 80px -10px var(--glow);}
 .hero-logo img{border-radius:50%;width:100%;height:100%;object-fit:cover;}
 
-.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 16px;}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0;}
 .perk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.84rem;display:flex;gap:10px;align-items:center;}
 .perk b{display:block;font-size:.88rem;}
 .perk span{color:var(--muted);}
 .perk i{font-style:normal;font-size:1.3rem;}
 
-/* ---- catálogo ---- */
+/* ---- secciones ---- */
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:26px 0 14px;}
 .section-head h2{font-size:1.5rem;}
+.section-head h2 small{display:block;font-family:'Inter',system-ui,sans-serif;font-weight:400;font-size:.86rem;color:var(--muted);margin-top:4px;}
 .count{color:var(--muted);font-size:.86rem;}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,220px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;}
+.rail .card{scroll-snap-align:start;}
+
+/* ---- catálogo ---- */
+.toolbar{display:flex;gap:10px;align-items:center;}
+.toolbar .chips{flex:1;min-width:0;}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
 .chips::-webkit-scrollbar{display:none;}
 .chip{flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted);white-space:nowrap;}
 .chip:hover{color:var(--text);border-color:var(--cy2);}
 .chip.on{background:var(--cy);border-color:var(--cy);color:#001418;font-weight:600;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px;padding-bottom:40px;}
+.sortsel{flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--text);font:inherit;font-size:.86rem;outline:none;margin-bottom:6px;}
+.sortsel:focus{border-color:var(--cy2);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px;padding-bottom:20px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer;}
 .card:hover{border-color:var(--cy2);transform:translateY(-3px);box-shadow:0 14px 34px -16px var(--glow);}
 .card .ph{position:relative;aspect-ratio:1;background:var(--bg2);}
 .card .ph img{width:100%;height:100%;object-fit:cover;}
-.badge{position:absolute;top:10px;left:10px;background:var(--cy);color:#001418;font-weight:700;font-size:.72rem;padding:4px 9px;border-radius:999px;}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;}
+.noimg img{width:38%;height:auto !important;opacity:.35;border-radius:50%;}
+.badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;}
+.badge{background:var(--cy);color:#001418;font-weight:700;font-size:.72rem;padding:4px 9px;border-radius:999px;}
 .badge.out{background:#3a464c;color:#dfe9ec;}
+.badge.low{background:var(--warn);color:#2a1700;}
+.badge.star{background:#10242b;color:var(--cy);border:1px solid var(--cy2);}
 .card .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}
 .card .cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cy);}
 .card h3{font-size:.98rem;font-weight:700;}
@@ -92,7 +129,23 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .card .add:hover:not(:disabled){background:var(--cy);color:#001418;}
 .card .add:disabled{border-color:var(--line);color:var(--muted);cursor:not-allowed;}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px;}
+.empty .btn{margin-top:14px;}
 .sample-banner{background:#2a2108;border-bottom:1px solid #5a4710;color:#ffd978;font-size:.82rem;text-align:center;padding:8px 12px;}
+
+/* ---- cómo comprar y FAQ ---- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cy);color:#001418;font-family:'Sora',system-ui,sans-serif;margin-bottom:8px;}
+.step h3{font-size:1rem;margin-bottom:4px;}
+.step p{color:var(--muted);font-size:.88rem;}
+.faq{display:flex;flex-direction:column;gap:8px;padding-bottom:44px;}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;}
+.faq details[open]{border-color:rgba(45,226,238,.4);}
+.faq summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:600;position:relative;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--cy);font-size:1.3rem;font-weight:400;}
+.faq details[open] summary::after{content:"−";}
+.faq .ans{padding:0 16px 14px;color:var(--muted);font-size:.92rem;white-space:pre-line;}
 
 /* ---- ficha y carrito ---- */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.2s;}
@@ -124,15 +177,57 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .wa-btn:disabled{background:#2a3a31;color:#7d8f85;box-shadow:none;cursor:not-allowed;}
 .emptycart{text-align:center;color:var(--muted);padding:50px 10px;}
 
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(760px,calc(100% - 24px));max-height:92vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;z-index:42;opacity:0;pointer-events:none;transition:.22s;}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(820px,calc(100% - 24px));max-height:92vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;z-index:42;opacity:0;pointer-events:none;transition:.22s;overscroll-behavior:contain;}
 .modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
 .modal .grid2{display:grid;grid-template-columns:1fr 1fr;}
-.modal .mimg{background:var(--card);aspect-ratio:1;}
-.modal .mimg img{width:100%;height:100%;object-fit:cover;}
-.modal .mtxt{padding:22px;display:flex;flex-direction:column;gap:10px;}
+.gal{background:var(--card);min-width:0;}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;position:relative;}
+.gal .track::-webkit-scrollbar{display:none;}
+.gal .track > div{flex:0 0 100%;scroll-snap-align:center;position:relative;}
+.gal .track img{width:100%;height:100%;object-fit:cover;}
+.gal .thumbs{display:flex;gap:8px;padding:10px;justify-content:center;}
+.gal .thumbs button{width:54px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--bg2);padding:0;opacity:.6;}
+.gal .thumbs button.on{border-color:var(--cy);opacity:1;}
+.gal .thumbs img{width:100%;height:100%;object-fit:cover;}
+.modal .mtxt{padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0;}
 .modal .mtxt h2{font-size:1.4rem;}
+.modal .price{margin-top:0;}
 .modal .desc{color:var(--muted);font-size:.93rem;white-space:pre-line;}
-.modal .x{position:absolute;right:14px;top:8px;z-index:2;background:rgba(0,0,0,.55);border-radius:50%;width:34px;height:34px;}
+.modal .x{position:absolute;right:14px;top:8px;z-index:3;background:rgba(0,0,0,.55);border-radius:50%;width:34px;height:34px;}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;}
+.mbtns .btn{flex:1;justify-content:center;padding:10px 12px;font-size:.86rem;}
+.stockline{font-size:.84rem;color:var(--muted);}
+.stockline.low{color:var(--warn);}
+.gal .track img{object-fit:contain;}
+@media (min-width:781px){.modal .gal{position:sticky;top:0;align-self:start;}}
+.gal .track .noimg img{object-fit:cover;}
+.combo-tag{display:block;font-size:.78rem;color:var(--cy);font-weight:600;width:100%;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opts > span{font-size:.84rem;font-weight:600;}
+.opts .row{display:flex;gap:8px;flex-wrap:wrap;}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-size:.9rem;}
+.opt:hover:not(:disabled){border-color:var(--cy2);}
+.opt.on{border-color:var(--cy);background:rgba(45,226,238,.12);color:var(--cy);font-weight:600;}
+.opt:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through;}
+.opts.need .opt:not(:disabled){animation:pulse .5s 2;}
+@keyframes pulse{50%{border-color:var(--warn);box-shadow:0 0 0 3px rgba(255,184,77,.25);}}
+.combo{border:1px dashed var(--cy2);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(45,226,238,.05);}
+.combo b{font-family:'Sora',system-ui,sans-serif;font-size:1.02rem;display:block;}
+.combo span{font-size:.82rem;color:var(--muted);}
+.combo span em{font-style:normal;color:var(--ok);font-weight:600;}
+.combo .btn{padding:9px 14px;font-size:.86rem;}
+.feats{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9rem;}
+.feats li{padding-left:26px;position:relative;}
+.feats li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:rgba(45,226,238,.15);color:var(--cy);font-size:.72rem;display:grid;place-items:center;font-weight:700;margin-top:2px;}
+.uso h4{font-family:'Sora',system-ui,sans-serif;font-size:.95rem;margin-bottom:6px;}
+.uso ol{list-style:none;counter-reset:u;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--muted);}
+.uso li{counter-increment:u;padding-left:32px;position:relative;}
+.uso li::before{content:counter(u);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--cy);color:#001418;font-weight:700;font-size:.76rem;display:grid;place-items:center;}
+.uso li b{color:var(--text);}
+.line small.op{display:block;color:var(--cy);}
+.upsell{margin:12px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;}
+.upsell button{flex:none;background:var(--cy);color:#001418;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.8rem;}
+.tot.save{color:var(--ok);}
 
 /* ---- pie ---- */
 footer.site{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 90px;color:var(--muted);font-size:.88rem;}
@@ -146,17 +241,21 @@ footer.site a{color:var(--cy);text-decoration:none;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 
 @media (max-width:780px){
-  .hero .wrap{grid-template-columns:1fr;text-align:center;}
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:30px;padding-bottom:30px;}
   .hero p{margin-left:auto;margin-right:auto;}
   .hero .cta{justify-content:center;}
-  .hero-logo{order:-1;width:170px;}
+  .hero-logo{order:-1;width:150px;}
   .perks{grid-template-columns:1fr 1fr;}
   .modal .grid2{grid-template-columns:1fr;}
+  .modal{top:auto;bottom:0;left:0;transform:translateY(30px);width:100%;max-height:94vh;border-radius:20px 20px 0 0;}
+  .modal.on{transform:none;}
   footer.site .cols{grid-template-columns:1fr;}
-  .brand span{display:none;}
+  .brand span,.navlinks{display:none;}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px;}
   .card .info{padding:10px;}
   .card h3{font-size:.9rem;}
+  .rail{grid-auto-columns:44%;}
+  .steps{grid-template-columns:1fr;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
 </style>
@@ -168,6 +267,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.jpg.jpeg" alt="Nex Vital"><span>Nex <b>Vital</b></span></a>
+    <nav class="navlinks"><a href="#catalogo">Productos</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
     <label class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Buscar productos..." aria-label="Buscar productos" autocomplete="off">
@@ -201,12 +301,47 @@ footer.site a{color:var(--cy);text-decoration:none;}
     <div class="perk"><i>💬</i><div><b>Atención por WhatsApp</b><span>Respondemos tus dudas</span></div></div>
   </div>
 
-  <div class="section-head" id="catalogo">
-    <h2>Nuestros productos</h2>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"><div class="empty">Cargando productos…</div></div>
+  <section id="secOfertas" class="hidden">
+    <div class="section-head"><h2>🔥 Ofertas<small>Precios especiales por tiempo limitado</small></h2></div>
+    <div class="rail" id="railOfertas"></div>
+  </section>
+
+  <section id="secDestacados" class="hidden">
+    <div class="section-head"><h2>⭐ Destacados<small>Los que más recomendamos</small></h2></div>
+    <div class="rail" id="railDestacados"></div>
+  </section>
+
+  <section>
+    <div class="section-head" id="catalogo">
+      <h2>Nuestros productos</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select class="sortsel hidden" id="sort" aria-label="Ordenar productos">
+        <option value="rec">Recomendados</option>
+        <option value="ofertas">Ofertas primero</option>
+        <option value="asc">Menor precio</option>
+        <option value="desc">Mayor precio</option>
+        <option value="az">Nombre A–Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Cargando productos…</div></div>
+  </section>
+
+  <section id="como-comprar">
+    <div class="section-head"><h2>Cómo comprar</h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Elegí tus productos</h3><p>Agregalos al carrito. Podés sumar varios productos en un mismo pedido.</p></div>
+      <div class="step"><b>2</b><h3>Enviá el pedido por WhatsApp</h3><p>Elegí tu zona y forma de pago. El pedido nos llega armado por WhatsApp.</p></div>
+      <div class="step"><b>3</b><h3>Recibilo</h3><p>Te confirmamos disponibilidad y coordinamos la entrega. En Asunción y Central el envío es gratis.</p></div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="section-head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
 </div>
 
 <footer class="site">
@@ -232,7 +367,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
   <footer id="cartFoot"></footer>
 </aside>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -241,21 +376,31 @@ const CONFIG = {
   NEGOCIO: "Nex Vital",
   WHATSAPP: "595994423270",          // formato internacional, sin + ni 0 inicial
   SHEET_ID: "17xF16OOV3ZbEgWXvFG8CNUcb1KDTwW8yexwpKEwxtGo",
-  SHEET_NAME: "Productos"
+  SHEET_NAME: "Productos",
+  FAQ_SHEET: "FAQ",                  // pestaña opcional con columnas Pregunta y Respuesta
+  POCAS_UNIDADES: 3,                 // desde cuántas unidades se muestra "Últimas unidades"
+  MAX_SIN_STOCK: 20                  // tope por pedido cuando la columna Stock está vacía
 };
 
-/* ---------- productos de ejemplo (solo se usan si no hay SHEET_ID) ---------- */
+/* Preguntas frecuentes por defecto (se reemplazan si existe la pestaña FAQ en la planilla) */
+const FAQ_BASE = [
+  {Pregunta:"¿Cómo hago un pedido?", Respuesta:"Agregá los productos al carrito, elegí tu zona y forma de pago y tocá \"Enviar pedido por WhatsApp\". Te respondemos para confirmar disponibilidad y coordinar la entrega."},
+  {Pregunta:"¿Cuánto cuesta el envío?", Respuesta:"En Asunción y Central el delivery es gratis. Al interior del país enviamos por encomienda y el costo lo coordinamos por WhatsApp."},
+  {Pregunta:"¿Cómo puedo pagar?", Respuesta:"Asunción y Central: en efectivo al recibir (contra entrega) o por transferencia.\nInterior del país: por transferencia."},
+  {Pregunta:"¿Hacen envíos a todo el país?", Respuesta:"Sí. Al interior enviamos por encomienda a todo Paraguay."},
+  {Pregunta:"¿En qué horario entregan?", Respuesta:"Los horarios y zonas de delivery los coordinamos con vos por WhatsApp al confirmar el pedido."},
+  {Pregunta:"¿Tengo otra consulta?", Respuesta:"Escribinos por WhatsApp al 0994 423 270 y te respondemos."}
+];
+
+/* ---------- productos de ejemplo (solo se usan si SHEET_ID está vacío) ---------- */
 function ph(emoji, c1, c2){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="240" font-size="150" text-anchor="middle">${emoji}</text></svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 const SAMPLE = [
-  {Nombre:"Rodillera de compresión", Categoria:"Salud y bienestar", Precio:"89000", PrecioPromo:"69000", Stock:"12", Estado:"publico", Imagen:ph("🦵","#0f3a44","#06191e"), Descripcion:"Soporte elástico que da compresión y estabilidad a la rodilla en el día a día y al hacer ejercicio.\nFoto, precio y descripción de ejemplo."},
-  {Nombre:"Avión dron de combate", Categoria:"Juguetes", Precio:"150000", PrecioPromo:"", Stock:"5", Estado:"publico", Imagen:ph("🛩️","#1a2f4a","#08121f"), Descripcion:"Avión a control remoto estilo dron de combate.\nFoto, precio y descripción de ejemplo."},
-  {Nombre:"Kit de ejercitación de antebrazo", Categoria:"Salud y bienestar", Precio:"60000", PrecioPromo:"49000", Stock:"20", Estado:"publico", Imagen:ph("💪","#0f3a44","#06191e"), Descripcion:"Kit para fortalecer antebrazos, muñecas y agarre.\nFoto, precio y descripción de ejemplo."},
-  {Nombre:"Crocs de Rayo McQueen", Categoria:"Juguetes", Precio:"120000", PrecioPromo:"", Stock:"0", Estado:"publico", Imagen:ph("👟","#4a1a1a","#1f0808"), Descripcion:"Crocs infantiles con diseño de Rayo McQueen.\nFoto, precio y descripción de ejemplo."},
-  {Nombre:"Camisillas", Categoria:"Ropa y accesorios", Precio:"45000", PrecioPromo:"", Stock:"30", Estado:"publico", Imagen:ph("🎽","#223344","#0a1118"), Descripcion:"Camisillas cómodas para el día a día y el entrenamiento.\nFoto, precio y descripción de ejemplo."},
-  {Nombre:"Gorro para dormir", Categoria:"Salud y bienestar", Precio:"35000", PrecioPromo:"29000", Stock:"15", Estado:"publico", Imagen:ph("😴","#2a2250","#0c0a1f"), Descripcion:"Gorro suave para dormir y proteger el cabello.\nFoto, precio y descripción de ejemplo."}
+  {Codigo:"NV001", Nombre:"Rodillera de compresión", Categoria:"Salud y bienestar", Precio:"89000", PrecioPromo:"69000", Stock:"2", Estado:"publico", Destacado:"si", Imagen:ph("🦵","#0f3a44","#06191e"), Imagen2:ph("🏃","#0f3a44","#06191e"), Descripcion:"Ejemplo."},
+  {Codigo:"NV002", Nombre:"Avión dron de combate", Categoria:"Juguetes", Precio:"150000", PrecioPromo:"", Stock:"5", Estado:"publico", Imagen:ph("🛩️","#1a2f4a","#08121f"), Descripcion:"Ejemplo."},
+  {Codigo:"NV003", Nombre:"Gorro para dormir", Categoria:"Salud y bienestar", Precio:"35000", PrecioPromo:"29000", Stock:"0", Estado:"publico", Imagen:ph("😴","#2a2250","#0c0a1f"), Descripcion:"Ejemplo."}
 ];
 
 /* =====================  UTILIDADES  ===================== */
@@ -273,9 +418,25 @@ function num(v){
   return isNaN(n) ? NaN : n;
 }
 const gs = n => "Gs. " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-const slug = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const urlSlug = s => slug(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("on"),2800); }
 function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const waLink = txt => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(txt)}`;
+
+/* Acepta: nombre de archivo del repo (rodillera-1.jpg), link https directo o link de Google Drive */
+function fotoURL(v){
+  v = String(v || "").trim();
+  if(!v) return "";
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if(drive) return "https://lh3.googleusercontent.com/d/" + drive[1];
+  if(/^https?:\/\//i.test(v) || /^data:image\//i.test(v)) return v;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(v)) return "";       // otros esquemas (javascript:, etc.) no se aceptan
+  return v.replace(/^\.?\//, "");                     // archivo dentro del repositorio
+}
+const imgTag = (src, alt, lazy) => src
+  ? `<img ${lazy?'loading="lazy"':''} src="${esc(src)}" alt="${esc(alt)}" onerror="this.outerHTML='<div class=&quot;noimg&quot;><img src=&quot;logo.jpg.jpeg&quot; alt=&quot;&quot;></div>'">`
+  : `<div class="noimg"><img src="logo.jpg.jpeg" alt=""></div>`;
 
 /* =====================  LECTURA DE LA PLANILLA (3 caminos)  ===================== */
 function conTimeout(ms){ const c = new AbortController(); setTimeout(()=>c.abort(), ms); return c.signal; }
@@ -314,38 +475,114 @@ async function leerPestana(nombre){
 }
 
 /* =====================  PRODUCTOS  ===================== */
-let PRODUCTS = [], CART = store("nv_cart") || [], CAT = "Todos", QUERY = "";
+let PRODUCTS = [], CART = store("nv_cart") || [], CAT = "Todos", QUERY = "", ORDEN = "rec";
 function normalizar(r, i){
   const g = (...ks) => { for(const k of ks){ if(r[k] != null && String(r[k]).trim() !== "") return String(r[k]).trim(); } return ""; };
   const precio = num(g("Precio","precio")), promoN = num(g("PrecioPromo","Promo","promo"));
-  const stock = num(g("Stock","stock"));
+  const stockTxt = g("Stock","stock"), stock = num(stockTxt);
+  const nombre = g("Nombre","Producto","nombre");
+  const fotos = [g("Imagen","imagen","Foto"), g("Imagen2","Foto2"), g("Imagen3","Foto3"), g("Imagen4","Foto4")].map(fotoURL).filter(Boolean);
+  const orden = num(g("Orden","orden"));
+  const combo = num(g("PrecioCombo","PrecioPar","Combo"));
+  const lista = t => String(t || "").split(/\r?\n|\s*\|\s*/).map(x => x.replace(/^[-•✓*\d.)\s]+/, "").trim()).filter(Boolean);
+  // Opciones: "Derecho:5, Izquierdo:3"  (el número es el stock de cada opción; sin número = sin dato)
+  const opciones = String(g("Opciones","opciones")).split(/\r?\n|[,;]/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^(.*?)\s*[:=]\s*(\d+)\s*$/);
+    return m ? {nombre: m[1].trim(), stock: parseInt(m[2], 10)} : {nombre: x, stock: null};
+  }).filter(o => o.nombre);
   return {
-    id: String(i),
-    nombre: g("Nombre","Producto","nombre"),
+    opTitulo: g("OpcionTitulo","Opcion","opcion") || "Opción",
+    opciones,
+    combo: isNaN(combo) ? 0 : combo,
+    comboTexto: g("ComboTexto","comboTexto"),
+    caracteristicas: lista(g("Caracteristicas","Características","caracteristicas")),
+    uso: lista(g("ModoDeUso","ComoUsar","Uso")),
+    id: urlSlug(g("Codigo","Código","codigo") || nombre) || ("p" + i),
+    fila: i,
+    nombre,
     categoria: g("Categoria","Categoría","categoria") || "Otros",
     precio: isNaN(precio) ? 0 : precio,
     promo: (!isNaN(promoN) && promoN > 0 && promoN < precio) ? promoN : 0,
-    stock: isNaN(stock) ? 0 : stock,
+    stock: stockTxt === "" || isNaN(stock) ? null : Math.max(0, Math.floor(stock)),   // null = sin dato de stock
     estado: slug(g("Estado","estado") || "publico"),
-    imagen: g("Imagen","imagen","Foto"),
+    destacado: ["si","x","1","true","destacado"].includes(slug(g("Destacado","destacado"))),
+    orden: isNaN(orden) ? Infinity : orden,
+    fotos,
     descripcion: g("Descripcion","Descripción","descripcion")
   };
 }
 const final = p => p.promo || p.precio;
 const find = id => PRODUCTS.find(p => p.id === id);
+/* stock: por opción si el producto tiene opciones; null = sin dato (se permite hasta MAX_SIN_STOCK) */
+const stockOp = (p, op) => { if(!p.opciones.length) return p.stock; const o = p.opciones.find(x => x.nombre === op); return o ? o.stock : 0; };
+const stockTotal = p => p.opciones.length ? (p.opciones.some(o => o.stock === null) ? null : p.opciones.reduce((s, o) => s + o.stock, 0)) : p.stock;
+const agotado = p => { const s = stockTotal(p); return s !== null && s <= 0; };
+const pocas = p => { const s = stockTotal(p); return s !== null && s > 0 && s <= CONFIG.POCAS_UNIDADES; };
+const tope = (p, op) => { const s = stockOp(p, op); return s === null ? CONFIG.MAX_SIN_STOCK : s; };
+const descuento = p => p.promo ? Math.round((1 - p.promo/p.precio)*100) : 0;
+const tieneCombo = p => p.combo > 0 && p.combo < final(p) * 2 && (!p.opciones.length || p.opciones.length >= 2);
+const ahorroCombo = p => tieneCombo(p) ? final(p) * 2 - p.combo : 0;
+const pctCombo = p => tieneCombo(p) ? Math.round(ahorroCombo(p) / (final(p) * 2) * 100) : 0;
+const textoCombo = p => p.comboTexto || (p.opciones.length ? `1 de cada ${p.opTitulo.toLowerCase()}` : "2 unidades");
+const opDisponibles = p => p.opciones.filter(o => o.stock === null || o.stock > 0);
+/* cantidad de combos armables: sin opciones, de a 2; con opciones, 2 opciones distintas por combo */
+function combosEn(p, cantidades){
+  if(!tieneCombo(p)) return 0;
+  const tot = cantidades.reduce((s, n) => s + n, 0);
+  if(!p.opciones.length) return Math.floor(tot / 2);
+  return Math.min(Math.floor(tot / 2), tot - Math.max(0, ...cantidades));
+}
+const porDefecto = (a, b) => (a.orden - b.orden) || (a.fila - b.fila);
 
 async function cargar(){
   let rows;
   if(!CONFIG.SHEET_ID){ rows = SAMPLE; $("sampleBanner").classList.remove("hidden"); }
   else{
     try{ rows = await leerPestana(CONFIG.SHEET_NAME); }
-    catch(e){ $("grid").innerHTML = `<div class="empty">No pudimos cargar los productos en este momento.<br><br><button class="btn btn-sec" onclick="location.reload()">Reintentar</button></div>`; return; }
+    catch(e){ $("grid").innerHTML = `<div class="empty">No pudimos cargar los productos en este momento.<br><button class="btn btn-sec" onclick="location.reload()">Reintentar</button></div>`; return; }
   }
-  PRODUCTS = rows.map(normalizar).filter(p => p.nombre && p.estado !== "oculto" && p.precio > 0);
-  // limpiar carrito de productos que ya no existen
-  CART = CART.filter(ci => find(ci.id)); store("nv_cart", CART);
-  if(!PRODUCTS.length){ $("count").textContent=""; $("grid").innerHTML = `<div class="empty">Estamos cargando nuestro catálogo.<br>Mientras tanto, escribinos por WhatsApp y te contamos qué tenemos disponible.</div>`; return; }
-  chips(); render(); renderCart();
+  const vistos = new Set();
+  PRODUCTS = rows.map(normalizar).filter(p => p.nombre && p.estado !== "oculto" && p.precio > 0)
+    .map(p => { let id = p.id, n = 2; while(vistos.has(id)) id = p.id + "-" + (n++); vistos.add(id); p.id = id; return p; })
+    .sort(porDefecto);
+  CART = CART.filter(ci => { const p = find(ci.id); if(!p) return false; ci.op = ci.op || "";
+    return p.opciones.length ? p.opciones.some(o => o.nombre === ci.op) : ci.op === ""; }); guardar();
+  renderCart();
+  if(!PRODUCTS.length){
+    $("count").textContent = "";
+    $("grid").innerHTML = `<div class="empty">Estamos cargando nuestro catálogo.<br>Mientras tanto, escribinos por WhatsApp y te contamos qué tenemos disponible.<br><a class="btn btn-pri" href="${esc(waLink("Hola Nex Vital! Quiero saber qué productos tienen disponibles."))}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`;
+    return;
+  }
+  $("sort").classList.remove("hidden");
+  chips(); rails(); render(); datosEstructurados(); abrirDesdeLink();
+}
+
+function cardHTML(p){
+  const off = descuento(p), b = [];
+  if(agotado(p)) b.push(`<span class="badge out">Agotado</span>`);
+  else{
+    if(off) b.push(`<span class="badge">-${off}%</span>`);
+    if(tieneCombo(p)) b.push(`<span class="badge star">Combo par</span>`);
+    if(pocas(p)) b.push(`<span class="badge low">¡Últimas unidades!</span>`);
+  }
+  const btn = agotado(p) ? "Sin stock" : (p.opciones.length ? `Elegir ${esc(p.opTitulo.toLowerCase())}` : "Agregar al carrito");
+  return `<article class="card" data-id="${esc(p.id)}">
+    <div class="ph">${imgTag(p.fotos[0], p.nombre, true)}<div class="badges">${b.join("")}</div></div>
+    <div class="info"><span class="cat">${esc(p.categoria)}</span><h3>${esc(p.nombre)}</h3>
+      <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}${tieneCombo(p) ? `<span class="combo-tag">Par: ${gs(p.combo)}</span>` : ""}</div>
+      <button class="add" data-add="${esc(p.id)}" ${agotado(p)?"disabled":""}>${btn}</button></div>
+  </article>`;
+}
+
+function rails(){
+  const ofertas = PRODUCTS.filter(p => (p.promo || tieneCombo(p)) && !agotado(p)).sort((a,b) => ahorroPct(b) - ahorroPct(a));
+  const dest = PRODUCTS.filter(p => p.destacado && !agotado(p) && !ofertas.includes(p));
+  // con pocos productos las franjas repetirían el catálogo: se muestran desde 4 productos
+  if(PRODUCTS.length < 4){ ofertas.length = 0; dest.length = 0; }
+  $("railOfertas").innerHTML = ofertas.map(cardHTML).join("");
+  $("railDestacados").innerHTML = dest.map(cardHTML).join("");
+  $("secOfertas").classList.toggle("hidden", !ofertas.length);
+  $("secDestacados").classList.toggle("hidden", !dest.length);
 }
 
 function chips(){
@@ -353,88 +590,232 @@ function chips(){
   $("chips").innerHTML = cats.map(c => `<button class="chip ${c===CAT?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; CAT = b.dataset.c; chips(); render(); });
-$("q").addEventListener("input", e => { QUERY = slug(e.target.value); render(); });
+$("q").addEventListener("input", e => {
+  QUERY = slug(e.target.value); render();
+  if(QUERY && window.scrollY < $("catalogo").offsetTop - 120) $("catalogo").scrollIntoView({behavior:"smooth"});
+});
+$("sort").addEventListener("change", e => { ORDEN = e.target.value; render(); });
 
 function render(){
-  const lista = PRODUCTS.filter(p => (CAT==="Todos" || p.categoria===CAT) && (!QUERY || slug(p.nombre+" "+p.categoria+" "+p.descripcion).includes(QUERY)));
+  let lista = PRODUCTS.filter(p => (CAT==="Todos" || p.categoria===CAT) && (!QUERY || slug(p.nombre+" "+p.categoria+" "+p.descripcion).includes(QUERY)));
+  const sinStockAlFinal = (a, b) => agotado(a) - agotado(b);
+  if(ORDEN === "asc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(a) - final(b));
+  else if(ORDEN === "desc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(b) - final(a));
+  else if(ORDEN === "ofertas") lista.sort((a,b) => sinStockAlFinal(a,b) || ahorroPct(b) - ahorroPct(a) || porDefecto(a,b));
+  else if(ORDEN === "az") lista.sort((a,b) => a.nombre.localeCompare(b.nombre, "es"));
+  else lista.sort((a,b) => sinStockAlFinal(a,b) || porDefecto(a,b));
   $("count").textContent = lista.length + (lista.length===1 ? " producto" : " productos");
-  $("grid").innerHTML = lista.length ? lista.map(p => {
-    const agotado = p.stock <= 0;
-    const off = p.promo ? Math.round((1 - p.promo/p.precio)*100) : 0;
-    return `<article class="card" data-id="${p.id}">
-      <div class="ph"><img loading="lazy" src="${esc(p.imagen)}" alt="${esc(p.nombre)}" onerror="this.style.visibility='hidden'">
-        ${agotado ? `<span class="badge out">Agotado</span>` : (off ? `<span class="badge">-${off}%</span>` : "")}</div>
-      <div class="info"><span class="cat">${esc(p.categoria)}</span><h3>${esc(p.nombre)}</h3>
-        <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}</div>
-        <button class="add" data-add="${p.id}" ${agotado?"disabled":""}>${agotado?"Sin stock":"Agregar al carrito"}</button></div>
-    </article>`; }).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
+  $("grid").innerHTML = lista.length ? lista.map(cardHTML).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
 }
-$("grid").addEventListener("click", e => {
+const ahorroPct = p => Math.max(descuento(p), pctCombo(p));
+function clicEnTarjeta(e){
   const add = e.target.closest("[data-add]");
-  if(add){ e.stopPropagation(); agregar(add.dataset.add, 1); return; }
+  if(add){ e.stopPropagation(); const p = find(add.dataset.add); if(p && p.opciones.length) abrirFicha(p.id); else agregar(add.dataset.add, 1, ""); return; }
   const c = e.target.closest(".card"); if(c) abrirFicha(c.dataset.id);
-});
-
-/* =====================  FICHA  ===================== */
-function abrirFicha(id){
-  const p = find(id); if(!p) return;
-  const agotado = p.stock <= 0;
-  $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
-    <div class="grid2"><div class="mimg"><img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" onerror="this.style.visibility='hidden'"></div>
-    <div class="mtxt"><span class="cat" style="color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;">${esc(p.categoria)}</span>
-      <h2>${esc(p.nombre)}</h2>
-      <div class="price"><strong style="font-size:1.4rem">${gs(final(p))}</strong>${p.promo?`<s>${gs(p.precio)}</s>`:""}</div>
-      <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
-      <div class="note">🚚 Envío gratis en Asunción y Central · 📦 Encomiendas a todo el país</div>
-      <button class="btn btn-pri" id="mAdd" ${agotado?"disabled":""} style="justify-content:center;${agotado?"opacity:.5;cursor:not-allowed":""}">${agotado?"Sin stock por ahora":"Agregar al carrito"}</button>
-    </div></div>`;
-  $("modal").classList.add("on"); $("overlay").classList.add("on");
-  $("mClose").onclick = cerrarTodo;
-  const b = $("mAdd"); if(b && !agotado) b.onclick = () => { agregar(id, 1); };
 }
+["grid","railOfertas","railDestacados"].forEach(id => $(id).addEventListener("click", clicEnTarjeta));
+
+/* Datos para Google (productos con precio y disponibilidad) */
+function datosEstructurados(){
+  const base = location.origin + location.pathname;
+  const abs = u => /^https?:/i.test(u) ? u : base.replace(/[^/]*$/, "") + u;
+  const data = {"@context":"https://schema.org","@type":"ItemList","itemListElement": PRODUCTS.map((p, i) => ({
+    "@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p.nombre,"category":p.categoria,"description":p.descripcion || p.nombre,
+      "image": p.fotos.filter(f => !/^data:/i.test(f)).map(abs),"url": base + "#p/" + p.id,
+      "offers":{"@type":"Offer","priceCurrency":"PYG","price":final(p),"availability": agotado(p) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"}}
+  }))};
+  const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data); document.head.appendChild(s);
+}
+
+/* =====================  FICHA DEL PRODUCTO  ===================== */
+let fichaAbierta = null, fichaConHistorial = false;
+const linkProducto = p => location.origin + location.pathname + "#p/" + p.id;
+
+let SEL = "";
+function abrirFicha(id, desdeLink){
+  const p = find(id); if(!p) return;
+  const ag = agotado(p), conOp = p.opciones.length > 0;
+  const disp = opDisponibles(p);
+  SEL = conOp && disp.length === 1 && p.opciones.length === 1 ? disp[0].nombre : "";
+  const fotos = p.fotos.length ? p.fotos : [""];
+  const opsHTML = conOp ? `<div class="opts" id="mOpts"><span>Elegí ${esc(p.opTitulo.toLowerCase())}:</span><div class="row">${p.opciones.map(o => {
+      const sin = o.stock !== null && o.stock <= 0;
+      return `<button class="opt ${o.nombre===SEL?"on":""}" data-op="${esc(o.nombre)}" ${sin?"disabled":""}>${esc(o.nombre)}${sin?" · agotado":""}</button>`; }).join("")}</div></div>` : "";
+  const comboOK = tieneCombo(p) && !ag && (!conOp || disp.length >= 2);
+  const comboHTML = tieneCombo(p) ? `<div class="combo"><div><b>Combo par: ${gs(p.combo)}</b><span>${esc(textoCombo(p))} · <em>ahorrás ${gs(ahorroCombo(p))}</em></span></div>
+      ${comboOK ? `<button class="btn btn-pri" id="mCombo">Llevar el par</button>` : `<span>Combo sin stock por ahora</span>`}</div>` : "";
+  const featsHTML = p.caracteristicas.length ? `<ul class="feats">${p.caracteristicas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
+  const usoHTML = p.uso.length ? `<div class="uso"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
+  $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
+    <div class="grid2">
+      <div class="gal">
+        <div class="track" id="gTrack">${fotos.map((f, i) => `<div>${imgTag(f, p.nombre + (fotos.length > 1 ? " – foto " + (i+1) : ""), i > 0)}</div>`).join("")}</div>
+        ${fotos.length > 1 ? `<div class="thumbs" id="gThumbs">${fotos.map((f, i) => `<button class="${i?"":"on"}" data-i="${i}" aria-label="Ver foto ${i+1}">${imgTag(f, "", true)}</button>`).join("")}</div>` : ""}
+      </div>
+      <div class="mtxt"><span class="cat" style="color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;">${esc(p.categoria)}</span>
+        <h2>${esc(p.nombre)}</h2>
+        <div class="price"><strong style="font-size:1.4rem">${gs(final(p))}</strong>${p.promo?`<s>${gs(p.precio)}</s> <span class="badge" style="position:static">-${descuento(p)}%</span>`:""}${conOp?` <span class="stockline">por unidad</span>`:""}</div>
+        <div class="stockline" id="mStock"></div>
+        <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
+        ${featsHTML}
+        ${opsHTML}
+        <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
+        ${comboHTML}
+        ${usoHTML}
+        <div class="note">🚚 Envío gratis en Asunción y Central · 📦 Encomiendas a todo el país</div>
+        <div class="mbtns">
+          <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
+          <button class="btn btn-sec" id="mShare">↗ Compartir</button>
+        </div>
+      </div>
+    </div>`;
+  $("modal").classList.add("on"); $("overlay").classList.add("on"); $("modal").scrollTop = 0;
+  const pintarStock = () => {
+    const el = $("mStock"); let s, txt = "";
+    if(ag) txt = "Sin stock por ahora";
+    else if(conOp && !SEL) txt = "";
+    else { s = stockOp(p, SEL); txt = s === null ? "" : (s <= 0 ? "Sin stock" : (s <= CONFIG.POCAS_UNIDADES ? `¡Quedan solo ${s} unidades${conOp ? " (" + SEL + ")" : ""}!` : "Disponible")); }
+    el.textContent = txt; el.classList.toggle("low", !!txt && txt !== "Disponible"); el.classList.toggle("hidden", !txt);
+  };
+  pintarStock();
+  $("mClose").onclick = cerrarTodo;
+  if(conOp) $("mOpts").onclick = e => { const b = e.target.closest("[data-op]"); if(!b || b.disabled) return; SEL = b.dataset.op;
+    $("mOpts").classList.remove("need"); $("mOpts").querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); pintarStock(); };
+  if(!ag) $("mAdd").onclick = () => {
+    if(conOp && !SEL){ const o = $("mOpts"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); o.scrollIntoView({block:"center", behavior:"smooth"}); toast(`Elegí ${p.opTitulo.toLowerCase()} antes de agregar.`); return; }
+    agregar(id, 1, conOp ? SEL : "");
+  };
+  if(comboOK) $("mCombo").onclick = () => agregarCombo(p);
+  $("mShare").onclick = () => compartir(p);
+  const track = $("gTrack"), thumbs = $("gThumbs");
+  if(thumbs){
+    thumbs.onclick = e => { const b = e.target.closest("[data-i]"); if(!b) return; track.scrollTo({left: track.clientWidth * +b.dataset.i, behavior:"smooth"}); };
+    track.onscroll = () => { const i = Math.round(track.scrollLeft / track.clientWidth); thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", i === j)); };
+  }
+  fichaAbierta = id;
+  const hash = "#p/" + p.id;
+  if(location.hash !== hash){ history.pushState({ficha:id}, "", hash); fichaConHistorial = true; }
+  else if(!desdeLink) fichaConHistorial = false;
+  document.title = p.nombre + " | Nex Vital";
+}
+function compartir(p){
+  const url = linkProducto(p), txt = `Mirá este producto de Nex Vital: ${p.nombre} – ${gs(final(p))}`;
+  if(navigator.share){ navigator.share({title: p.nombre, text: txt, url}).catch(() => {}); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url), "_blank", "noopener");
+}
+function cerrarFicha(){
+  if(!fichaAbierta) return;
+  $("modal").classList.remove("on"); fichaAbierta = null; document.title = "Nex Vital | Tienda online en Paraguay";
+  if(location.hash.startsWith("#p/")){
+    if(fichaConHistorial){ fichaConHistorial = false; history.back(); }
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+function abrirDesdeLink(){
+  const m = location.hash.match(/^#p\/(.+)$/);
+  if(m){ const id = decodeURIComponent(m[1]); if(find(id)) abrirFicha(id, true); else history.replaceState(null, "", location.pathname); }
+}
+window.addEventListener("popstate", () => {
+  const m = location.hash.match(/^#p\/(.+)$/);
+  if(m && find(decodeURIComponent(m[1]))){ fichaConHistorial = false; abrirFicha(decodeURIComponent(m[1]), true); }
+  else if(fichaAbierta){ fichaConHistorial = false; $("modal").classList.remove("on"); fichaAbierta = null; if(!$("drawer").classList.contains("on")) $("overlay").classList.remove("on"); document.title = "Nex Vital | Tienda online en Paraguay"; }
+});
 
 /* =====================  CARRITO  ===================== */
 function guardar(){ store("nv_cart", CART); }
-function agregar(id, n){
-  const p = find(id); if(!p) return;
-  const ex = CART.find(ci => ci.id === id), ya = ex ? ex.cantidad : 0;
-  if(ya + n > p.stock){ toast(ya >= p.stock ? "Ya tenés todas las unidades disponibles en el carrito." : `Solo quedan ${p.stock} unidades.`); if(ya >= p.stock) return; n = p.stock - ya; }
-  if(ex) ex.cantidad += n; else CART.push({id, cantidad: n});
+const enCarrito = (id, op) => CART.find(ci => ci.id === id && (ci.op || "") === op);
+function avisoTope(p, op){ const s = stockOp(p, op); return s === null ? `Para más de ${CONFIG.MAX_SIN_STOCK} unidades consultanos por WhatsApp.` : `Solo quedan ${s} unidades${op ? " (" + op + ")" : ""}.`; }
+/* devuelve cuántas unidades agregó */
+function sumar(id, n, op){
+  const p = find(id); if(!p) return 0;
+  const ex = enCarrito(id, op), ya = ex ? ex.cantidad : 0, max = tope(p, op);
+  if(ya + n > max){ toast(ya >= max ? (stockOp(p, op) === null ? avisoTope(p, op) : `Ya tenés todas las unidades disponibles${op ? " (" + op + ")" : ""} en el carrito.`) : avisoTope(p, op)); if(ya >= max) return 0; n = max - ya; }
+  if(ex) ex.cantidad += n; else CART.push({id, op, cantidad: n});
+  return n;
+}
+function agregar(id, n, op){
+  const p = find(id); if(!p || agotado(p)) return;
+  op = op || "";
+  if(p.opciones.length && !p.opciones.some(o => o.nombre === op)) return;
+  if(!sumar(id, n, op)) return;
   guardar(); renderCart(); abrirCarrito();
 }
-function cambiar(id, d){
-  const ci = CART.find(c => c.id === id), p = find(id); if(!ci || !p) return;
+/* combo: con opciones agrega 1 de cada una de las 2 primeras opciones con stock; sin opciones, 2 unidades */
+function agregarCombo(p){
+  if(p.opciones.length){
+    const d = opDisponibles(p).slice(0, 2); if(d.length < 2){ toast("No hay stock para armar el par."); return; }
+    const ok = d.map(o => tope(p, o.nombre) - ((enCarrito(p.id, o.nombre) || {}).cantidad || 0) >= 1);
+    if(ok.includes(false)){ toast("Ya tenés en el carrito todas las unidades disponibles de un lado."); return; }
+    d.forEach(o => sumar(p.id, 1, o.nombre));
+  } else if(!sumar(p.id, 2, "")) return;
+  guardar(); renderCart(); abrirCarrito(); toast(`¡Combo par agregado! Ahorrás ${gs(ahorroCombo(p))}`);
+}
+function cambiar(id, op, d){
+  const ci = enCarrito(id, op), p = find(id); if(!ci || !p) return;
   const n = ci.cantidad + d;
-  if(n <= 0) CART = CART.filter(c => c.id !== id);
-  else if(n > p.stock){ toast(`Solo quedan ${p.stock} unidades.`); return; }
+  if(n <= 0) CART = CART.filter(c => c !== ci);
+  else if(n > tope(p, op)){ toast(avisoTope(p, op)); return; }
   else ci.cantidad = n;
   guardar(); renderCart();
 }
-function quitar(id){ CART = CART.filter(c => c.id !== id); guardar(); renderCart(); }
-const subtotal = () => CART.reduce((s, ci) => { const p = find(ci.id); return s + (p ? final(p) * ci.cantidad : 0); }, 0);
+function quitar(id, op){ CART = CART.filter(c => !(c.id === id && (c.op || "") === op)); guardar(); renderCart(); }
+
+/* totales con combos aplicados por producto */
+function calcular(){
+  const porProd = {};
+  CART.forEach(ci => { const p = find(ci.id); if(!p) return; (porProd[p.id] = porProd[p.id] || {p, cant: {}}).cant[ci.op || ""] = ((porProd[p.id].cant[ci.op || ""]) || 0) + ci.cantidad; });
+  let bruto = 0, ahorro = 0; const combos = [];
+  Object.values(porProd).forEach(({p, cant}) => {
+    const qs = Object.values(cant), tot = qs.reduce((s, n) => s + n, 0);
+    bruto += final(p) * tot;
+    const k = combosEn(p, qs);
+    if(k){ ahorro += k * ahorroCombo(p); combos.push({p, k}); }
+  });
+  return {bruto, ahorro, total: bruto - ahorro, combos, porProd};
+}
+const subtotal = () => calcular().total;
+
+/* sugerencia: si falta una unidad para completar un par, ofrecerla */
+function sugerenciaCombo(info){
+  for(const {p, cant} of Object.values(info.porProd)){
+    if(!tieneCombo(p) || agotado(p)) continue;
+    const qs = Object.values(cant), tot = qs.reduce((s, n) => s + n, 0);
+    if(combosEn(p, qs) * 2 === tot) continue;               // ya está todo en pares
+    if(!p.opciones.length) return {p, op: "", txt: `Sumá 1 más y llevá el par por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
+    const falta = opDisponibles(p).filter(o => tope(p, o.nombre) > (cant[o.nombre] || 0))
+      .sort((a, b) => (cant[a.nombre] || 0) - (cant[b.nombre] || 0))[0];
+    if(falta && (cant[falta.nombre] || 0) < Math.max(...qs)) return {p, op: falta.nombre, txt: `Sumá ${p.opTitulo.toLowerCase()} ${falta.nombre.toLowerCase()} y llevá el par por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
+  }
+  return null;
+}
 
 const ZONAS = {
   central: { nombre: "Asunción o Central", envio: "Envío gratis", pagos: ["Pago contra entrega (efectivo)", "Transferencia"], nota: "Delivery con envío gratis. Coordinamos horario y dirección por WhatsApp." },
   interior: { nombre: "Interior del país", envio: "Encomienda (a coordinar)", pagos: ["Transferencia"], nota: "Enviamos por encomienda. El pago es por transferencia. Te pasamos los datos y coordinamos por WhatsApp." }
 };
 let ZONA = store("nv_zona") || "", PAGO = "", NOMBRE = store("nv_nombre") || "", CIUDAD = store("nv_ciudad") || "";
+if(!ZONAS[ZONA]) ZONA = "";
 
 function renderCart(){
   const n = CART.reduce((s, c) => s + c.cantidad, 0);
   const cc = $("cartCount"); cc.textContent = n; cc.style.display = n ? "grid" : "none";
   const body = $("cartBody"), foot = $("cartFoot");
   if(!CART.length){ body.innerHTML = `<div class="emptycart">Tu carrito está vacío.<br>Agregá productos para armar tu pedido.</div>`; foot.innerHTML = ""; return; }
-  body.innerHTML = CART.map(ci => { const p = find(ci.id); if(!p) return "";
-    return `<div class="line"><img src="${esc(p.imagen)}" alt="" onerror="this.style.visibility='hidden'">
-      <div><h4>${esc(p.nombre)}</h4><small>${gs(final(p))} c/u</small>
-        <div><span class="qty"><button data-m="${p.id}" aria-label="Menos">−</button><span>${ci.cantidad}</span><button data-p="${p.id}" aria-label="Más">+</button></span> <button class="rm" data-r="${p.id}">Quitar</button></div></div>
-      <strong>${gs(final(p) * ci.cantidad)}</strong></div>`; }).join("");
+  const info = calcular(), sug = sugerenciaCombo(info);
+  body.innerHTML = CART.map(ci => { const p = find(ci.id); if(!p) return ""; const op = ci.op || "";
+    const a = `data-id="${esc(p.id)}" data-op="${esc(op)}"`;
+    return `<div class="line">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`}
+      <div><h4>${esc(p.nombre)}</h4>${op ? `<small class="op">${esc(p.opTitulo)}: ${esc(op)}</small>` : ""}<small>${gs(final(p))} c/u</small>
+        <div><span class="qty"><button data-m ${a} aria-label="Menos">−</button><span>${ci.cantidad}</span><button data-p ${a} aria-label="Más">+</button></span> <button class="rm" data-r ${a}>Quitar</button></div></div>
+      <strong>${gs(final(p) * ci.cantidad)}</strong></div>`; }).join("")
+    + (sug ? `<div class="note upsell"><span>💡 ${esc(sug.txt)}</span><button data-up="${esc(sug.p.id)}" data-op="${esc(sug.op)}">Agregar</button></div>` : "");
   const z = ZONAS[ZONA];
   if(z && !z.pagos.includes(PAGO)) PAGO = z.pagos[0];
   foot.innerHTML = `
-    <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(subtotal())}</span></div>
+    <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(info.bruto)}</span></div>
+    ${info.combos.map(c => `<div class="tot save"><span>Combo par${c.k > 1 ? " x" + c.k : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
     <div class="tot"><span>Envío</span><span id="envioTxt">${z ? z.envio : "Según tu zona"}</span></div>
-    <div class="tot big"><span>Total</span><span>${gs(subtotal())}</span></div>
+    <div class="tot big"><span>Total</span><span>${gs(info.total)}</span></div>
     <label class="field">Tu nombre<input id="fNombre" value="${esc(NOMBRE)}" placeholder="Nombre y apellido" autocomplete="name"></label>
     <label class="field">¿Dónde recibís el pedido?<select id="fZona"><option value="">Elegí tu zona</option><option value="central" ${ZONA==="central"?"selected":""}>Asunción o Central</option><option value="interior" ${ZONA==="interior"?"selected":""}>Interior del país</option></select></label>
     <label class="field ${z?"":"hidden"}" id="rowCiudad">Ciudad o barrio<input id="fCiudad" value="${esc(CIUDAD)}" placeholder="Ej: Luque, Barrio Sajonia..."></label>
@@ -443,8 +824,11 @@ function renderCart(){
     <button class="btn wa-btn" id="pedir" ${z?"":"disabled"}>Enviar pedido por WhatsApp</button>`;
 }
 $("cartBody").addEventListener("click", e => {
-  const m = e.target.closest("[data-m]"), p = e.target.closest("[data-p]"), r = e.target.closest("[data-r]");
-  if(m) cambiar(m.dataset.m, -1); else if(p) cambiar(p.dataset.p, 1); else if(r) quitar(r.dataset.r);
+  const up = e.target.closest("[data-up]");
+  if(up){ if(sumar(up.dataset.up, 1, up.dataset.op)){ guardar(); renderCart(); } return; }
+  const b = e.target.closest("[data-m],[data-p],[data-r]"); if(!b) return;
+  const id = b.dataset.id, op = b.dataset.op || "";
+  if(b.hasAttribute("data-m")) cambiar(id, op, -1); else if(b.hasAttribute("data-p")) cambiar(id, op, 1); else quitar(id, op);
 });
 $("cartFoot").addEventListener("input", e => {
   if(e.target.id === "fNombre"){ NOMBRE = e.target.value; store("nv_nombre", NOMBRE); }
@@ -458,23 +842,39 @@ $("cartFoot").addEventListener("click", e => {
   if(!e.target.closest("#pedir")) return;
   const z = ZONAS[ZONA]; if(!z){ toast("Elegí tu zona de entrega."); return; }
   if(!NOMBRE.trim()){ toast("Escribí tu nombre para el pedido."); $("fNombre").focus(); return; }
-  const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
-  const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, "", `*Total productos: ${gs(subtotal())}*`,
+  const info = calcular();
+  const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre}${ci.op ? ` (${p.opTitulo}: ${ci.op})` : ""} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
+  const combos = info.combos.map(c => `Combo par${c.k > 1 ? " x" + c.k : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
+  const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "", `*Total productos: ${gs(info.total)}*`,
     `Entrega: ${z.nombre} (${z.envio})`, `Pago: ${PAGO || z.pagos[0]}`, `Nombre: ${NOMBRE.trim()}`, CIUDAD.trim() ? `Ciudad/barrio: ${CIUDAD.trim()}` : "", "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "")).join("\n");
-  window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  window.open(waLink(msg), "_blank", "noopener");
 });
-
 function abrirCarrito(){ cerrarFicha(); $("drawer").classList.add("on"); $("overlay").classList.add("on"); }
-function cerrarFicha(){ $("modal").classList.remove("on"); }
-function cerrarTodo(){ $("drawer").classList.remove("on"); $("modal").classList.remove("on"); $("overlay").classList.remove("on"); }
+function cerrarTodo(){ cerrarFicha(); $("drawer").classList.remove("on"); $("overlay").classList.remove("on"); }
 $("cartBtn").onclick = abrirCarrito; $("cartClose").onclick = cerrarTodo; $("overlay").onclick = cerrarTodo;
 document.addEventListener("keydown", e => { if(e.key === "Escape") cerrarTodo(); });
 
+/* =====================  PREGUNTAS FRECUENTES  ===================== */
+function pintarFAQ(lista){
+  $("faq").innerHTML = lista.map(f => `<details><summary>${esc(f.Pregunta)}</summary><div class="ans">${esc(f.Respuesta)}</div></details>`).join("");
+}
+async function cargarFAQ(){
+  pintarFAQ(FAQ_BASE);
+  if(!CONFIG.SHEET_ID || !CONFIG.FAQ_SHEET) return;
+  try{
+    const rows = await leerPestana(CONFIG.FAQ_SHEET);
+    // si la pestaña no existe, Google devuelve otra pestaña: solo se aceptan filas con Pregunta y Respuesta
+    const lista = rows.map(r => ({Pregunta: String(r.Pregunta || "").trim(), Respuesta: String(r.Respuesta || "").trim()})).filter(f => f.Pregunta && f.Respuesta);
+    if(lista.length) pintarFAQ(lista);
+  }catch(e){ /* se quedan las preguntas por defecto */ }
+}
+
 /* ---------- enlaces de WhatsApp y arranque ---------- */
-const waBase = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent("Hola Nex Vital! Quiero hacer una consulta.")}`;
+const waBase = waLink("Hola Nex Vital! Quiero hacer una consulta.");
 ["heroWa","footWa","waFloat"].forEach(id => $(id).href = waBase);
 $("yr").textContent = new Date().getFullYear();
 cargar();
+cargarFAQ();
 </script>
 </body>
 </html>
