@@ -219,7 +219,6 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .feats{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9rem;}
 .feats li{padding-left:26px;position:relative;}
 .feats li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:rgba(45,226,238,.15);color:var(--cy);font-size:.72rem;display:grid;place-items:center;font-weight:700;margin-top:2px;}
-.uso h4{font-family:'Sora',system-ui,sans-serif;font-size:.95rem;margin-bottom:6px;}
 .uso ol{list-style:none;counter-reset:u;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--muted);}
 .uso li{counter-increment:u;padding-left:32px;position:relative;}
 .uso li::before{content:counter(u);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--cy);color:#001418;font-weight:700;font-size:.76rem;display:grid;place-items:center;}
@@ -228,6 +227,15 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .upsell{margin:12px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;}
 .upsell button{flex:none;background:var(--cy);color:#001418;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.8rem;}
 .tot.save{color:var(--ok);}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;}
+.sec h4,.uso h4{font-family:'Sora',system-ui,sans-serif;font-size:.98rem;margin-bottom:10px;}
+.ideal{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ideal div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:var(--muted);}
+.ideal i{font-style:normal;font-size:1.25rem;line-height:1;}
+.ideal b{display:block;color:var(--text);font-size:.86rem;margin-bottom:2px;}
+.aviso{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+@media (max-width:380px){.ideal{grid-template-columns:1fr;}}
+
 
 /* ---- pie ---- */
 footer.site{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 90px;color:var(--muted);font-size:.88rem;}
@@ -497,6 +505,9 @@ function normalizar(r, i){
     comboTexto: g("ComboTexto","comboTexto"),
     caracteristicas: lista(g("Caracteristicas","Características","caracteristicas")),
     uso: lista(g("ModoDeUso","ComoUsar","Uso")),
+    beneficios: lista(g("Beneficios","beneficios")),
+    idealPara: lista(g("IdealPara","ParaQuien","Ideal para")),
+    nota: g("Nota","Aviso","nota"),
     id: urlSlug(g("Codigo","Código","codigo") || nombre) || ("p" + i),
     fila: i,
     nombre,
@@ -644,8 +655,15 @@ function abrirFicha(id, desdeLink){
   const comboOK = tieneCombo(p) && !ag && (!conOp || disp.length >= 2);
   const comboHTML = tieneCombo(p) ? `<div class="combo"><div><b>Combo par: ${gs(p.combo)}</b><span>${esc(textoCombo(p))} · <em>ahorrás ${gs(ahorroCombo(p))}</em></span></div>
       ${comboOK ? `<button class="btn btn-pri" id="mCombo">Llevar el par</button>` : `<span>Combo sin stock por ahora</span>`}</div>` : "";
-  const featsHTML = p.caracteristicas.length ? `<ul class="feats">${p.caracteristicas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
-  const usoHTML = p.uso.length ? `<div class="uso"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
+  const sec = (t, html) => `<div class="sec"><h4>${t}</h4>${html}</div>`;
+  const benHTML = p.beneficios.length ? sec("Beneficios", `<ul class="feats">${p.beneficios.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`) : "";
+  const idealHTML = p.idealPara.length ? sec("¿Para quién es?", `<div class="ideal">${p.idealPara.map(t => {
+      const m = t.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*(.*)$/u), ico = m ? m[1] : "✔️", txt = m ? m[2] : t;
+      const k = txt.match(/^([^:]{2,40}):\s*(.+)$/);
+      return `<div><i>${esc(ico)}</i><span>${k ? `<b>${esc(k[1])}</b>${esc(k[2])}` : esc(txt)}</span></div>`; }).join("")}</div>`) : "";
+  const notaHTML = p.nota ? `<p class="aviso">ⓘ ${esc(p.nota)}</p>` : "";
+  const featsHTML = p.caracteristicas.length ? sec("Características", `<ul class="feats">${p.caracteristicas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`) : "";
+  const usoHTML = p.uso.length ? `<div class="uso sec"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
   $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
     <div class="grid2">
       <div class="gal">
@@ -657,12 +675,15 @@ function abrirFicha(id, desdeLink){
         <div class="price"><strong style="font-size:1.4rem">${gs(final(p))}</strong>${p.promo?`<s>${gs(p.precio)}</s> <span class="badge" style="position:static">-${descuento(p)}%</span>`:""}${conOp?` <span class="stockline">por unidad</span>`:""}</div>
         <div class="stockline" id="mStock"></div>
         <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
-        ${featsHTML}
         ${opsHTML}
         <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
         ${comboHTML}
-        ${usoHTML}
         <div class="note">🚚 Envío gratis en Asunción y Central · 📦 Encomiendas a todo el país</div>
+        ${benHTML}
+        ${idealHTML}
+        ${featsHTML}
+        ${usoHTML}
+        ${notaHTML}
         <div class="mbtns">
           <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
           <button class="btn btn-sec" id="mShare">↗ Compartir</button>
