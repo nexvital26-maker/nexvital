@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nex Vital | Tienda online en Paraguay</title>
-<meta name="description" content="Nex Vital: productos de salud, bienestar, juguetes, ropa y más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo Paraguay.">
+<meta name="description" content="Nex Vital: productos de salud, bienestar, juguetes, ropa y más. Envío gratis a todo Paraguay por tiempo limitado y pago al recibir en Asunción y Central.">
 <meta name="theme-color" content="#05090c">
 <link rel="canonical" href="https://nexvital26-maker.github.io/nexvital/">
 <link rel="icon" href="logo.jpg.jpeg">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Nex Vital">
 <meta property="og:locale" content="es_PY">
 <meta property="og:title" content="Nex Vital | Tienda online en Paraguay">
-<meta property="og:description" content="Salud, bienestar, juguetes y más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo el país.">
+<meta property="og:description" content="Salud, bienestar, juguetes y más. Envío gratis a todo Paraguay por tiempo limitado. Pagás al recibir en Asunción y Central.">
 <meta property="og:url" content="https://nexvital26-maker.github.io/nexvital/">
 <meta property="og:image" content="https://nexvital26-maker.github.io/nexvital/compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -83,11 +83,33 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .hero-logo{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 80px -10px var(--glow);}
 .hero-logo img{border-radius:50%;width:100%;height:100%;object-fit:cover;}
 
-.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0;}
-.perk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.84rem;display:flex;gap:10px;align-items:center;}
-.perk b{display:block;font-size:.88rem;}
+.banner{display:block;background:var(--bg);border-bottom:1px solid var(--line);line-height:0;}
+.banner img{width:100%;height:auto;display:block;}
+.banner:not(.ok){min-height:min(125vw,520px);}
+@media (min-width:781px){.banner:not(.ok){min-height:min(36vw,700px);} .banner img{max-width:1920px;margin:0 auto;}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 0 6px;}
+.perk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.84rem;display:flex;gap:12px;align-items:center;}
+.perk b{display:block;font-size:.95rem;font-family:'Sora',system-ui,sans-serif;}
 .perk span{color:var(--muted);}
-.perk i{font-style:normal;font-size:1.3rem;}
+.perk i{font-style:normal;font-size:1.6rem;flex:none;width:44px;height:44px;border-radius:12px;background:rgba(45,226,238,.08);display:grid;place-items:center;}
+.perk i.wa-ico{background:#25d366;}
+.perk i.wa-ico svg{width:26px;height:26px;fill:#fff;}
+.dots{display:none;justify-content:center;gap:6px;padding-bottom:4px;}
+.dots button{width:7px;height:7px;border-radius:999px;border:none;background:var(--line);padding:0;transition:.2s;}
+.dots button.on{width:20px;background:var(--cy);}
+/* buscador con sugerencias */
+.sugs{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);overflow:hidden;z-index:50;line-height:1.35;}
+.sug{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line);}
+.sug:hover,.sug.act{background:rgba(45,226,238,.08);}
+.sug img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--card);}
+.sug .n{font-size:.88rem;font-weight:600;color:var(--text);}
+.sug .n mark{background:none;color:var(--cy);}
+.sug .c{font-size:.72rem;color:var(--muted);}
+.sug .pr{font-family:'Sora',system-ui,sans-serif;font-size:.84rem;white-space:nowrap;}
+.sug-all{display:block;width:100%;text-align:center;padding:11px;font-size:.84rem;color:var(--cy);background:none;border:none;font-weight:600;}
+.sug-all:hover{background:rgba(45,226,238,.06);}
+.sug-none{padding:16px;font-size:.86rem;color:var(--muted);text-align:center;}
+.sug-none a{color:var(--cy);}
 
 /* ---- secciones ---- */
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:26px 0 14px;}
@@ -253,7 +275,11 @@ footer.site a{color:var(--cy);text-decoration:none;}
   .hero p{margin-left:auto;margin-right:auto;}
   .hero .cta{justify-content:center;}
   .hero-logo{order:-1;width:150px;}
-  .perks{grid-template-columns:1fr 1fr;}
+  .perks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;}
+  .perks::-webkit-scrollbar{display:none;}
+  .perk{flex:0 0 100%;scroll-snap-align:center;}
+  .dots{display:flex;}
+  .sugs{position:fixed;left:8px;right:8px;top:70px;max-height:calc(100vh - 90px);overflow-y:auto;}
   .modal .grid2{grid-template-columns:1fr;}
   .modal{top:auto;bottom:0;left:0;transform:translateY(30px);width:100%;max-height:94vh;border-radius:20px 20px 0 0;}
   .modal.on{transform:none;}
@@ -276,10 +302,11 @@ footer.site a{color:var(--cy);text-decoration:none;}
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.jpg.jpeg" alt="Nex Vital"><span>Nex <b>Vital</b></span></a>
     <nav class="navlinks"><a href="#catalogo">Productos</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
-    <label class="search">
+    <div class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Buscar productos..." aria-label="Buscar productos" autocomplete="off">
-    </label>
+      <input id="q" type="search" placeholder="Buscar productos..." aria-label="Buscar productos" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sugs">
+      <div class="sugs hidden" id="sugs" role="listbox"></div>
+    </div>
     <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
       <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
       <span class="cart-count" id="cartCount">0</span>
@@ -287,11 +314,18 @@ footer.site a{color:var(--cy);text-decoration:none;}
   </div>
 </div>
 
-<section class="hero">
+<a class="banner" id="banner" href="#catalogo" aria-label="Envío gratis a todo Paraguay por tiempo limitado. Ver productos">
+  <picture>
+    <source media="(min-width:781px)" srcset="portada-pc.jpg">
+    <img src="portada-cel.jpg" alt="Envío gratis a todo Paraguay por tiempo limitado. Pagás al recibir en Asunción y Central" onload="this.closest('.banner').classList.add('ok')" onerror="sinPortada()">
+  </picture>
+</a>
+
+<section class="hero hidden" id="hero">
   <div class="wrap">
     <div>
-      <h1>Productos que cuidan tu <em>vitalidad</em>, directo a tu puerta</h1>
-      <p>Salud, bienestar, juguetes y mucho más. Envío gratis en Asunción y Central, pago contra entrega y encomiendas a todo Paraguay.</p>
+      <h1>Envío gratis a <em>todo Paraguay</em></h1>
+      <p>Salud, bienestar, juguetes y mucho más. Envío gratis a todo Paraguay por tiempo limitado y pago al recibir en Asunción y Central.</p>
       <div class="cta">
         <a class="btn btn-pri" href="#catalogo">Ver productos</a>
         <a class="btn btn-sec" id="heroWa" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
@@ -302,12 +336,12 @@ footer.site a{color:var(--cy);text-decoration:none;}
 </section>
 
 <div class="wrap">
-  <div class="perks">
-    <div class="perk"><i>🚚</i><div><b>Envío gratis</b><span>Asunción y Central</span></div></div>
-    <div class="perk"><i>💵</i><div><b>Pagás al recibir</b><span>Delivery en Asunción y Central</span></div></div>
-    <div class="perk"><i>📦</i><div><b>Todo Paraguay</b><span>Encomiendas al interior</span></div></div>
-    <div class="perk"><i>💬</i><div><b>Atención por WhatsApp</b><span>Respondemos tus dudas</span></div></div>
+  <div class="perks" id="perks">
+    <div class="perk"><i>🚚</i><div><b>Envío gratis a todo Paraguay</b><span>Por tiempo limitado · delivery en Asunción y Central, encomienda al interior</span></div></div>
+    <div class="perk"><i>💵</i><div><b>Pagás al recibir</b><span>En Asunción y Central, en efectivo o transferencia</span></div></div>
+    <div class="perk"><i class="wa-ico"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.1-1.55A9.93 9.93 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.34-2 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.4c.26-.3.57-.37.76-.37h.55c.18 0 .42-.07.65.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/></svg></i><div><b>Atención por WhatsApp</b><span>Te asesoramos antes y después de tu compra</span></div></div>
   </div>
+  <div class="dots" id="perkDots"><button class="on" aria-label="Beneficio 1"></button><button aria-label="Beneficio 2"></button><button aria-label="Beneficio 3"></button></div>
 
   <section id="secOfertas" class="hidden">
     <div class="section-head"><h2>🔥 Ofertas<small>Precios especiales por tiempo limitado</small></h2></div>
@@ -342,7 +376,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
     <div class="steps">
       <div class="step"><b>1</b><h3>Elegí tus productos</h3><p>Agregalos al carrito. Podés sumar varios productos en un mismo pedido.</p></div>
       <div class="step"><b>2</b><h3>Enviá el pedido por WhatsApp</h3><p>Elegí tu zona y forma de pago. El pedido nos llega armado por WhatsApp.</p></div>
-      <div class="step"><b>3</b><h3>Recibilo</h3><p>Te confirmamos disponibilidad y coordinamos la entrega. En Asunción y Central el envío es gratis.</p></div>
+      <div class="step"><b>3</b><h3>Recibilo</h3><p>Te confirmamos disponibilidad y coordinamos la entrega. El envío es gratis a todo Paraguay, por tiempo limitado.</p></div>
     </div>
   </section>
 
@@ -356,7 +390,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
   <div class="wrap">
     <div class="cols">
       <div><h4>Nex Vital</h4>Productos de salud, bienestar y más, con atención personalizada por WhatsApp.</div>
-      <div><h4>Envíos y pagos</h4>Asunción y Central: envío gratis, pago contra entrega o transferencia.<br>Interior del país: encomienda, pago por transferencia.<br>Horarios y zonas de delivery: los coordinamos por WhatsApp.</div>
+      <div><h4>Envíos y pagos</h4>Envío gratis a todo Paraguay, por tiempo limitado.<br>Asunción y Central: delivery, pagás al recibir en efectivo o por transferencia.<br>Interior del país: encomienda, pago por adelantado (transferencia, giro o depósito).<br>Horarios y zonas de delivery: los coordinamos por WhatsApp.</div>
       <div><h4>Contacto</h4><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp 0994 423 270</a></div>
     </div>
     <p class="copy">© <span id="yr"></span> Nex Vital · Paraguay</p>
@@ -393,9 +427,9 @@ const CONFIG = {
 /* Preguntas frecuentes por defecto (se reemplazan si existe la pestaña FAQ en la planilla) */
 const FAQ_BASE = [
   {Pregunta:"¿Cómo hago un pedido?", Respuesta:"Agregá los productos al carrito, elegí tu zona y forma de pago y tocá \"Enviar pedido por WhatsApp\". Te respondemos para confirmar disponibilidad y coordinar la entrega."},
-  {Pregunta:"¿Cuánto cuesta el envío?", Respuesta:"En Asunción y Central el delivery es gratis. Al interior del país enviamos por encomienda y el costo lo coordinamos por WhatsApp."},
-  {Pregunta:"¿Cómo puedo pagar?", Respuesta:"Asunción y Central: en efectivo al recibir (contra entrega) o por transferencia.\nInterior del país: por transferencia."},
-  {Pregunta:"¿Hacen envíos a todo el país?", Respuesta:"Sí. Al interior enviamos por encomienda a todo Paraguay."},
+  {Pregunta:"¿Cuánto cuesta el envío?", Respuesta:"Por tiempo limitado, el envío es gratis a todo Paraguay: delivery en Asunción y Central y encomienda al interior."},
+  {Pregunta:"¿Cómo puedo pagar?", Respuesta:"Asunción y Central: en efectivo al recibir (contra entrega) o por transferencia.\nInterior del país: por adelantado, con transferencia bancaria, giro o depósito. Te pasamos los datos por WhatsApp."},
+  {Pregunta:"¿Hacen envíos a todo el país?", Respuesta:"Sí. Enviamos por encomienda a todo Paraguay y, por tiempo limitado, el envío es gratis."},
   {Pregunta:"¿En qué horario entregan?", Respuesta:"Los horarios y zonas de delivery los coordinamos con vos por WhatsApp al confirmar el pedido."},
   {Pregunta:"¿Tengo otra consulta?", Respuesta:"Escribinos por WhatsApp al 0994 423 270 y te respondemos."}
 ];
@@ -601,20 +635,71 @@ function chips(){
   $("chips").innerHTML = cats.map(c => `<button class="chip ${c===CAT?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; CAT = b.dataset.c; chips(); render(); });
-$("q").addEventListener("input", e => {
-  QUERY = slug(e.target.value); render();
-  if(QUERY && window.scrollY < $("catalogo").offsetTop - 120) $("catalogo").scrollIntoView({behavior:"smooth"});
+/* =====================  BUSCADOR CON SUGERENCIAS  ===================== */
+let SUG = [], SUG_I = -1;
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/* orden: empieza con lo escrito > una palabra del nombre empieza así > lo contiene > aparece en categoría/descripción */
+function buscar(q){
+  q = slug(q); if(!q) return [];
+  const empiezaPalabra = (t) => new RegExp("(^|[^a-z0-9])" + escRe(q)).test(t);
+  return PRODUCTS.map(p => {
+    const n = slug(p.nombre), resto = slug([p.categoria, p.descripcion, p.caracteristicas.join(" "), p.opciones.map(o => o.nombre).join(" ")].join(" "));
+    const sc = n.startsWith(q) ? 0 : empiezaPalabra(n) ? 1 : n.includes(q) ? 2 : empiezaPalabra(resto) ? 3 : resto.includes(q) ? 4 : -1;
+    return {p, sc};
+  }).filter(x => x.sc >= 0).sort((a, b) => a.sc - b.sc || agotado(a.p) - agotado(b.p) || porDefecto(a.p, b.p)).map(x => x.p);
+}
+function resaltar(nombre, q){
+  const n = slug(nombre); q = slug(q);
+  if(n.length !== nombre.length || !q) return esc(nombre);
+  const m = new RegExp("(^|[^a-z0-9])" + escRe(q)).exec(n);
+  const i = m ? m.index + m[1].length : n.indexOf(q);
+  if(i < 0) return esc(nombre);
+  return esc(nombre.slice(0, i)) + "<mark>" + esc(nombre.slice(i, i + q.length)) + "</mark>" + esc(nombre.slice(i + q.length));
+}
+function pintarSugs(){
+  const raw = $("q").value.trim(), box = $("sugs");
+  if(!raw){ cerrarSugs(); return; }
+  const res = buscar(raw); SUG = res.slice(0, 6); SUG_I = -1;
+  box.innerHTML = res.length
+    ? SUG.map(p => `<div class="sug" role="option" data-sug="${esc(p.id)}">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`}
+        <div><div class="n">${resaltar(p.nombre, raw)}</div><div class="c">${esc(p.categoria)}${agotado(p) ? " · Agotado" : ""}</div></div>
+        <div class="pr">${gs(final(p))}</div></div>`).join("") + `<button class="sug-all" data-all>Ver todos los resultados (${res.length})</button>`
+    : `<div class="sug-none">No encontramos "${esc(raw)}".<br><a href="${esc(waLink(`Hola Nex Vital! Estoy buscando: ${raw}`))}" target="_blank" rel="noopener">Consultanos por WhatsApp</a></div>`;
+  box.classList.remove("hidden"); $("q").setAttribute("aria-expanded", "true");
+}
+function cerrarSugs(){ $("sugs").classList.add("hidden"); $("q").setAttribute("aria-expanded", "false"); SUG_I = -1; }
+function verTodos(){ cerrarSugs(); $("q").blur(); CAT = "Todos"; if(PRODUCTS.length){ chips(); render(); } $("catalogo").scrollIntoView({behavior: "smooth"}); }
+function elegirSug(id){ cerrarSugs(); $("q").blur(); abrirFicha(id); }
+$("q").addEventListener("input", e => { QUERY = slug(e.target.value); if(PRODUCTS.length) render(); pintarSugs(); });
+$("q").addEventListener("focus", () => { if($("q").value.trim()) pintarSugs(); });
+$("q").addEventListener("keydown", e => {
+  const items = [...$("sugs").querySelectorAll(".sug")];
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if(!items.length) return; e.preventDefault();
+    SUG_I = (SUG_I + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((x, k) => x.classList.toggle("act", k === SUG_I));
+  } else if(e.key === "Enter"){
+    e.preventDefault();
+    if(SUG_I >= 0 && SUG[SUG_I]) elegirSug(SUG[SUG_I].id); else if($("q").value.trim()) verTodos();
+  } else if(e.key === "Escape") cerrarSugs();
 });
+$("sugs").addEventListener("mousedown", e => { if(!e.target.closest("a")) e.preventDefault(); });
+$("sugs").addEventListener("click", e => {
+  const s = e.target.closest("[data-sug]"); if(s){ elegirSug(s.dataset.sug); return; }
+  if(e.target.closest("[data-all]")) verTodos();
+});
+document.addEventListener("click", e => { if(!e.target.closest(".search")) cerrarSugs(); });
+
 $("sort").addEventListener("change", e => { ORDEN = e.target.value; render(); });
 
 function render(){
-  let lista = PRODUCTS.filter(p => (CAT==="Todos" || p.categoria===CAT) && (!QUERY || slug(p.nombre+" "+p.categoria+" "+p.descripcion).includes(QUERY)));
+  let lista = (QUERY ? buscar(QUERY) : PRODUCTS.slice()).filter(p => CAT==="Todos" || p.categoria===CAT);
   const sinStockAlFinal = (a, b) => agotado(a) - agotado(b);
   if(ORDEN === "asc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(a) - final(b));
   else if(ORDEN === "desc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(b) - final(a));
   else if(ORDEN === "ofertas") lista.sort((a,b) => sinStockAlFinal(a,b) || ahorroPct(b) - ahorroPct(a) || porDefecto(a,b));
   else if(ORDEN === "az") lista.sort((a,b) => a.nombre.localeCompare(b.nombre, "es"));
-  else lista.sort((a,b) => sinStockAlFinal(a,b) || porDefecto(a,b));
+  else if(!QUERY) lista.sort((a,b) => sinStockAlFinal(a,b) || porDefecto(a,b));   // con búsqueda se respeta el orden por relevancia
   $("count").textContent = lista.length + (lista.length===1 ? " producto" : " productos");
   $("grid").innerHTML = lista.length ? lista.map(cardHTML).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
 }
@@ -678,7 +763,7 @@ function abrirFicha(id, desdeLink){
         ${opsHTML}
         <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
         ${comboHTML}
-        <div class="note">🚚 Envío gratis en Asunción y Central · 📦 Encomiendas a todo el país</div>
+        <div class="note">🚚 Envío gratis a todo Paraguay por tiempo limitado · 💵 Pagás al recibir en Asunción y Central</div>
         ${benHTML}
         ${idealHTML}
         ${featsHTML}
@@ -811,8 +896,8 @@ function sugerenciaCombo(info){
 }
 
 const ZONAS = {
-  central: { nombre: "Asunción o Central", envio: "Envío gratis", pagos: ["Pago contra entrega (efectivo)", "Transferencia"], nota: "Delivery con envío gratis. Coordinamos horario y dirección por WhatsApp." },
-  interior: { nombre: "Interior del país", envio: "Encomienda (a coordinar)", pagos: ["Transferencia"], nota: "Enviamos por encomienda. El pago es por transferencia. Te pasamos los datos y coordinamos por WhatsApp." }
+  central: { nombre: "Asunción o Central", envio: "Gratis", pagos: ["Efectivo al recibir", "Transferencia"], nota: "Delivery gratis (promo por tiempo limitado). Pagás al recibir. Coordinamos horario y dirección por WhatsApp." },
+  interior: { nombre: "Interior del país", envio: "Gratis", pagos: ["Transferencia", "Giro", "Depósito"], nota: "Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp." }
 };
 let ZONA = store("nv_zona") || "", PAGO = "", NOMBRE = store("nv_nombre") || "", CIUDAD = store("nv_ciudad") || "";
 if(!ZONAS[ZONA]) ZONA = "";
@@ -835,7 +920,7 @@ function renderCart(){
   foot.innerHTML = `
     <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(info.bruto)}</span></div>
     ${info.combos.map(c => `<div class="tot save"><span>Combo par${c.k > 1 ? " x" + c.k : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
-    <div class="tot"><span>Envío</span><span id="envioTxt">${z ? z.envio : "Según tu zona"}</span></div>
+    <div class="tot save"><span>Envío</span><span id="envioTxt">Gratis</span></div>
     <div class="tot big"><span>Total</span><span>${gs(info.total)}</span></div>
     <label class="field">Tu nombre<input id="fNombre" value="${esc(NOMBRE)}" placeholder="Nombre y apellido" autocomplete="name"></label>
     <label class="field">¿Dónde recibís el pedido?<select id="fZona"><option value="">Elegí tu zona</option><option value="central" ${ZONA==="central"?"selected":""}>Asunción o Central</option><option value="interior" ${ZONA==="interior"?"selected":""}>Interior del país</option></select></label>
@@ -867,7 +952,7 @@ $("cartFoot").addEventListener("click", e => {
   const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre}${ci.op ? ` (${p.opTitulo}: ${ci.op})` : ""} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
   const combos = info.combos.map(c => `Combo par${c.k > 1 ? " x" + c.k : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
   const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "", `*Total productos: ${gs(info.total)}*`,
-    `Entrega: ${z.nombre} (${z.envio})`, `Pago: ${PAGO || z.pagos[0]}`, `Nombre: ${NOMBRE.trim()}`, CIUDAD.trim() ? `Ciudad/barrio: ${CIUDAD.trim()}` : "", "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "")).join("\n");
+    `Entrega: ${z.nombre} (envío gratis)`, `Pago: ${PAGO || z.pagos[0]}`, `Nombre: ${NOMBRE.trim()}`, CIUDAD.trim() ? `Ciudad/barrio: ${CIUDAD.trim()}` : "", "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "")).join("\n");
   window.open(waLink(msg), "_blank", "noopener");
 });
 function abrirCarrito(){ cerrarFicha(); $("drawer").classList.add("on"); $("overlay").classList.add("on"); }
@@ -894,6 +979,19 @@ async function cargarFAQ(){
 const waBase = waLink("Hola Nex Vital! Quiero hacer una consulta.");
 ["heroWa","footWa","waFloat"].forEach(id => $(id).href = waBase);
 $("yr").textContent = new Date().getFullYear();
+/* portada: si no hay imagen, se muestra la portada de texto */
+function sinPortada(){ const b = $("banner"); if(b) b.classList.add("hidden"); $("hero").classList.remove("hidden"); }
+/* beneficios: en celular pasan solos cada 3 s; se pausa si el usuario los toca */
+(function(){
+  const box = $("perks"), dots = [...$("perkDots").children]; let i = 0, pausa = 0;
+  const movil = () => getComputedStyle($("perkDots")).display !== "none";
+  const ir = n => { i = (n + dots.length) % dots.length; box.scrollTo({left: box.clientWidth * i, behavior: "smooth"}); };
+  box.addEventListener("scroll", () => { const n = Math.round(box.scrollLeft / Math.max(1, box.clientWidth)); dots.forEach((d, j) => d.classList.toggle("on", j === n)); i = n; }, {passive: true});
+  ["touchstart","pointerdown"].forEach(ev => box.addEventListener(ev, () => pausa = Date.now() + 8000, {passive: true}));
+  dots.forEach((d, j) => d.onclick = () => { pausa = Date.now() + 8000; ir(j); });
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => { if(movil() && Date.now() > pausa && !document.hidden) ir(i + 1); }, 3000);
+})();
 cargar();
 cargarFAQ();
 </script>
