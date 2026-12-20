@@ -249,6 +249,30 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .upsell{margin:12px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;}
 .upsell button{flex:none;background:var(--cy);color:#001418;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.8rem;}
 .tot.save{color:var(--ok);}
+/* ficha extendida */
+.acc{display:flex;flex-direction:column;gap:6px;}
+.acc details{background:var(--bg);border:1px solid var(--line);border-radius:12px;}
+.acc details[open]{border-color:rgba(45,226,238,.4);}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 38px 11px 12px;font-size:.9rem;font-weight:600;position:relative;}
+.acc summary::-webkit-details-marker{display:none;}
+.acc summary::after{content:"▾";position:absolute;right:14px;color:var(--cy);transition:.2s;}
+.acc details[open] summary::after{transform:rotate(180deg);}
+.acc summary i{font-style:normal;font-size:1.1rem;width:24px;text-align:center;}
+.acc p{padding:0 14px 12px 46px;font-size:.86rem;color:var(--muted);}
+.mlong{padding:0 22px 22px;display:flex;flex-direction:column;gap:14px;}
+.infoimgs{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:6px;}
+.infoimgs img{width:100%;max-width:560px;border-radius:16px;border:1px solid var(--line);}
+.pq .faq{padding-bottom:0;}
+.vid{width:100%;height:100%;background:#000;display:grid;place-items:center;}
+.vid iframe,.vid video{width:100%;height:100%;border:0;object-fit:contain;}
+.gal .thumbs button.play{position:relative;}
+.gal .thumbs button.play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:1rem;}
+.mbar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,19,24,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:.25s;margin-top:-1px;pointer-events:none;}
+.mbar.on{transform:none;pointer-events:auto;}
+.mbar small{display:block;color:var(--muted);font-size:.74rem;}
+.mbar strong{font-family:'Sora',system-ui,sans-serif;font-size:1.05rem;}
+.mbar .btn{padding:11px 18px;}
+
 /* cinta de anuncios */
 .cinta{background:linear-gradient(90deg,#c8102e,#ef233c);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);overflow:hidden;height:34px;display:flex;align-items:center;font-size:.82rem;font-weight:600;white-space:nowrap;}
 .cinta-track{display:flex;width:max-content;animation:cinta var(--dur,30s) linear infinite;}
@@ -602,6 +626,11 @@ function normalizar(r, i){
     comboTexto: g("ComboTexto","comboTexto"),
     caracteristicas: lista(g("Caracteristicas","Características","caracteristicas")),
     uso: lista(g("ModoDeUso","ComoUsar","Uso")),
+    detalles: lista(g("Detalles","detalles")),
+    incluye: lista(g("Incluye","QueIncluye","incluye")),
+    preguntas: lista(g("PreguntasProducto","Preguntas")).map(t => { const m = t.match(/^(¿?[^?]+\?)\s*(.+)$/); return m ? {q: m[1].trim(), a: m[2].trim()} : null; }).filter(Boolean),
+    infoImgs: String(g("ImagenesInfo","Infografias")).split(/\r?\n|[|,]/).map(fotoURL).filter(Boolean),
+    video: g("Video","video"),
     beneficios: lista(g("Beneficios","beneficios")),
     idealPara: lista(g("IdealPara","ParaQuien","Ideal para")),
     nota: g("Nota","Aviso","nota"),
@@ -829,11 +858,24 @@ function abrirFicha(id, desdeLink){
   const featsHTML = p.caracteristicas.length ? sec("Características", lista(p.caracteristicas)) : "";
   const usoHTML = p.uso.length ? `<div class="uso sec"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
   const notaHTML = p.nota ? `<p class="aviso">ⓘ ${esc(p.nota)}</p>` : "";
+  const icoTxt = t => { const m = t.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*(.*)$/u); return m ? [m[1], m[2]] : ["✔️", t]; };
+  const detHTML = p.detalles.length ? sec("Características", `<div class="acc">${p.detalles.map(t => { const [ico, txt] = icoTxt(t); const k = txt.match(/^([^:]{2,60}):\s*(.+)$/);
+      return k ? `<details><summary><i>${esc(ico)}</i>${esc(k[1])}</summary><p>${esc(k[2])}</p></details>` : `<details><summary><i>${esc(ico)}</i>${esc(txt)}</summary></details>`; }).join("")}</div>`) : "";
+  const incHTML = p.incluye.length ? sec("📦 Qué incluye", lista(p.incluye)) : "";
+  const infoHTML = p.infoImgs.length ? `<div class="infoimgs">${p.infoImgs.map((f, i) => `<img loading="lazy" src="${esc(f)}" alt="${esc(p.nombre)} – información ${i+1}" onerror="this.remove()">`).join("")}</div>` : "";
+  const pregHTML = p.preguntas.length ? `<div class="sec pq"><h4>Preguntas sobre este producto</h4><div class="faq">${p.preguntas.map(f => `<details><summary>${esc(f.q)}</summary><div class="ans">${esc(f.a)}</div></details>`).join("")}</div></div>` : "";
+  /* galería: fotos + video (en 2.º lugar) */
+  const media = fotos.map(f => ({t: "img", src: f}));
+  const yt = (p.video.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+  const mp4 = !yt && /\.(mp4|webm)(\?.*)?$/i.test(p.video) ? fotoURL(p.video) : "";
+  if(yt || mp4) media.splice(Math.min(1, media.length), 0, yt ? {t: "yt", id: yt} : {t: "mp4", src: mp4});
+  const mediaHTML = m => m.t === "yt" ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m.id}?rel=0&playsinline=1" loading="lazy" title="Video de ${esc(p.nombre)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : m.t === "mp4" ? `<div class="vid"><video src="${esc(m.src)}" autoplay muted loop playsinline preload="metadata"></video></div>` : null;
   $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
     <div class="grid2">
       <div class="gal">
-        <div class="track" id="gTrack">${fotos.map((f, i) => `<div>${imgTag(f, p.nombre + (fotos.length > 1 ? " – foto " + (i+1) : ""), i > 0)}</div>`).join("")}</div>
-        ${fotos.length > 1 ? `<div class="thumbs" id="gThumbs">${fotos.map((f, i) => `<button class="${i?"":"on"}" data-i="${i}" aria-label="Ver foto ${i+1}">${imgTag(f, "", true)}</button>`).join("")}</div>` : ""}
+        <div class="track" id="gTrack">${media.map((m, i) => `<div>${mediaHTML(m) || imgTag(m.src, p.nombre + (media.length > 1 ? " – foto " + (i+1) : ""), i > 0)}</div>`).join("")}</div>
+        ${media.length > 1 ? `<div class="thumbs" id="gThumbs">${media.map((m, i) => `<button class="${i?"":"on"} ${m.t !== "img" ? "play" : ""}" data-i="${i}" aria-label="${m.t !== "img" ? "Ver video" : "Ver foto " + (i+1)}">${imgTag(m.t === "img" ? m.src : fotos[0], "", true)}</button>`).join("")}</div>` : ""}
       </div>
       <div class="mtxt"><span class="cat" style="color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;">${esc(p.categoria)}</span>
         <h2>${esc(p.nombre)}</h2>
@@ -845,13 +887,19 @@ function abrirFicha(id, desdeLink){
         <div class="stockline" id="mStock"></div>
         <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
         <div class="sellos"><span>✓ Compra segura: confirmás tu pedido por WhatsApp antes de pagar</span><span>✓ En Asunción y Central pagás al recibir</span></div>
-        ${benHTML}${idealHTML}${featsHTML}${usoHTML}${notaHTML}
-        <div class="mbtns">
-          <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
-          <button class="btn btn-sec" id="mShare">↗ Compartir</button>
-        </div>
+        ${benHTML}${idealHTML}${detHTML}${featsHTML}${usoHTML}${incHTML}
       </div>
-    </div>`;
+    </div>
+    <div class="mlong">
+      ${infoHTML}
+      ${pregHTML}
+      ${notaHTML}
+      <div class="mbtns">
+        <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
+        <button class="btn btn-sec" id="mShare">↗ Compartir</button>
+      </div>
+    </div>
+    ${ag ? "" : `<div class="mbar" id="mBar"><div><small id="mBarLbl"></small><strong id="mBarPre"></strong></div><button class="btn btn-pri" id="mBarBtn">Agregar al carrito</button></div>`}`;
   $("modal").classList.add("on"); $("overlay").classList.add("on"); $("modal").scrollTop = 0;
   const pintarStock = () => {
     const el = $("mStock"); let txt = "";
@@ -861,12 +909,20 @@ function abrirFicha(id, desdeLink){
   };
   pintarStock();
   $("mClose").onclick = cerrarTodo;
+  const pintarBarra = () => { if(!$("mBar")) return; const par = OFERTA === "par";
+    $("mBarLbl").textContent = par ? "Llevá el par" : (conOp && SEL ? `Llevá 1 · ${SEL}` : "Llevá 1"); $("mBarPre").textContent = gs(par ? p.combo : final(p)); };
+  pintarBarra();
+  if($("mBar")){
+    $("mBarBtn").onclick = () => $("mAdd").click();
+    $("modal").onscroll = () => { const bar = $("mBar"), btn = $("mAdd"); if(!bar || !btn) return;
+      bar.classList.toggle("on", btn.getBoundingClientRect().bottom < $("modal").getBoundingClientRect().top + 10); };
+  }
   $("mOfertas").onclick = e => { const b = e.target.closest("[data-of]"); if(!b) return;
     if(b.dataset.of === "par" && !comboOK){ toast("El par no está disponible por ahora."); return; }
     OFERTA = b.dataset.of; $("mOfertas").querySelectorAll(".oferta").forEach(x => x.classList.toggle("on", x === b));
-    $("mOptsWrap").classList.toggle("hidden", OFERTA !== "1"); pintarStock(); };
+    $("mOptsWrap").classList.toggle("hidden", OFERTA !== "1"); pintarStock(); pintarBarra(); };
   if(conOp) $("mOpts").onclick = e => { const b = e.target.closest("[data-op]"); if(!b || b.disabled) return; SEL = b.dataset.op;
-    $("mOpts").classList.remove("need"); $("mOpts").querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); pintarStock(); };
+    $("mOpts").classList.remove("need"); $("mOpts").querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); pintarStock(); pintarBarra(); };
   if(!ag) $("mAdd").onclick = () => {
     if(OFERTA === "par"){ agregarCombo(p); return; }
     if(conOp && !SEL){ const o = $("mOpts"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); o.scrollIntoView({block:"center", behavior:"smooth"}); toast(`Elegí ${p.opTitulo.toLowerCase()} antes de agregar.`); return; }
