@@ -276,8 +276,8 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .infoimgs{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:6px;}
 .infoimgs img{width:100%;max-width:560px;border-radius:16px;border:1px solid var(--line);}
 .pq .faq{padding-bottom:0;}
-.vid{width:100%;height:100%;background:#000;display:grid;place-items:center;}
-.vid iframe,.vid video{width:100%;height:100%;border:0;object-fit:contain;}
+.vid{position:relative;width:100%;height:100%;background:#000;overflow:hidden;}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;}
 .gal .thumbs button.play{position:relative;}
 .gal .thumbs button.play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:1rem;}
 .mbar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,19,24,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:.25s;margin-top:-1px;pointer-events:none;}
@@ -909,13 +909,15 @@ function abrirFicha(id, desdeLink){
   let nInfo = 0;
   const imgsDe = sec => { const l = p.infoImgs.filter(x => x.sec === sec); return l.length ? `<div class="infoimgs">${l.map(x => `<img loading="lazy" src="${esc(x.src)}" alt="${esc(p.nombre)} – información ${++nInfo}" onerror="this.remove()">`).join("")}</div>` : ""; };
   const pregHTML = p.preguntas.length ? `<div class="sec pq"><h4>Preguntas sobre este producto</h4><div class="faq">${p.preguntas.map(f => `<details><summary>${esc(f.q)}</summary><div class="ans">${esc(f.a)}</div></details>`).join("")}</div></div>` : "";
-  /* galería: fotos + video (en 2.º lugar) */
+  /* galería: fotos + uno o varios videos (desde el 2.º lugar); en la planilla van separados por comas */
   const media = fotos.map(f => ({t: "img", src: f}));
-  const yt = (p.video.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
-  const mp4 = !yt && /\.(mp4|webm)(\?.*)?$/i.test(p.video) ? fotoURL(p.video) : "";
-  if(yt || mp4) media.splice(Math.min(1, media.length), 0, yt ? {t: "yt", id: yt} : {t: "mp4", src: mp4});
+  const videos = p.video.split(/\s*[,|\n]\s*/).filter(Boolean).map(v => {
+    const yt = (v.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+    return yt ? {t: "yt", id: yt} : /\.(mp4|webm)(\?.*)?$/i.test(v) ? {t: "mp4", src: fotoURL(v)} : null;
+  }).filter(m => m && (m.id || m.src));
+  media.splice(Math.min(1, media.length), 0, ...videos);
   const mediaHTML = m => m.t === "yt" ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m.id}?rel=0&playsinline=1" loading="lazy" title="Video de ${esc(p.nombre)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-    : m.t === "mp4" ? `<div class="vid"><video src="${esc(m.src)}" autoplay muted loop playsinline preload="metadata"></video></div>` : null;
+    : m.t === "mp4" ? `<div class="vid"><video src="${esc(m.src)}" muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata"></video></div>` : null;
   $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
     <div class="grid2">
       <div class="gal">
@@ -985,6 +987,12 @@ function abrirFicha(id, desdeLink){
   }
   $("mShare").onclick = () => compartir(p);
   const track = $("gTrack"), thumbs = $("gThumbs");
+  /* solo se reproduce el video que está a la vista */
+  const vids = [...track.querySelectorAll("video")];
+  if(vids.length && "IntersectionObserver" in window){
+    const ob = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && e.target.isConnected) e.target.play().catch(() => {}); else e.target.pause(); }), {threshold: .6});
+    vids.forEach(v => ob.observe(v));
+  }
   if(thumbs){
     thumbs.onclick = e => { const b = e.target.closest("[data-i]"); if(!b) return; track.scrollTo({left: track.clientWidth * +b.dataset.i, behavior:"smooth"}); };
     track.onscroll = () => { const i = Math.round(track.scrollLeft / track.clientWidth); thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", i === j)); };
@@ -1022,9 +1030,11 @@ function compartir(p){
   if(navigator.share){ navigator.share({title: p.nombre, text: txt, url}).catch(() => {}); return; }
   window.open("https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url), "_blank", "noopener");
 }
+/* al cerrar la ficha se cortan los videos, para que no sigan sonando */
+function cortarVideos(){ $("modal").querySelectorAll("video").forEach(v => v.pause()); $("modal").querySelectorAll(".vid").forEach(v => v.remove()); }
 function cerrarFicha(){
   if(!fichaAbierta) return;
-  $("modal").classList.remove("on"); fichaAbierta = null; document.title = "Nex Vital | Tienda online en Paraguay";
+  cortarVideos(); $("modal").classList.remove("on"); fichaAbierta = null; document.title = "Nex Vital | Tienda online en Paraguay";
   if(location.hash.startsWith("#p/")){
     if(fichaConHistorial){ fichaConHistorial = false; history.back(); }
     else history.replaceState(null, "", location.pathname + location.search);
@@ -1037,7 +1047,7 @@ function abrirDesdeLink(){
 window.addEventListener("popstate", () => {
   const m = location.hash.match(/^#p\/(.+)$/);
   if(m && find(decodeURIComponent(m[1]))){ fichaConHistorial = false; abrirFicha(decodeURIComponent(m[1]), true); }
-  else if(fichaAbierta){ fichaConHistorial = false; $("modal").classList.remove("on"); fichaAbierta = null; if(!$("drawer").classList.contains("on")) $("overlay").classList.remove("on"); document.title = "Nex Vital | Tienda online en Paraguay"; }
+  else if(fichaAbierta){ fichaConHistorial = false; cortarVideos(); $("modal").classList.remove("on"); fichaAbierta = null; if(!$("drawer").classList.contains("on")) $("overlay").classList.remove("on"); document.title = "Nex Vital | Tienda online en Paraguay"; }
 });
 
 /* =====================  CARRITO  ===================== */
