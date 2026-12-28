@@ -277,6 +277,11 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .infoimgs img{width:100%;max-width:560px;border-radius:16px;border:1px solid var(--line);}
 .pq .faq{padding-bottom:0;}
 .vid{position:relative;width:100%;height:100%;background:#000;overflow:hidden;}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.vids::-webkit-scrollbar{display:none;}
+.vids .vid{flex:0 0 min(78%,300px);height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);scroll-snap-align:center;}
+.vids .vid:first-child{margin-left:auto;}
+.vids .vid:last-child{margin-right:auto;}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;}
 .gal .thumbs button.play{position:relative;}
 .gal .thumbs button.play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:1rem;}
@@ -909,13 +914,12 @@ function abrirFicha(id, desdeLink){
   let nInfo = 0;
   const imgsDe = sec => { const l = p.infoImgs.filter(x => x.sec === sec); return l.length ? `<div class="infoimgs">${l.map(x => `<img loading="lazy" src="${esc(x.src)}" alt="${esc(p.nombre)} – información ${++nInfo}" onerror="this.remove()">`).join("")}</div>` : ""; };
   const pregHTML = p.preguntas.length ? `<div class="sec pq"><h4>Preguntas sobre este producto</h4><div class="faq">${p.preguntas.map(f => `<details><summary>${esc(f.q)}</summary><div class="ans">${esc(f.a)}</div></details>`).join("")}</div></div>` : "";
-  /* galería: fotos + uno o varios videos (desde el 2.º lugar); en la planilla van separados por comas */
+  /* galería: solo fotos. Los videos (uno o varios, separados por comas en la planilla) van en su sección, más abajo */
   const media = fotos.map(f => ({t: "img", src: f}));
   const videos = p.video.split(/\s*[,|\n]\s*/).filter(Boolean).map(v => {
     const yt = (v.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
     return yt ? {t: "yt", id: yt} : /\.(mp4|webm)(\?.*)?$/i.test(v) ? {t: "mp4", src: fotoURL(v)} : null;
   }).filter(m => m && (m.id || m.src));
-  media.splice(Math.min(1, media.length), 0, ...videos);
   const mediaHTML = m => m.t === "yt" ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m.id}?rel=0&playsinline=1" loading="lazy" title="Video de ${esc(p.nombre)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
     : m.t === "mp4" ? `<div class="vid"><video src="${esc(m.src)}" muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata"></video></div>` : null;
   $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
@@ -942,6 +946,7 @@ function abrirFicha(id, desdeLink){
       </div>
     </div>
     <div class="mlong">
+      ${videos.length ? `<div class="sec"><h4>🎬 Miralo en acción</h4><div class="vids" id="mVids">${videos.map(mediaHTML).join("")}</div>${videos.length > 1 ? `<div class="dots" id="mVidDots" style="padding-top:10px">${videos.map((v, i) => `<button class="${i ? "" : "on"}" aria-label="Video ${i+1}"></button>`).join("")}</div>` : ""}</div>` : ""}
       ${imgsDe("")}
       ${pregHTML}
       ${notaHTML}
@@ -987,8 +992,15 @@ function abrirFicha(id, desdeLink){
   }
   $("mShare").onclick = () => compartir(p);
   const track = $("gTrack"), thumbs = $("gThumbs");
+  /* carrusel de videos: se desliza con el dedo y los puntos marcan cuál se ve */
+  if($("mVidDots")){
+    const caja = $("mVids"), pts = [...$("mVidDots").children], centro = x => x.offsetLeft + x.offsetWidth / 2;
+    caja.addEventListener("scroll", () => { const c = caja.offsetLeft + caja.scrollLeft + caja.clientWidth / 2, fin = caja.scrollLeft + caja.clientWidth >= caja.scrollWidth - 2;
+      const ds = [...caja.children].map(x => Math.abs(centro(x) - c)), n = caja.scrollLeft < 2 ? 0 : fin ? pts.length - 1 : ds.indexOf(Math.min(...ds)); pts.forEach((d, j) => d.classList.toggle("on", j === n)); }, {passive: true});
+    pts.forEach((d, j) => d.onclick = () => caja.scrollTo({left: centro(caja.children[j]) - caja.offsetLeft - caja.clientWidth / 2, behavior: "smooth"}));
+  }
   /* solo se reproduce el video que está a la vista */
-  const vids = [...track.querySelectorAll("video")];
+  const vids = [...$("modal").querySelectorAll("video")];
   if(vids.length && "IntersectionObserver" in window){
     const ob = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && e.target.isConnected) e.target.play().catch(() => {}); else e.target.pause(); }), {threshold: .6});
     vids.forEach(v => ob.observe(v));
