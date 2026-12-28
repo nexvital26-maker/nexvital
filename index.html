@@ -293,6 +293,10 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;}
 .cinta-track span{padding:0 28px;position:relative;}
 .cinta-track span::after{content:"•";position:absolute;right:-4px;opacity:.5;}
 .cinta:hover .cinta-track{animation-play-state:paused;}
+/* cinta debajo del precio, en la ficha del producto */
+.cinta.fcinta{background:rgba(45,226,238,.08);border:1px solid var(--cy2);border-radius:12px;color:var(--text);text-shadow:none;height:42px;font-size:.84rem;min-width:0;}
+.fcinta .cinta-track span{padding:0 18px;}
+.fcinta .cinta-track span::after{color:var(--cy);opacity:1;right:-3px;}
 @keyframes cinta{to{transform:translateX(-50%);}}
 @media (prefers-reduced-motion:reduce){.cinta{overflow-x:auto;}.cinta-track{animation:none !important;}}
 /* urgencia */
@@ -485,7 +489,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
     <div class="steps" id="steps">
       <div class="step"><b>1</b><h3>Elegí tus productos</h3><p>Agregalos al carrito. Podés sumar varios productos en un mismo pedido.</p></div>
       <div class="step"><b>2</b><h3>Enviá el pedido por WhatsApp</h3><p>Elegí tu zona y forma de pago. El pedido nos llega armado por WhatsApp.</p></div>
-      <div class="step"><b>3</b><h3>Recibilo</h3><p>Asunción y Central: en el día. Interior: de 24 a 48 horas, según la ciudad. El envío es gratis a todo Paraguay, por tiempo limitado.</p></div>
+      <div class="step"><b>3</b><h3>Recibilo</h3><p>Asunción y Central: en el día. Interior: <span data-plazo="interior"></span>. El envío es gratis a todo Paraguay, por tiempo limitado.</p></div>
     </div>
     <div class="dots" id="stepDots"><button class="on" aria-label="Paso 1"></button><button aria-label="Paso 2"></button><button aria-label="Paso 3"></button></div>
   </section>
@@ -500,7 +504,7 @@ footer.site a{color:var(--cy);text-decoration:none;}
   <div class="wrap">
     <div class="cols">
       <div><h4>Nex Vital</h4>Productos de salud, bienestar y más, con atención personalizada por WhatsApp.</div>
-      <div><h4>Envíos y pagos</h4>Envío gratis a todo Paraguay, por tiempo limitado.<br>Asunción y Central: delivery en el día, pagás al recibir en efectivo o por transferencia.<br>Interior del país: encomienda en 24 a 48 horas según la ciudad, pago por adelantado (transferencia, giro o depósito).<br>Horarios y zonas de delivery: los coordinamos por WhatsApp.</div>
+      <div><h4>Envíos y pagos</h4>Envío gratis a todo Paraguay, por tiempo limitado.<br>Asunción y Central: delivery en el día, pagás al recibir en efectivo o por transferencia.<br>Interior del país: encomienda en <span data-plazo="interior"></span>, pago por adelantado (transferencia, giro o depósito).<br>Horarios y zonas de delivery: los coordinamos por WhatsApp.</div>
       <div><h4>Contacto</h4><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp 0994 423 270</a></div>
     </div>
     <p class="copy">© <span id="yr"></span> Nex Vital · Paraguay</p>
@@ -535,13 +539,16 @@ const CONFIG = {
   MAX_SIN_STOCK: 20                  // tope por pedido cuando la columna Stock está vacía
 };
 
+/* PLAZOS DE ENTREGA: se cambian solo acá y se actualizan en toda la tienda */
+const PLAZOS = { central: "En el día", interior: "24 a 48 horas, según la ciudad" };
+
 /* Preguntas frecuentes por defecto (se reemplazan si existe la pestaña FAQ en la planilla) */
 const FAQ_BASE = [
   {Pregunta:"¿Cómo hago un pedido?", Respuesta:"Agregá los productos al carrito, completá tus datos y tocá \"Hacer pedido por WhatsApp\". Te respondemos para confirmar disponibilidad y coordinar la entrega."},
   {Pregunta:"¿Cuánto cuesta el envío?", Respuesta:"Por tiempo limitado, el envío es gratis a todo Paraguay: delivery en Asunción y Central y encomienda al interior."},
   {Pregunta:"¿Cómo puedo pagar?", Respuesta:"Asunción y Central: en efectivo al recibir (contra entrega) o por transferencia.\nInterior del país: por adelantado, con transferencia bancaria, giro o depósito. Te pasamos los datos por WhatsApp."},
   {Pregunta:"¿Hacen envíos a todo el país?", Respuesta:"Sí. Enviamos por encomienda a todo Paraguay y, por tiempo limitado, el envío es gratis."},
-  {Pregunta:"¿Cuánto tarda en llegar?", Respuesta:"Asunción y Central: en el día.\nInterior del país: de 24 a 48 horas, según la ciudad."},
+  {Pregunta:"¿Cuánto tarda en llegar?", Respuesta:`Asunción y Central: ${PLAZOS.central.toLowerCase()}.\nInterior del país: ${PLAZOS.interior}.`},
   {Pregunta:"¿En qué horario entregan?", Respuesta:"Los horarios y zonas de delivery los coordinamos con vos por WhatsApp al confirmar el pedido."},
   {Pregunta:"¿Tengo otra consulta?", Respuesta:"Escribinos por WhatsApp al 0994 423 270 y te respondemos."}
 ];
@@ -920,6 +927,8 @@ function abrirFicha(id, desdeLink){
         <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
         <div class="urg"><span>🚚 Envío gratis a todo Paraguay · por tiempo limitado</span></div>
         <div class="ofertas" id="mOfertas">${ofertaHTML(p, "1", OFERTA === "1")}${tieneCombo(p) ? ofertaHTML(p, "par", OFERTA === "par") : ""}</div>
+        <div class="cinta fcinta" id="fCinta" aria-label="Precio, pago y entrega"><div class="cinta-track">${[0, 1].map(n => `<div${n ? ' aria-hidden="true"' : ""}>
+          <span>⭐ ${esc(p.nombre)}</span><span>🏷️ <b data-cinta-precio></b></span><span>🚚 Envío gratis a todo Paraguay por tiempo limitado</span><span>💵 Asunción y Central: pagás al recibir</span><span>📦 Asunción y Central: ${PLAZOS.central.toLowerCase()}</span><span>📍 Interior: ${PLAZOS.interior}</span></div>`).join("")}</div></div>
         ${tieneCombo(p) && !comboOK ? `<div class="stockline low">${esPar(p) ? "El par no está disponible por ahora: falta stock de un lado." : "El combo x2 no está disponible por ahora."}</div>` : ""}
         <div id="mOptsWrap" class="${OFERTA === "1" ? "" : "hidden"}">${opsHTML}</div>
         <div class="stockline" id="mStock"></div>
@@ -949,7 +958,9 @@ function abrirFicha(id, desdeLink){
   };
   pintarStock();
   $("mClose").onclick = cerrarTodo;
-  const pintarBarra = () => { if(!$("mBar")) return; const par = OFERTA === "par";
+  const pintarBarra = () => { const par = OFERTA === "par";
+    $("modal").querySelectorAll("[data-cinta-precio]").forEach(x => x.textContent = `${par ? llevaCombo(p) + " por " : ""}${gs(par ? p.combo : final(p))}`);
+    if(!$("mBar")) return;
     $("mBarLbl").textContent = par ? llevaCombo(p) : (conOp && SEL ? `Llevá 1 · ${SEL}` : "Llevá 1"); $("mBarPre").textContent = gs(par ? p.combo : final(p)); };
   pintarBarra();
   if($("mBar")){
@@ -1107,10 +1118,9 @@ function sugerenciaCombo(info){
   return null;
 }
 
-const PLAZOS = { central: "En el día", interior: "24 a 48 horas, según la ciudad" };
 const ZONAS = {
   central: { pagos: ["Efectivo al recibir", "Transferencia"], nota: "Entrega en el día. Delivery gratis (promo por tiempo limitado). Pagás al recibir. Coordinamos horario y dirección por WhatsApp." },
-  interior: { pagos: ["Transferencia", "Giro", "Depósito"], nota: "Entrega en 24 a 48 horas, según la ciudad. Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp." }
+  interior: { pagos: ["Transferencia", "Giro", "Depósito"], nota: `Entrega en ${PLAZOS.interior}. Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp.` }
 };
 /* departamentos y ciudades (distritos) de Paraguay: 17 departamentos + Asunción, 263 distritos */
 const DEPTOS = {"Asunción":["Asunción"],"Central":["Areguá","Capiatá","Fernando de la Mora","Guarambaré","Itá","Itauguá","Julián Augusto Saldívar","Lambaré","Limpio","Luque","Mariano Roque Alonso","Nueva Italia","Ñemby","San Antonio","San Lorenzo","Villa Elisa","Villeta","Ypacaraí","Ypané"],"Alto Paraguay":["Bahía Negra","Capitán Carmelo Peralta","Fuerte Olimpo","Puerto Casado"],"Alto Paraná":["Ciudad del Este","Doctor Juan León Mallorquín","Doctor Raúl Peña","Domingo Martínez de Irala","Hernandarias","Iruña","Itakyry","Juan Emiliano O'Leary","Los Cedrales","Mbaracayú","Minga Guazú","Minga Porá","Naranjal","Ñacunday","Presidente Franco","San Alberto","San Cristóbal","Santa Fe del Paraná","Santa Rita","Santa Rosa del Monday","Tavapy","Yguazú"],"Amambay":["Bella Vista Norte","Capitán Bado","Cerro Corá","Karapaí","Pedro Juan Caballero","Zanja Pytá"],"Boquerón":["Boquerón","Filadelfia","Loma Plata","Mariscal José Félix Estigarribia"],"Caaguazú":["Caaguazú","Carayaó","Coronel Oviedo","Doctor Cecilio Báez","Doctor Juan Eulogio Estigarribia","Doctor Juan Manuel Frutos","José Domingo Ocampos","La Pastora","Mariscal Francisco Solano López","Nueva Londres","Nueva Toledo","Raúl Arsenio Oviedo","Regimiento de Infantería Tres Corrales","Repatriación","San Joaquín","San José de los Arroyos","Santa Rosa del Mbutuy","Simón Bolívar","Tembiaporá","Tres de Febrero","Vaquería","Yhú"],"Caazapá":["Abaí","Buena Vista","Caazapá","Doctor Moisés Santiago Bertoni","Fulgencio Yegros","General Higinio Morínigo","Maciel","San Juan Nepomuceno","Tavaí","Tres de Mayo","Yuty"],"Canindeyú":["Corpus Christi","Curuguaty","General Francisco Caballero Álvarez","Itanará","Katueté","La Paloma del Espíritu Santo","Laurel","Maracaná","Nueva Esperanza","Puerto Adela","Salto del Guairá","Villa Ygatimí","Yasy Cañy","Yby Pytá","Ybyrarobaná","Ypejhú"],"Concepción":["Arroyito","Azotey","Belén","Concepción","Horqueta","Itacuá","Loreto","Paso Barreto","Paso Horqueta","San Alfredo","San Carlos del Apa","San Lázaro","Sargento José Félix López","Yby Yaú"],"Cordillera":["Altos","Arroyos y Esteros","Atyrá","Caacupé","Caraguatay","Emboscada","Eusebio Ayala","Isla Pucú","Itacurubí de la Cordillera","Juan de Mena","Loma Grande","Mbocayaty del Yhaguy","Nueva Colombia","Piribebuy","Primero de Marzo","San Bernardino","San José Obrero","Santa Elena","Tobatí","Valenzuela"],"Guairá":["Borja","Capitán Mauricio José Troche","Coronel Martínez","Doctor Botrell","Félix Pérez Cardozo","General Eugenio Alejandrino Garay","Independencia","Itapé","Iturbe","José A. Fassardi","Mbocayaty del Guairá","Natalicio Talavera","Ñumí","Paso Yobái","San Salvador","Tebicuary","Villarrica","Yataity del Guairá"],"Itapúa":["Alto Verá","Bella Vista","Cambyretá","Capitán Meza","Capitán Miranda","Carlos Antonio López","Carmen del Paraná","Coronel José Félix Bogado","Edelira","Encarnación","Fram","General Artigas","General Delgado","Hohenau","Itapúa Poty","Jesús de Tavarangüé","José Leandro Oviedo","La Paz","Mayor Julio Dionisio Otaño","Natalio","Nueva Alborada","Obligado","Pirapó","San Cosme y Damián","San Juan del Paraná","San Pedro del Paraná","San Rafael del Paraná","Tomás Romero Pereira","Trinidad","Yatytay"],"Misiones":["Ayolas","San Ignacio Guazú","San Juan Bautista","San Miguel","San Patricio","Santa María de Fe","Santa Rosa de Lima","Santiago","Villa Florida","Yabebyry"],"Ñeembucú":["Alberdi","Cerrito","Desmochados","General José Eduvigis Díaz","Guazú Cuá","Humaitá","Isla Umbú","Laureles","Mayor José Martínez","Paso de Patria","Pilar","San Juan Bautista de Ñeembucú","Tacuaras","Villa Franca","Villa Oliva","Villalbín"],"Paraguarí":["Acahay","Caapucú","Carapeguá","Escobar","General Bernardino Caballero","La Colmena","María Antonia","Mbuyapey","Paraguarí","Pirayú","Quiindy","Quyquyhó","San Roque González de Santa Cruz","Sapucai","Tebicuarymí","Yaguarón","Ybycuí","Ybytymí"],"Presidente Hayes":["Benjamín Aceval","Campo Aceval","General José María Bruguez","José Falcón","Nanawa","Nueva Asunción","Puerto Pinasco","Teniente Esteban Martínez","Teniente Primero Manuel Irala Fernández","Villa Hayes"],"San Pedro":["Antequera","Capiibary","Choré","General Elizardo Aquino","General Isidoro Resquín","Guayaibí","Itacurubí del Rosario","Liberación","Lima","Nueva Germania","San José del Rosario","San Estanislao","San Pablo","San Pedro de Ycuamandiyú","San Vicente Pancholo","Santa Rosa del Aguaray","Tacuatí","Unión","Veinticinco de Diciembre","Villa del Rosario","Yataity del Norte","Yrybucuá"]};
@@ -1252,6 +1262,7 @@ function carrusel(idCaja, idPuntos, ms){
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
     setInterval(() => { if(movil() && visible && Date.now() > pausa && !document.hidden) ir(i + 1); }, ms);
 }
+document.querySelectorAll("[data-plazo]").forEach(x => x.textContent = PLAZOS[x.dataset.plazo]);
 carrusel("perks", "perkDots", 3000);
 carrusel("steps", "stepDots", 4500);
 cargar();
