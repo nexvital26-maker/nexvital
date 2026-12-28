@@ -453,4 +453,810 @@ footer.site a{color:var(--cy);text-decoration:none;}
   <div class="perks" id="perks">
     <div class="perk"><i>🚚</i><div><b>Envío gratis a todo Paraguay</b><span>Por tiempo limitado · delivery en Asunción y Central, encomienda al interior</span></div></div>
     <div class="perk"><i>💵</i><div><b>Pagás al recibir</b><span>En Asunción y Central, en efectivo o transferencia</span></div></div>
-    <div class="perk"><i class="wa-ico"><svg vie
+    <div class="perk"><i class="wa-ico"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.1-1.55A9.93 9.93 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.34-2 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.4c.26-.3.57-.37.76-.37h.55c.18 0 .42-.07.65.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/></svg></i><div><b>Atención por WhatsApp</b><span>Te asesoramos antes y después de tu compra</span></div></div>
+  </div>
+  <div class="dots" id="perkDots"><button class="on" aria-label="Beneficio 1"></button><button aria-label="Beneficio 2"></button><button aria-label="Beneficio 3"></button></div>
+
+  <section id="secOfertas" class="hidden">
+    <div class="section-head"><h2>🏷️ Ofertas<small>Precios especiales por tiempo limitado</small></h2></div>
+    <div class="rail" id="railOfertas"></div>
+  </section>
+
+  <section>
+    <div class="section-head" id="catalogo">
+      <h2>Nuestros productos</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select class="sortsel hidden" id="sort" aria-label="Ordenar productos">
+        <option value="rec">Recomendados</option>
+        <option value="ofertas">Ofertas primero</option>
+        <option value="asc">Menor precio</option>
+        <option value="desc">Mayor precio</option>
+        <option value="az">Nombre A–Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Cargando productos…</div></div>
+  </section>
+
+  <section id="como-comprar">
+    <div class="section-head"><h2>Cómo comprar</h2></div>
+    <div class="steps" id="steps">
+      <div class="step"><b>1</b><h3>Elegí tus productos</h3><p>Agregalos al carrito. Podés sumar varios productos en un mismo pedido.</p></div>
+      <div class="step"><b>2</b><h3>Enviá el pedido por WhatsApp</h3><p>Elegí tu zona y forma de pago. El pedido nos llega armado por WhatsApp.</p></div>
+      <div class="step"><b>3</b><h3>Recibilo</h3><p>Asunción y Central: en el día. Interior: de 24 a 48 horas, según la ciudad. El envío es gratis a todo Paraguay, por tiempo limitado.</p></div>
+    </div>
+    <div class="dots" id="stepDots"><button class="on" aria-label="Paso 1"></button><button aria-label="Paso 2"></button><button aria-label="Paso 3"></button></div>
+  </section>
+
+  <section id="preguntas">
+    <div class="section-head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Nex Vital</h4>Productos de salud, bienestar y más, con atención personalizada por WhatsApp.</div>
+      <div><h4>Envíos y pagos</h4>Envío gratis a todo Paraguay, por tiempo limitado.<br>Asunción y Central: delivery en el día, pagás al recibir en efectivo o por transferencia.<br>Interior del país: encomienda en 24 a 48 horas según la ciudad, pago por adelantado (transferencia, giro o depósito).<br>Horarios y zonas de delivery: los coordinamos por WhatsApp.</div>
+      <div><h4>Contacto</h4><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp 0994 423 270</a></div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Nex Vital · Paraguay</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.1-1.55A9.93 9.93 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.34-2 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.4c.26-.3.57-.37.76-.37h.55c.18 0 .42-.07.65.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <header><h3>Tu carrito</h3><button class="x" id="cartClose" aria-label="Cerrar">×</button></header>
+  <div class="body" id="cartBody"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-label="Elegir opción"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================  CONFIGURACIÓN  ===================== */
+const CONFIG = {
+  NEGOCIO: "Nex Vital",
+  WHATSAPP: "595994423270",          // formato internacional, sin + ni 0 inicial
+  SHEET_ID: "17xF16OOV3ZbEgWXvFG8CNUcb1KDTwW8yexwpKEwxtGo",
+  SHEET_NAME: "Productos",
+  FAQ_SHEET: "FAQ",                  // pestaña opcional con columnas Pregunta y Respuesta
+  POCAS_UNIDADES: 3,                 // desde cuántas unidades se muestra "Últimas unidades"
+  MAX_SIN_STOCK: 20                  // tope por pedido cuando la columna Stock está vacía
+};
+
+/* Preguntas frecuentes por defecto (se reemplazan si existe la pestaña FAQ en la planilla) */
+const FAQ_BASE = [
+  {Pregunta:"¿Cómo hago un pedido?", Respuesta:"Agregá los productos al carrito, completá tus datos y tocá \"Hacer pedido por WhatsApp\". Te respondemos para confirmar disponibilidad y coordinar la entrega."},
+  {Pregunta:"¿Cuánto cuesta el envío?", Respuesta:"Por tiempo limitado, el envío es gratis a todo Paraguay: delivery en Asunción y Central y encomienda al interior."},
+  {Pregunta:"¿Cómo puedo pagar?", Respuesta:"Asunción y Central: en efectivo al recibir (contra entrega) o por transferencia.\nInterior del país: por adelantado, con transferencia bancaria, giro o depósito. Te pasamos los datos por WhatsApp."},
+  {Pregunta:"¿Hacen envíos a todo el país?", Respuesta:"Sí. Enviamos por encomienda a todo Paraguay y, por tiempo limitado, el envío es gratis."},
+  {Pregunta:"¿Cuánto tarda en llegar?", Respuesta:"Asunción y Central: en el día.\nInterior del país: de 24 a 48 horas, según la ciudad."},
+  {Pregunta:"¿En qué horario entregan?", Respuesta:"Los horarios y zonas de delivery los coordinamos con vos por WhatsApp al confirmar el pedido."},
+  {Pregunta:"¿Tengo otra consulta?", Respuesta:"Escribinos por WhatsApp al 0994 423 270 y te respondemos."}
+];
+
+/* ---------- productos de ejemplo (solo se usan si SHEET_ID está vacío) ---------- */
+function ph(emoji, c1, c2){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="240" font-size="150" text-anchor="middle">${emoji}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+const SAMPLE = [
+  {Codigo:"NV001", Nombre:"Rodillera de compresión", Categoria:"Salud y bienestar", Precio:"89000", PrecioPromo:"69000", Stock:"2", Estado:"publico", Destacado:"si", Imagen:ph("🦵","#0f3a44","#06191e"), Imagen2:ph("🏃","#0f3a44","#06191e"), Descripcion:"Ejemplo."},
+  {Codigo:"NV002", Nombre:"Avión dron de combate", Categoria:"Juguetes", Precio:"150000", PrecioPromo:"", Stock:"5", Estado:"publico", Imagen:ph("🛩️","#1a2f4a","#08121f"), Descripcion:"Ejemplo."},
+  {Codigo:"NV003", Nombre:"Gorro para dormir", Categoria:"Salud y bienestar", Precio:"35000", PrecioPromo:"29000", Stock:"0", Estado:"publico", Imagen:ph("😴","#2a2250","#0c0a1f"), Descripcion:"Ejemplo."}
+];
+
+/* =====================  UTILIDADES  ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function num(v){
+  if(v == null) return NaN;
+  let s = String(v).replace(/[^\d.,-]/g, "");
+  if(!s) return NaN;
+  // "170,000.00" (formato planilla) o "170.000" (formato paraguayo)
+  if(/,\d{3}\.\d{1,2}$/.test(s)) s = s.replace(/,/g, "");
+  else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else s = s.replace(/,/g, "");
+  const n = parseFloat(s);
+  return isNaN(n) ? NaN : n;
+}
+const gs = n => "Gs. " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const urlSlug = s => slug(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove("on"),2800); }
+function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const WA_PATH = '<path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.04L2 22l5.1-1.55A9.93 9.93 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.34-2 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.4c.26-.3.57-.37.76-.37h.55c.18 0 .42-.07.65.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/>';
+const waLink = txt => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(txt)}`;
+
+/* Acepta: nombre de archivo del repo (rodillera-1.jpg), link https directo o link de Google Drive */
+function fotoURL(v){
+  v = String(v || "").trim();
+  if(!v) return "";
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if(drive) return "https://lh3.googleusercontent.com/d/" + drive[1];
+  if(/^https?:\/\//i.test(v) || /^data:image\//i.test(v)) return v;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(v)) return "";       // otros esquemas (javascript:, etc.) no se aceptan
+  return v.replace(/^\.?\//, "");                     // archivo dentro del repositorio
+}
+const imgTag = (src, alt, lazy) => src
+  ? `<img ${lazy?'loading="lazy"':''} src="${esc(src)}" alt="${esc(alt)}" onerror="this.outerHTML='<div class=&quot;noimg&quot;><img src=&quot;logo.jpg.jpeg&quot; alt=&quot;&quot;></div>'">`
+  : `<div class="noimg"><img src="logo.jpg.jpeg" alt=""></div>`;
+
+/* =====================  LECTURA DE LA PLANILLA (3 caminos)  ===================== */
+function conTimeout(ms){ const c = new AbortController(); setTimeout(()=>c.abort(), ms); return c.signal; }
+async function viaOpensheet(nombre){
+  const r = await fetch(`https://opensheet.elk.sh/${CONFIG.SHEET_ID}/${encodeURIComponent(nombre)}`, {signal: conTimeout(8000)});
+  if(!r.ok) throw new Error("opensheet " + r.status);
+  const d = await r.json(); if(!Array.isArray(d)) throw new Error("respuesta inválida"); return d;
+}
+function viaGoogle(nombre){
+  return new Promise((resolve, reject) => {
+    const cb = "__gv_" + Math.random().toString(36).slice(2);
+    const s = document.createElement("script");
+    const limpiar = () => { clearTimeout(t); try{ delete window[cb]; }catch(e){ window[cb]=undefined; } s.remove(); };
+    const t = setTimeout(() => { limpiar(); reject(new Error("timeout")); }, 10000);
+    window[cb] = r => {
+      limpiar();
+      try{
+        if(!r || r.status !== "ok") throw new Error("respuesta inválida");
+        const cols = r.table.cols.map(c => c.label || "");
+        resolve(r.table.rows.map(row => { const o = {}; cols.forEach((l,i)=>{ if(!l) return; const c = row.c && row.c[i]; o[l] = c == null ? "" : (c.f != null ? String(c.f) : (c.v == null ? "" : String(c.v))); }); return o; }));
+      }catch(e){ reject(e); }
+    };
+    s.onerror = () => { limpiar(); reject(new Error("sin respuesta")); };
+    s.src = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&sheet=${encodeURIComponent(nombre)}&headers=1`;
+    document.head.appendChild(s);
+  });
+}
+async function leerPestana(nombre){
+  const k = "nv_cache_" + nombre; let d;
+  try{ d = await viaOpensheet(nombre); }
+  catch(e1){
+    try{ d = await viaGoogle(nombre); }
+    catch(e2){ const g = store(k); if(g && Array.isArray(g.d)) return g.d; throw new Error("No se pudo leer la planilla"); }
+  }
+  store(k, {t: Date.now(), d}); return d;
+}
+
+/* =====================  PRODUCTOS  ===================== */
+let PRODUCTS = [], CART = store("nv_cart") || [], CAT = "Todos", QUERY = "", ORDEN = "rec";
+function normalizar(r, i){
+  const g = (...ks) => { for(const k of ks){ if(r[k] != null && String(r[k]).trim() !== "") return String(r[k]).trim(); } return ""; };
+  const precio = num(g("Precio","precio")), promoN = num(g("PrecioPromo","Promo","promo"));
+  const stockTxt = g("Stock","stock"), stock = num(stockTxt);
+  const nombre = g("Nombre","Producto","nombre");
+  const fotos = [g("Imagen","imagen","Foto"), g("Imagen2","Foto2"), g("Imagen3","Foto3"), g("Imagen4","Foto4")].flatMap(x => x.split(/\s*[|,]\s*/)).map(fotoURL).filter(Boolean);
+  const orden = num(g("Orden","orden"));
+  const combo = num(g("PrecioCombo","PrecioPar","Combo"));
+  const lista = t => String(t || "").split(/\r?\n|\s*\|\s*/).map(x => x.replace(/^[-•✓*\d.)\s]+/, "").trim()).filter(Boolean);
+  // Opciones: "Derecho:5, Izquierdo:3"  (el número es el stock de cada opción; sin número = sin dato)
+  const opciones = String(g("Opciones","opciones")).split(/\r?\n|[,;]/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^(.*?)\s*[:=]\s*(\d+)\s*$/);
+    return m ? {nombre: m[1].trim(), stock: parseInt(m[2], 10)} : {nombre: x, stock: null};
+  }).filter(o => o.nombre);
+  return {
+    opTitulo: g("OpcionTitulo","Opcion","opcion") || "Opción",
+    opciones,
+    combo: isNaN(combo) ? 0 : combo,
+    comboTexto: g("ComboTexto","comboTexto"),
+    caracteristicas: lista(g("Caracteristicas","Características","caracteristicas")),
+    uso: lista(g("ModoDeUso","ComoUsar","Uso")),
+    detalles: lista(g("Detalles","detalles")),
+    incluye: lista(g("Incluye","QueIncluye","incluye")),
+    preguntas: lista(g("PreguntasProducto","Preguntas")).map(t => { const m = t.match(/^(¿?[^?]+\?)\s*(.+)$/); return m ? {q: m[1].trim(), a: m[2].trim()} : null; }).filter(Boolean),
+    infoImgs: String(g("ImagenesInfo","Infografias")).split(/\r?\n|[|,]/).map(x => {   // "uso: foto.jpg" va dentro de esa sección; sin prefijo, al final de la ficha
+      const m = x.trim().match(/^(beneficios|ideal|detalles|uso|incluye)\s*:\s*(.+)$/i);
+      return {sec: m ? m[1].toLowerCase() : "", src: fotoURL(m ? m[2] : x)}; }).filter(x => x.src),
+    video: g("Video","video"),
+    beneficios: lista(g("Beneficios","beneficios")),
+    idealPara: lista(g("IdealPara","ParaQuien","Ideal para")),
+    nota: g("Nota","Aviso","nota"),
+    id: urlSlug(g("Codigo","Código","codigo") || nombre) || ("p" + i),
+    fila: i,
+    nombre,
+    categoria: g("Categoria","Categoría","categoria") || "Otros",
+    precio: isNaN(precio) ? 0 : precio,
+    promo: (!isNaN(promoN) && promoN > 0 && promoN < precio) ? promoN : 0,
+    stock: stockTxt === "" || isNaN(stock) ? null : Math.max(0, Math.floor(stock)),   // null = sin dato de stock
+    estado: slug(g("Estado","estado") || "publico"),
+    destacado: ["si","x","1","true","destacado"].includes(slug(g("Destacado","destacado"))),
+    orden: isNaN(orden) ? Infinity : orden,
+    fotos,
+    descripcion: g("Descripcion","Descripción","descripcion")
+  };
+}
+const final = p => p.promo || p.precio;
+const find = id => PRODUCTS.find(p => p.id === id);
+/* stock: por opción si el producto tiene opciones; null = sin dato (se permite hasta MAX_SIN_STOCK) */
+const stockOp = (p, op) => { if(!p.opciones.length) return p.stock; const o = p.opciones.find(x => x.nombre === op); return o ? o.stock : 0; };
+const stockTotal = p => p.opciones.length ? (p.opciones.some(o => o.stock === null) ? null : p.opciones.reduce((s, o) => s + o.stock, 0)) : p.stock;
+const agotado = p => { const s = stockTotal(p); return s !== null && s <= 0; };
+const pocas = p => { const s = stockTotal(p); return s !== null && s > 0 && s <= CONFIG.POCAS_UNIDADES; };
+const tope = (p, op) => { const s = stockOp(p, op); return s === null ? CONFIG.MAX_SIN_STOCK : s; };
+const descuento = p => p.promo ? Math.round((1 - p.promo/p.precio)*100) : 0;
+const tieneCombo = p => p.combo > 0 && p.combo < final(p) * 2 && (!p.opciones.length || p.opciones.length >= 2);
+const ahorroCombo = p => tieneCombo(p) ? final(p) * 2 - p.combo : 0;
+const pctCombo = p => tieneCombo(p) ? Math.round((1 - p.combo / (p.precio * 2)) * 100) : 0;   // frente al precio original
+/* con opciones (lado, talle) el combo es "el par"; sin opciones son 2 unidades iguales */
+const esPar = p => p.opciones.length > 0;
+const nomCombo = p => esPar(p) ? "Combo par" : "Combo x2";
+const llevaCombo = p => esPar(p) ? "Llevá el par" : "Llevá 2";
+const textoCombo = p => p.comboTexto || (p.opciones.length ? `1 de cada ${p.opTitulo.toLowerCase()}` : "2 unidades");
+const opDisponibles = p => p.opciones.filter(o => o.stock === null || o.stock > 0);
+/* cantidad de combos armables: sin opciones, de a 2; con opciones, 2 opciones distintas por combo */
+function combosEn(p, cantidades){
+  if(!tieneCombo(p)) return 0;
+  const tot = cantidades.reduce((s, n) => s + n, 0);
+  if(!p.opciones.length) return Math.floor(tot / 2);
+  return Math.min(Math.floor(tot / 2), tot - Math.max(0, ...cantidades));
+}
+const porDefecto = (a, b) => (a.orden - b.orden) || (a.fila - b.fila);
+
+async function cargar(){
+  let rows;
+  if(!CONFIG.SHEET_ID){ rows = SAMPLE; $("sampleBanner").classList.remove("hidden"); }
+  else{
+    try{ rows = await leerPestana(CONFIG.SHEET_NAME); }
+    catch(e){ $("grid").innerHTML = `<div class="empty">No pudimos cargar los productos en este momento.<br><button class="btn btn-sec" onclick="location.reload()">Reintentar</button></div>`; return; }
+  }
+  const vistos = new Set();
+  PRODUCTS = rows.map(normalizar).filter(p => p.nombre && p.estado !== "oculto" && p.precio > 0)
+    .map(p => { let id = p.id, n = 2; while(vistos.has(id)) id = p.id + "-" + (n++); vistos.add(id); p.id = id; return p; })
+    .sort(porDefecto);
+  CART = CART.filter(ci => { const p = find(ci.id); if(!p) return false; ci.op = ci.op || "";
+    return p.opciones.length ? p.opciones.some(o => o.nombre === ci.op) : ci.op === ""; }); guardar();
+  renderCart();
+  if(!PRODUCTS.length){
+    $("count").textContent = "";
+    $("grid").innerHTML = `<div class="empty">Estamos cargando nuestro catálogo.<br>Mientras tanto, escribinos por WhatsApp y te contamos qué tenemos disponible.<br><a class="btn btn-pri" href="${esc(waLink("Hola Nex Vital! Quiero saber qué productos tienen disponibles."))}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`;
+    return;
+  }
+  $("sort").classList.remove("hidden");
+  chips(); rails(); render(); datosEstructurados(); abrirDesdeLink();
+}
+
+function cardHTML(p){
+  const off = descuento(p), b = [];
+  if(agotado(p)) b.push(`<span class="badge out">Agotado</span>`);
+  else{
+    if(off) b.push(`<span class="badge">-${off}%</span>`);
+    if(tieneCombo(p)) b.push(`<span class="badge star">${nomCombo(p)}</span>`);
+    if(pocas(p)) b.push(`<span class="badge low">¡Últimas unidades!</span>`);
+  }
+  const btn = agotado(p) ? "Sin stock" : "Agregar al carrito";
+  return `<article class="card" data-id="${esc(p.id)}">
+    <div class="ph">${imgTag(p.fotos[0], p.nombre, true)}<div class="badges">${b.join("")}</div></div>
+    <div class="info"><span class="cat">${esc(p.categoria)}</span><h3>${esc(p.nombre)}</h3>
+      <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}${tieneCombo(p) ? `<span class="combo-tag">${esPar(p) ? "Par" : "x2"}: ${gs(p.combo)}</span>` : ""}</div>
+      <span class="urg-mini">🚚 Envío gratis · por tiempo limitado</span>
+      <button class="add" data-add="${esc(p.id)}" ${agotado(p)?"disabled":""}>${btn}</button></div>
+  </article>`;
+}
+
+function rails(){
+  /* más vendidos: los productos con "si" en la columna Destacado, en el orden de la columna Orden */
+  const vend = PRODUCTS.filter(p => p.destacado && !agotado(p)).sort(porDefecto);
+  const ofertas = PRODUCTS.filter(p => (p.promo || tieneCombo(p)) && !agotado(p) && !vend.includes(p)).sort((a,b) => ahorroPct(b) - ahorroPct(a));
+  if(PRODUCTS.length < 4) ofertas.length = 0;   // con pocos productos esta franja repetiría el catálogo
+  $("railVendidos").innerHTML = vend.map(cardHTML).join("");
+  $("railVendidos").classList.toggle("pocos", vend.length <= 2);
+  $("railOfertas").innerHTML = ofertas.map(cardHTML).join("");
+  $("secVendidos").classList.toggle("hidden", !vend.length);
+  $("secOfertas").classList.toggle("hidden", !ofertas.length);
+  verFlechas();
+}
+function verFlechas(){ const v = $("railVendidos"); $("flechasVendidos").classList.toggle("hidden", v.scrollWidth <= v.clientWidth + 4); }
+addEventListener("resize", verFlechas);
+$("flechasVendidos").onclick = e => { const b = e.target.closest("[data-d]"), v = $("railVendidos"); if(b) v.scrollBy({left: +b.dataset.d * v.clientWidth * .8, behavior: "smooth"}); };
+
+function chips(){
+  const cats = ["Todos", ...Array.from(new Set(PRODUCTS.map(p => p.categoria)))];
+  $("chips").innerHTML = cats.map(c => `<button class="chip ${c===CAT?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; CAT = b.dataset.c; chips(); render(); });
+/* =====================  BUSCADOR CON SUGERENCIAS  ===================== */
+let SUG = [], SUG_I = -1;
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/* orden: empieza con lo escrito > una palabra del nombre empieza así > lo contiene > aparece en categoría/descripción */
+function buscar(q){
+  q = slug(q); if(!q) return [];
+  const empiezaPalabra = (t) => new RegExp("(^|[^a-z0-9])" + escRe(q)).test(t);
+  return PRODUCTS.map(p => {
+    const n = slug(p.nombre), resto = slug([p.categoria, p.descripcion, p.caracteristicas.join(" "), p.opciones.map(o => o.nombre).join(" ")].join(" "));
+    const sc = n.startsWith(q) ? 0 : empiezaPalabra(n) ? 1 : n.includes(q) ? 2 : empiezaPalabra(resto) ? 3 : resto.includes(q) ? 4 : -1;
+    return {p, sc};
+  }).filter(x => x.sc >= 0).sort((a, b) => a.sc - b.sc || agotado(a.p) - agotado(b.p) || porDefecto(a.p, b.p)).map(x => x.p);
+}
+function resaltar(nombre, q){
+  const n = slug(nombre); q = slug(q);
+  if(n.length !== nombre.length || !q) return esc(nombre);
+  const m = new RegExp("(^|[^a-z0-9])" + escRe(q)).exec(n);
+  const i = m ? m.index + m[1].length : n.indexOf(q);
+  if(i < 0) return esc(nombre);
+  return esc(nombre.slice(0, i)) + "<mark>" + esc(nombre.slice(i, i + q.length)) + "</mark>" + esc(nombre.slice(i + q.length));
+}
+function pintarSugs(){
+  const raw = $("q").value.trim(), box = $("sugs");
+  if(!raw){ cerrarSugs(); return; }
+  const res = buscar(raw); SUG = res.slice(0, 6); SUG_I = -1;
+  box.innerHTML = res.length
+    ? SUG.map(p => `<div class="sug" role="option" data-sug="${esc(p.id)}">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`}
+        <div><div class="n">${resaltar(p.nombre, raw)}</div><div class="c">${esc(p.categoria)}${agotado(p) ? " · Agotado" : ""}</div></div>
+        <div class="pr">${gs(final(p))}</div></div>`).join("") + `<button class="sug-all" data-all>Ver todos los resultados (${res.length})</button>`
+    : `<div class="sug-none">No encontramos "${esc(raw)}".<br><a href="${esc(waLink(`Hola Nex Vital! Estoy buscando: ${raw}`))}" target="_blank" rel="noopener">Consultanos por WhatsApp</a></div>`;
+  box.classList.remove("hidden"); $("q").setAttribute("aria-expanded", "true");
+}
+function cerrarSugs(){ $("sugs").classList.add("hidden"); $("q").setAttribute("aria-expanded", "false"); SUG_I = -1; }
+function verTodos(){ cerrarSugs(); $("q").blur(); CAT = "Todos"; if(PRODUCTS.length){ chips(); render(); } $("catalogo").scrollIntoView({behavior: "smooth"}); }
+function elegirSug(id){ cerrarSugs(); $("q").blur(); abrirFicha(id); }
+$("q").addEventListener("input", e => { QUERY = slug(e.target.value); if(PRODUCTS.length) render(); pintarSugs(); });
+$("q").addEventListener("focus", () => { if($("q").value.trim()) pintarSugs(); });
+$("q").addEventListener("keydown", e => {
+  const items = [...$("sugs").querySelectorAll(".sug")];
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if(!items.length) return; e.preventDefault();
+    SUG_I = (SUG_I + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((x, k) => x.classList.toggle("act", k === SUG_I));
+  } else if(e.key === "Enter"){
+    e.preventDefault();
+    if(SUG_I >= 0 && SUG[SUG_I]) elegirSug(SUG[SUG_I].id); else if($("q").value.trim()) verTodos();
+  } else if(e.key === "Escape") cerrarSugs();
+});
+$("sugs").addEventListener("mousedown", e => { if(!e.target.closest("a")) e.preventDefault(); });
+$("sugs").addEventListener("click", e => {
+  const s = e.target.closest("[data-sug]"); if(s){ elegirSug(s.dataset.sug); return; }
+  if(e.target.closest("[data-all]")) verTodos();
+});
+document.addEventListener("click", e => { if(!e.target.closest(".search")) cerrarSugs(); });
+
+$("sort").addEventListener("change", e => { ORDEN = e.target.value; render(); });
+
+function render(){
+  let lista = (QUERY ? buscar(QUERY) : PRODUCTS.slice()).filter(p => CAT==="Todos" || p.categoria===CAT);
+  const sinStockAlFinal = (a, b) => agotado(a) - agotado(b);
+  if(ORDEN === "asc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(a) - final(b));
+  else if(ORDEN === "desc") lista.sort((a,b) => sinStockAlFinal(a,b) || final(b) - final(a));
+  else if(ORDEN === "ofertas") lista.sort((a,b) => sinStockAlFinal(a,b) || ahorroPct(b) - ahorroPct(a) || porDefecto(a,b));
+  else if(ORDEN === "az") lista.sort((a,b) => a.nombre.localeCompare(b.nombre, "es"));
+  else if(!QUERY) lista.sort((a,b) => sinStockAlFinal(a,b) || porDefecto(a,b));   // con búsqueda se respeta el orden por relevancia
+  $("count").textContent = lista.length + (lista.length===1 ? " producto" : " productos");
+  $("grid").innerHTML = lista.length ? lista.map(cardHTML).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
+}
+const ahorroPct = p => Math.max(descuento(p), pctCombo(p));
+function clicEnTarjeta(e){
+  const add = e.target.closest("[data-add]");
+  if(add){ e.stopPropagation(); const p = find(add.dataset.add); if(p && p.opciones.length) abrirPicker(p); else agregar(add.dataset.add, 1, ""); return; }
+  const c = e.target.closest(".card"); if(c) abrirFicha(c.dataset.id);
+}
+["grid","railOfertas","railVendidos"].forEach(id => $(id).addEventListener("click", clicEnTarjeta));
+
+/* Datos para Google (productos con precio y disponibilidad) */
+function datosEstructurados(){
+  const base = location.origin + location.pathname;
+  const abs = u => /^https?:/i.test(u) ? u : base.replace(/[^/]*$/, "") + u;
+  const data = {"@context":"https://schema.org","@type":"ItemList","itemListElement": PRODUCTS.map((p, i) => ({
+    "@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p.nombre,"category":p.categoria,"description":p.descripcion || p.nombre,
+      "image": p.fotos.filter(f => !/^data:/i.test(f)).map(abs),"url": base + "#p/" + p.id,
+      "offers":{"@type":"Offer","priceCurrency":"PYG","price":final(p),"availability": agotado(p) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"}}
+  }))};
+  const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data); document.head.appendChild(s);
+}
+
+/* =====================  FICHA DEL PRODUCTO  ===================== */
+let fichaAbierta = null, fichaConHistorial = false;
+const linkProducto = p => location.origin + location.pathname + "#p/" + p.id;
+
+let SEL = "", OFERTA = "1";
+/* tarjeta de oferta (selector "Llevá 1" / "Llevá el par") */
+function ofertaHTML(p, tipo, sel){
+  const foto = p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`;
+  const par = tipo === "par";
+  const precio = par ? p.combo : final(p);
+  const tachado = par ? (p.promo ? p.precio * 2 : final(p) * 2) : (p.promo ? p.precio : 0);
+  const pct = tachado ? Math.round((1 - precio / tachado) * 100) : 0;
+  const titulo = par ? llevaCombo(p) : "Llevá 1";
+  const sub = par ? `${esc(textoCombo(p))} · Envío gratis` : "Envío gratis";
+  return `<button class="oferta ${sel ? "on" : ""}" data-of="${tipo}" type="button">
+    ${par ? `<span class="tag">Más conveniente</span>` : ""}
+    <span class="ofimg ${par ? "dos" : ""}">${foto}${par ? (esPar(p) ? foto.replace("<img ", '<img class="espejo" ') : foto) : ""}</span>
+    <span class="oftxt"><b>${titulo}</b>${pct > 0 ? ` <em>Ahorrá ${pct}%</em>` : ""}<small>${sub}</small></span>
+    <span class="ofpre"><strong>${gs(precio)}</strong>${tachado > precio ? `<s>${gs(tachado)}</s>` : ""}</span>
+  </button>`;
+}
+function abrirFicha(id, desdeLink){
+  const p = find(id); if(!p) return;
+  const ag = agotado(p), conOp = p.opciones.length > 0;
+  const disp = opDisponibles(p);
+  const comboOK = tieneCombo(p) && !ag && (!conOp || disp.length >= 2);
+  OFERTA = comboOK ? "par" : "1";
+  SEL = conOp && disp.length === 1 && p.opciones.length === 1 ? disp[0].nombre : "";
+  const fotos = p.fotos.length ? p.fotos : [""];
+  const opsHTML = conOp ? `<div class="opts" id="mOpts"><span>Elegí ${esc(p.opTitulo.toLowerCase())}:</span><div class="row">${p.opciones.map(o => {
+      const sin = o.stock !== null && o.stock <= 0;
+      return `<button class="opt ${o.nombre===SEL?"on":""}" data-op="${esc(o.nombre)}" ${sin?"disabled":""}>${esc(o.nombre)}${sin?" · agotado":""}</button>`; }).join("")}</div></div>` : "";
+  const sec = (t, html) => `<div class="sec"><h4>${t}</h4>${html}</div>`;
+  const lista = arr => `<ul class="feats">${arr.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
+  const benHTML = p.beneficios.length ? sec("Beneficios", lista(p.beneficios)) : "";
+  const idealHTML = p.idealPara.length ? sec("¿Para quién es?", `<div class="ideal">${p.idealPara.map(t => {
+      const m = t.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*(.*)$/u), ico = m ? m[1] : "✔️", txt = m ? m[2] : t;
+      const k = txt.match(/^([^:]{2,40}):\s*(.+)$/);
+      return `<div><i>${esc(ico)}</i><span>${k ? `<b>${esc(k[1])}</b>${esc(k[2])}` : esc(txt)}</span></div>`; }).join("")}</div>`) : "";
+  const featsHTML = p.caracteristicas.length ? sec("Características", lista(p.caracteristicas)) : "";
+  const usoHTML = p.uso.length ? `<div class="uso sec"><h4>Cómo se usa</h4><ol>${p.uso.map(u => { const m = u.match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(u)}</li>`; }).join("")}</ol></div>` : "";
+  const notaHTML = p.nota ? `<p class="aviso">ⓘ ${esc(p.nota)}</p>` : "";
+  const icoTxt = t => { const m = t.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*(.*)$/u); return m ? [m[1], m[2]] : ["✔️", t]; };
+  const detHTML = p.detalles.length ? sec("Características", `<div class="acc">${p.detalles.map(t => { const [ico, txt] = icoTxt(t); const k = txt.match(/^([^:]{2,60}):\s*(.+)$/);
+      return k ? `<details><summary><i>${esc(ico)}</i>${esc(k[1])}</summary><p>${esc(k[2])}</p></details>` : `<details><summary><i>${esc(ico)}</i>${esc(txt)}</summary></details>`; }).join("")}</div>`) : "";
+  const incHTML = p.incluye.length ? sec("📦 Qué incluye", lista(p.incluye)) : "";
+  let nInfo = 0;
+  const imgsDe = sec => { const l = p.infoImgs.filter(x => x.sec === sec); return l.length ? `<div class="infoimgs">${l.map(x => `<img loading="lazy" src="${esc(x.src)}" alt="${esc(p.nombre)} – información ${++nInfo}" onerror="this.remove()">`).join("")}</div>` : ""; };
+  const pregHTML = p.preguntas.length ? `<div class="sec pq"><h4>Preguntas sobre este producto</h4><div class="faq">${p.preguntas.map(f => `<details><summary>${esc(f.q)}</summary><div class="ans">${esc(f.a)}</div></details>`).join("")}</div></div>` : "";
+  /* galería: fotos + video (en 2.º lugar) */
+  const media = fotos.map(f => ({t: "img", src: f}));
+  const yt = (p.video.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+  const mp4 = !yt && /\.(mp4|webm)(\?.*)?$/i.test(p.video) ? fotoURL(p.video) : "";
+  if(yt || mp4) media.splice(Math.min(1, media.length), 0, yt ? {t: "yt", id: yt} : {t: "mp4", src: mp4});
+  const mediaHTML = m => m.t === "yt" ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m.id}?rel=0&playsinline=1" loading="lazy" title="Video de ${esc(p.nombre)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : m.t === "mp4" ? `<div class="vid"><video src="${esc(m.src)}" autoplay muted loop playsinline preload="metadata"></video></div>` : null;
+  $("modal").innerHTML = `<button class="x" id="mClose" aria-label="Cerrar">×</button>
+    <div class="grid2">
+      <div class="gal">
+        <div class="track" id="gTrack">${media.map((m, i) => `<div>${mediaHTML(m) || imgTag(m.src, p.nombre + (media.length > 1 ? " – foto " + (i+1) : ""), i > 0)}</div>`).join("")}</div>
+        ${media.length > 1 ? `<div class="thumbs" id="gThumbs">${media.map((m, i) => `<button class="${i?"":"on"} ${m.t !== "img" ? "play" : ""}" data-i="${i}" aria-label="${m.t !== "img" ? "Ver video" : "Ver foto " + (i+1)}">${imgTag(m.t === "img" ? m.src : fotos[0], "", true)}</button>`).join("")}</div>` : ""}
+      </div>
+      <div class="mtxt"><span class="cat" style="color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;">${esc(p.categoria)}</span>
+        <h2>${esc(p.nombre)}</h2>
+        <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
+        <div class="urg"><span>🚚 Envío gratis a todo Paraguay · por tiempo limitado</span></div>
+        <div class="ofertas" id="mOfertas">${ofertaHTML(p, "1", OFERTA === "1")}${tieneCombo(p) ? ofertaHTML(p, "par", OFERTA === "par") : ""}</div>
+        ${tieneCombo(p) && !comboOK ? `<div class="stockline low">${esPar(p) ? "El par no está disponible por ahora: falta stock de un lado." : "El combo x2 no está disponible por ahora."}</div>` : ""}
+        <div id="mOptsWrap" class="${OFERTA === "1" ? "" : "hidden"}">${opsHTML}</div>
+        <div class="stockline" id="mStock"></div>
+        ${ag ? `<button class="btn btn-pri" id="mAdd" disabled style="justify-content:center;opacity:.5;cursor:not-allowed">Sin stock por ahora</button>`
+          : `<button class="btn btn-pri mcta" id="mBuy">Comprar ahora</button><button class="btn btn-sec mcta" id="mAdd">Agregar al carrito</button>`}
+        <div class="plazos"><b>🚚 ¿Cuándo llega?</b><div><span>Asunción y Central</span><strong>${PLAZOS.central}</strong></div><div><span>Interior del país</span><strong>${PLAZOS.interior}</strong></div></div>
+        <div class="sellos"><span>✓ Compra segura: confirmás tu pedido por WhatsApp antes de pagar</span><span>✓ En Asunción y Central pagás al recibir</span></div>
+        ${benHTML}${imgsDe("beneficios")}${idealHTML}${imgsDe("ideal")}${detHTML}${featsHTML}${imgsDe("detalles")}${usoHTML}${imgsDe("uso")}${incHTML}${imgsDe("incluye")}
+      </div>
+    </div>
+    <div class="mlong">
+      ${imgsDe("")}
+      ${pregHTML}
+      ${notaHTML}
+      <div class="mbtns">
+        <a class="btn btn-sec" id="mAsk" target="_blank" rel="noopener" href="${esc(waLink(`Hola Nex Vital! Quiero consultar por: ${p.nombre} (${linkProducto(p)})`))}">💬 Consultar</a>
+        <button class="btn btn-sec" id="mShare">↗ Compartir</button>
+      </div>
+    </div>
+    ${ag ? "" : `<div class="mbar" id="mBar"><div><small id="mBarLbl"></small><strong id="mBarPre"></strong></div><button class="btn btn-pri" id="mBarBtn">Comprar ahora</button></div>`}`;
+  $("modal").classList.add("on"); $("overlay").classList.add("on"); $("modal").scrollTop = 0;
+  const pintarStock = () => {
+    const el = $("mStock"); let txt = "";
+    if(ag) txt = "Sin stock por ahora";
+    else if(OFERTA === "1" && (!conOp || SEL)){ const s = stockOp(p, SEL); if(s !== null) txt = s <= 0 ? "Sin stock" : (s <= CONFIG.POCAS_UNIDADES ? `¡Quedan solo ${s} unidades${conOp ? " (" + SEL + ")" : ""}!` : ""); }
+    el.textContent = txt; el.classList.toggle("low", !!txt); el.classList.toggle("hidden", !txt);
+  };
+  pintarStock();
+  $("mClose").onclick = cerrarTodo;
+  const pintarBarra = () => { if(!$("mBar")) return; const par = OFERTA === "par";
+    $("mBarLbl").textContent = par ? llevaCombo(p) : (conOp && SEL ? `Llevá 1 · ${SEL}` : "Llevá 1"); $("mBarPre").textContent = gs(par ? p.combo : final(p)); };
+  pintarBarra();
+  if($("mBar")){
+    $("mBarBtn").onclick = () => $("mBuy").click();
+    $("modal").onscroll = () => { const bar = $("mBar"), btn = $("mAdd"); if(!bar || !btn) return;
+      bar.classList.toggle("on", btn.getBoundingClientRect().bottom < $("modal").getBoundingClientRect().top + 10); };
+  }
+  $("mOfertas").onclick = e => { const b = e.target.closest("[data-of]"); if(!b) return;
+    if(b.dataset.of === "par" && !comboOK){ toast(`${esPar(p) ? "El par" : "El combo x2"} no está disponible por ahora.`); return; }
+    OFERTA = b.dataset.of; $("mOfertas").querySelectorAll(".oferta").forEach(x => x.classList.toggle("on", x === b));
+    $("mOptsWrap").classList.toggle("hidden", OFERTA !== "1"); pintarStock(); pintarBarra(); };
+  if(conOp) $("mOpts").onclick = e => { const b = e.target.closest("[data-op]"); if(!b || b.disabled) return; SEL = b.dataset.op;
+    $("mOpts").classList.remove("need"); $("mOpts").querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); pintarStock(); pintarBarra(); };
+  const faltaOpcion = () => {
+    if(OFERTA === "par" || !conOp || SEL) return false;
+    const o = $("mOpts"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); o.scrollIntoView({block:"center", behavior:"smooth"});
+    toast(`Elegí ${p.opTitulo.toLowerCase()} antes de seguir.`); return true;
+  };
+  if(!ag){
+    $("mAdd").onclick = () => { if(OFERTA === "par") agregarCombo(p); else if(!faltaOpcion()) agregar(id, 1, conOp ? SEL : ""); };
+    $("mBuy").onclick = () => { if(!faltaOpcion()) comprarAhora(p, OFERTA === "par", conOp ? SEL : ""); };
+  }
+  $("mShare").onclick = () => compartir(p);
+  const track = $("gTrack"), thumbs = $("gThumbs");
+  if(thumbs){
+    thumbs.onclick = e => { const b = e.target.closest("[data-i]"); if(!b) return; track.scrollTo({left: track.clientWidth * +b.dataset.i, behavior:"smooth"}); };
+    track.onscroll = () => { const i = Math.round(track.scrollLeft / track.clientWidth); thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", i === j)); };
+  }
+  fichaAbierta = id;
+  const hash = "#p/" + p.id;
+  if(location.hash !== hash){ history.pushState({ficha:id}, "", hash); fichaConHistorial = true; }
+  else if(!desdeLink) fichaConHistorial = false;
+  document.title = p.nombre + " | Nex Vital";
+}
+
+/* selector rápido de opción desde la tarjeta del catálogo */
+function abrirPicker(p){
+  const disp = opDisponibles(p), comboOK = tieneCombo(p) && disp.length >= 2;
+  const foto = p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`;
+  $("picker").innerHTML = `<div class="pk-head">${foto}<div><b>${esc(p.nombre)}</b><small>${gs(final(p))} c/u${p.promo ? ` · <s>${gs(p.precio)}</s>` : ""}</small></div><button class="x" data-pk-close aria-label="Cerrar">×</button></div>
+    <p class="pk-q">¿Qué ${esc(p.opTitulo.toLowerCase())} querés?</p>
+    <div class="pk-ops">${p.opciones.map(o => { const sin = o.stock !== null && o.stock <= 0;
+      return `<button class="opt" data-pk-op="${esc(o.nombre)}" ${sin ? "disabled" : ""}>${esc(o.nombre)}${sin ? " · agotado" : ""}</button>`; }).join("")}</div>
+    ${comboOK ? `<button class="btn btn-pri pk-par" data-pk-par>Llevá el par · ${gs(p.combo)} <small>Ahorrás ${gs(ahorroCombo(p))}</small></button>` : ""}
+    <p class="pk-urg">🚚 Envío gratis a todo Paraguay · por tiempo limitado</p>`;
+  $("picker").dataset.id = p.id;
+  $("picker").classList.add("on"); $("overlay").classList.add("on");
+}
+function cerrarPicker(){ $("picker").classList.remove("on"); if(!$("drawer").classList.contains("on") && !fichaAbierta) $("overlay").classList.remove("on"); }
+$("picker").addEventListener("click", e => {
+  const p = find($("picker").dataset.id); if(!p) return;
+  if(e.target.closest("[data-pk-close]")){ cerrarPicker(); return; }
+  const op = e.target.closest("[data-pk-op]");
+  if(op && !op.disabled){ $("picker").classList.remove("on"); agregar(p.id, 1, op.dataset.pkOp); return; }
+  if(e.target.closest("[data-pk-par]")){ $("picker").classList.remove("on"); agregarCombo(p); }
+});
+function compartir(p){
+  const url = linkProducto(p), txt = `Mirá este producto de Nex Vital: ${p.nombre} – ${gs(final(p))}`;
+  if(navigator.share){ navigator.share({title: p.nombre, text: txt, url}).catch(() => {}); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url), "_blank", "noopener");
+}
+function cerrarFicha(){
+  if(!fichaAbierta) return;
+  $("modal").classList.remove("on"); fichaAbierta = null; document.title = "Nex Vital | Tienda online en Paraguay";
+  if(location.hash.startsWith("#p/")){
+    if(fichaConHistorial){ fichaConHistorial = false; history.back(); }
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+function abrirDesdeLink(){
+  const m = location.hash.match(/^#p\/(.+)$/);
+  if(m){ const id = decodeURIComponent(m[1]); if(find(id)) abrirFicha(id, true); else history.replaceState(null, "", location.pathname); }
+}
+window.addEventListener("popstate", () => {
+  const m = location.hash.match(/^#p\/(.+)$/);
+  if(m && find(decodeURIComponent(m[1]))){ fichaConHistorial = false; abrirFicha(decodeURIComponent(m[1]), true); }
+  else if(fichaAbierta){ fichaConHistorial = false; $("modal").classList.remove("on"); fichaAbierta = null; if(!$("drawer").classList.contains("on")) $("overlay").classList.remove("on"); document.title = "Nex Vital | Tienda online en Paraguay"; }
+});
+
+/* =====================  CARRITO  ===================== */
+function guardar(){ store("nv_cart", CART); }
+const enCarrito = (id, op) => CART.find(ci => ci.id === id && (ci.op || "") === op);
+function avisoTope(p, op){ const s = stockOp(p, op); return s === null ? `Para más de ${CONFIG.MAX_SIN_STOCK} unidades consultanos por WhatsApp.` : `Solo quedan ${s} unidades${op ? " (" + op + ")" : ""}.`; }
+/* devuelve cuántas unidades agregó */
+function sumar(id, n, op){
+  const p = find(id); if(!p) return 0;
+  const ex = enCarrito(id, op), ya = ex ? ex.cantidad : 0, max = tope(p, op);
+  if(ya + n > max){ toast(ya >= max ? (stockOp(p, op) === null ? avisoTope(p, op) : `Ya tenés todas las unidades disponibles${op ? " (" + op + ")" : ""} en el carrito.`) : avisoTope(p, op)); if(ya >= max) return 0; n = max - ya; }
+  if(ex) ex.cantidad += n; else CART.push({id, op, cantidad: n});
+  return n;
+}
+function agregar(id, n, op){
+  const p = find(id); if(!p || agotado(p)) return;
+  op = op || "";
+  if(p.opciones.length && !p.opciones.some(o => o.nombre === op)) return;
+  if(!sumar(id, n, op)) return;
+  guardar(); renderCart(); abrirCarrito();
+}
+/* combo: con opciones agrega 1 de cada una de las 2 primeras opciones con stock; sin opciones, 2 unidades */
+function agregarCombo(p){
+  if(p.opciones.length){
+    const d = opDisponibles(p).slice(0, 2); if(d.length < 2){ toast("No hay stock para armar el par."); return; }
+    const ok = d.map(o => tope(p, o.nombre) - ((enCarrito(p.id, o.nombre) || {}).cantidad || 0) >= 1);
+    if(ok.includes(false)){ toast("Ya tenés en el carrito todas las unidades disponibles de un lado."); return; }
+    d.forEach(o => sumar(p.id, 1, o.nombre));
+  } else if(!sumar(p.id, 2, "")) return;
+  guardar(); renderCart(); abrirCarrito(); toast(`¡${nomCombo(p)} agregado! Ahorrás ${gs(ahorroCombo(p))}`);
+}
+/* "Comprar ahora": deja la oferta elegida en el carrito (sin duplicarla si ya estaba) y va directo a los datos de envío */
+function comprarAhora(p, par, op){
+  const ya = o => (enCarrito(p.id, o) || {}).cantidad || 0;
+  if(par && p.opciones.length){
+    const d = opDisponibles(p).slice(0, 2); if(d.length < 2){ toast("No hay stock para armar el par."); return; }
+    d.forEach(o => { if(!ya(o.nombre)) sumar(p.id, 1, o.nombre); });
+  } else { const n = (par ? 2 : 1) - ya(op); if(n > 0 && !sumar(p.id, n, op)) return; }
+  guardar(); renderCart(); abrirCarrito();
+  const h = document.querySelector("#cartFoot .fhead"); if(h) requestAnimationFrame(() => h.scrollIntoView({block: "start"}));
+}
+function cambiar(id, op, d){
+  const ci = enCarrito(id, op), p = find(id); if(!ci || !p) return;
+  const n = ci.cantidad + d;
+  if(n <= 0) CART = CART.filter(c => c !== ci);
+  else if(n > tope(p, op)){ toast(avisoTope(p, op)); return; }
+  else ci.cantidad = n;
+  guardar(); renderCart();
+}
+function quitar(id, op){ CART = CART.filter(c => !(c.id === id && (c.op || "") === op)); guardar(); renderCart(); }
+
+/* totales con combos aplicados por producto */
+function calcular(){
+  const porProd = {};
+  CART.forEach(ci => { const p = find(ci.id); if(!p) return; (porProd[p.id] = porProd[p.id] || {p, cant: {}}).cant[ci.op || ""] = ((porProd[p.id].cant[ci.op || ""]) || 0) + ci.cantidad; });
+  let bruto = 0, ahorro = 0; const combos = [];
+  Object.values(porProd).forEach(({p, cant}) => {
+    const qs = Object.values(cant), tot = qs.reduce((s, n) => s + n, 0);
+    bruto += final(p) * tot;
+    const k = combosEn(p, qs);
+    if(k){ ahorro += k * ahorroCombo(p); combos.push({p, k}); }
+  });
+  return {bruto, ahorro, total: bruto - ahorro, combos, porProd};
+}
+const subtotal = () => calcular().total;
+
+/* sugerencia: si falta una unidad para completar un par, ofrecerla */
+function sugerenciaCombo(info){
+  for(const {p, cant} of Object.values(info.porProd)){
+    if(!tieneCombo(p) || agotado(p)) continue;
+    const qs = Object.values(cant), tot = qs.reduce((s, n) => s + n, 0);
+    if(combosEn(p, qs) * 2 === tot) continue;               // ya está todo en pares
+    if(!p.opciones.length) return {p, op: "", txt: `Sumá 1 más y llevá los 2 por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
+    const falta = opDisponibles(p).filter(o => tope(p, o.nombre) > (cant[o.nombre] || 0))
+      .sort((a, b) => (cant[a.nombre] || 0) - (cant[b.nombre] || 0))[0];
+    if(falta && (cant[falta.nombre] || 0) < Math.max(...qs)) return {p, op: falta.nombre, txt: `Sumá ${p.opTitulo.toLowerCase()} ${falta.nombre.toLowerCase()} y llevá el par por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
+  }
+  return null;
+}
+
+const PLAZOS = { central: "En el día", interior: "24 a 48 horas, según la ciudad" };
+const ZONAS = {
+  central: { pagos: ["Efectivo al recibir", "Transferencia"], nota: "Entrega en el día. Delivery gratis (promo por tiempo limitado). Pagás al recibir. Coordinamos horario y dirección por WhatsApp." },
+  interior: { pagos: ["Transferencia", "Giro", "Depósito"], nota: "Entrega en 24 a 48 horas, según la ciudad. Encomienda gratis (promo por tiempo limitado). El pago es por adelantado: te pasamos los datos por WhatsApp." }
+};
+/* departamentos y ciudades (distritos) de Paraguay: 17 departamentos + Asunción, 263 distritos */
+const DEPTOS = {"Asunción":["Asunción"],"Central":["Areguá","Capiatá","Fernando de la Mora","Guarambaré","Itá","Itauguá","Julián Augusto Saldívar","Lambaré","Limpio","Luque","Mariano Roque Alonso","Nueva Italia","Ñemby","San Antonio","San Lorenzo","Villa Elisa","Villeta","Ypacaraí","Ypané"],"Alto Paraguay":["Bahía Negra","Capitán Carmelo Peralta","Fuerte Olimpo","Puerto Casado"],"Alto Paraná":["Ciudad del Este","Doctor Juan León Mallorquín","Doctor Raúl Peña","Domingo Martínez de Irala","Hernandarias","Iruña","Itakyry","Juan Emiliano O'Leary","Los Cedrales","Mbaracayú","Minga Guazú","Minga Porá","Naranjal","Ñacunday","Presidente Franco","San Alberto","San Cristóbal","Santa Fe del Paraná","Santa Rita","Santa Rosa del Monday","Tavapy","Yguazú"],"Amambay":["Bella Vista Norte","Capitán Bado","Cerro Corá","Karapaí","Pedro Juan Caballero","Zanja Pytá"],"Boquerón":["Boquerón","Filadelfia","Loma Plata","Mariscal José Félix Estigarribia"],"Caaguazú":["Caaguazú","Carayaó","Coronel Oviedo","Doctor Cecilio Báez","Doctor Juan Eulogio Estigarribia","Doctor Juan Manuel Frutos","José Domingo Ocampos","La Pastora","Mariscal Francisco Solano López","Nueva Londres","Nueva Toledo","Raúl Arsenio Oviedo","Regimiento de Infantería Tres Corrales","Repatriación","San Joaquín","San José de los Arroyos","Santa Rosa del Mbutuy","Simón Bolívar","Tembiaporá","Tres de Febrero","Vaquería","Yhú"],"Caazapá":["Abaí","Buena Vista","Caazapá","Doctor Moisés Santiago Bertoni","Fulgencio Yegros","General Higinio Morínigo","Maciel","San Juan Nepomuceno","Tavaí","Tres de Mayo","Yuty"],"Canindeyú":["Corpus Christi","Curuguaty","General Francisco Caballero Álvarez","Itanará","Katueté","La Paloma del Espíritu Santo","Laurel","Maracaná","Nueva Esperanza","Puerto Adela","Salto del Guairá","Villa Ygatimí","Yasy Cañy","Yby Pytá","Ybyrarobaná","Ypejhú"],"Concepción":["Arroyito","Azotey","Belén","Concepción","Horqueta","Itacuá","Loreto","Paso Barreto","Paso Horqueta","San Alfredo","San Carlos del Apa","San Lázaro","Sargento José Félix López","Yby Yaú"],"Cordillera":["Altos","Arroyos y Esteros","Atyrá","Caacupé","Caraguatay","Emboscada","Eusebio Ayala","Isla Pucú","Itacurubí de la Cordillera","Juan de Mena","Loma Grande","Mbocayaty del Yhaguy","Nueva Colombia","Piribebuy","Primero de Marzo","San Bernardino","San José Obrero","Santa Elena","Tobatí","Valenzuela"],"Guairá":["Borja","Capitán Mauricio José Troche","Coronel Martínez","Doctor Botrell","Félix Pérez Cardozo","General Eugenio Alejandrino Garay","Independencia","Itapé","Iturbe","José A. Fassardi","Mbocayaty del Guairá","Natalicio Talavera","Ñumí","Paso Yobái","San Salvador","Tebicuary","Villarrica","Yataity del Guairá"],"Itapúa":["Alto Verá","Bella Vista","Cambyretá","Capitán Meza","Capitán Miranda","Carlos Antonio López","Carmen del Paraná","Coronel José Félix Bogado","Edelira","Encarnación","Fram","General Artigas","General Delgado","Hohenau","Itapúa Poty","Jesús de Tavarangüé","José Leandro Oviedo","La Paz","Mayor Julio Dionisio Otaño","Natalio","Nueva Alborada","Obligado","Pirapó","San Cosme y Damián","San Juan del Paraná","San Pedro del Paraná","San Rafael del Paraná","Tomás Romero Pereira","Trinidad","Yatytay"],"Misiones":["Ayolas","San Ignacio Guazú","San Juan Bautista","San Miguel","San Patricio","Santa María de Fe","Santa Rosa de Lima","Santiago","Villa Florida","Yabebyry"],"Ñeembucú":["Alberdi","Cerrito","Desmochados","General José Eduvigis Díaz","Guazú Cuá","Humaitá","Isla Umbú","Laureles","Mayor José Martínez","Paso de Patria","Pilar","San Juan Bautista de Ñeembucú","Tacuaras","Villa Franca","Villa Oliva","Villalbín"],"Paraguarí":["Acahay","Caapucú","Carapeguá","Escobar","General Bernardino Caballero","La Colmena","María Antonia","Mbuyapey","Paraguarí","Pirayú","Quiindy","Quyquyhó","San Roque González de Santa Cruz","Sapucai","Tebicuarymí","Yaguarón","Ybycuí","Ybytymí"],"Presidente Hayes":["Benjamín Aceval","Campo Aceval","General José María Bruguez","José Falcón","Nanawa","Nueva Asunción","Puerto Pinasco","Teniente Esteban Martínez","Teniente Primero Manuel Irala Fernández","Villa Hayes"],"San Pedro":["Antequera","Capiibary","Choré","General Elizardo Aquino","General Isidoro Resquín","Guayaibí","Itacurubí del Rosario","Liberación","Lima","Nueva Germania","San José del Rosario","San Estanislao","San Pablo","San Pedro de Ycuamandiyú","San Vicente Pancholo","Santa Rosa del Aguaray","Tacuatí","Unión","Veinticinco de Diciembre","Villa del Rosario","Yataity del Norte","Yrybucuá"]};
+const zonaDe = d => (d === "Asunción" || d === "Central") ? "central" : (DEPTOS[d] ? "interior" : "");
+const FORM = Object.assign({nombre:"", depto:"", ciudad:"", dir:"", pago:"", factura:false, ruc:"", razon:""}, store("nv_form") || {});
+if(!DEPTOS[FORM.depto]){ FORM.depto = ""; FORM.ciudad = ""; }
+if(FORM.ciudad && !DEPTOS[FORM.depto].includes(FORM.ciudad)) FORM.ciudad = "";
+const guardarForm = () => store("nv_form", FORM);
+const rucOK = v => /^\d{3,9}(-\d)?$/.test(String(v).replace(/[.\s]/g, ""));
+
+function renderCart(){
+  const n = CART.reduce((s, c) => s + c.cantidad, 0);
+  const cc = $("cartCount"); cc.textContent = n; cc.style.display = n ? "grid" : "none";
+  const body = $("cartBody"), foot = $("cartFoot");
+  if(!CART.length){ body.innerHTML = `<div class="emptycart">Tu carrito está vacío.<br>Agregá productos para armar tu pedido.</div>`; foot.innerHTML = ""; return; }
+  const info = calcular(), sug = sugerenciaCombo(info);
+  body.innerHTML = CART.map(ci => { const p = find(ci.id); if(!p) return ""; const op = ci.op || "";
+    const a = `data-id="${esc(p.id)}" data-op="${esc(op)}"`;
+    return `<div class="line">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="" onerror="this.src='logo.jpg.jpeg'">` : `<img src="logo.jpg.jpeg" alt="">`}
+      <div><h4>${esc(p.nombre)}</h4>${op ? `<small class="op">${esc(p.opTitulo)}: ${esc(op)}</small>` : ""}<small>${gs(final(p))} c/u</small>
+        <div><span class="qty"><button data-m ${a} aria-label="Menos">−</button><span>${ci.cantidad}</span><button data-p ${a} aria-label="Más">+</button></span> <button class="rm" data-r ${a}>Quitar</button></div></div>
+      <strong>${gs(final(p) * ci.cantidad)}</strong></div>`; }).join("")
+    + (sug ? `<div class="note upsell"><span>💡 ${esc(sug.txt)}</span><button data-up="${esc(sug.p.id)}" data-op="${esc(sug.op)}">Agregar</button></div>` : "");
+  const zona = zonaDe(FORM.depto), z = ZONAS[zona];
+  if(z && !z.pagos.includes(FORM.pago)) FORM.pago = z.pagos[0];
+  const ciudades = FORM.depto ? DEPTOS[FORM.depto] : [];
+  foot.innerHTML = `
+    <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(info.bruto)}</span></div>
+    ${info.combos.map(c => `<div class="tot save"><span>${nomCombo(c.p)}${c.k > 1 ? " (" + c.k + " combos)" : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
+    <div class="tot save"><span>Envío <small class="tl">por tiempo limitado</small></span><span id="envioTxt">Gratis</span></div>
+    <div class="tot big"><span>Total</span><span>${gs(info.total)}</span></div>
+    <h4 class="fhead">Tus datos para el envío</h4>
+    <label class="field">Nombre y apellido *<input id="fNombre" value="${esc(FORM.nombre)}" placeholder="Ej: Juan Pérez" autocomplete="name"></label>
+    <label class="field">Departamento *<select id="fDepto"><option value="">Elegí tu departamento</option>${Object.keys(DEPTOS).map(d => `<option ${d===FORM.depto?"selected":""}>${esc(d)}</option>`).join("")}</select></label>
+    <label class="field">Ciudad *<select id="fCiudad" ${FORM.depto ? "" : "disabled"}><option value="">${FORM.depto ? "Elegí tu ciudad" : "Primero elegí el departamento"}</option>${ciudades.map(c => `<option ${c===FORM.ciudad?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    <label class="field">Barrio o dirección <span class="opc">(opcional)</span><input id="fDir" value="${esc(FORM.dir)}" placeholder="Ej: Barrio San Vicente, cerca de la iglesia" autocomplete="street-address"></label>
+    <label class="field ${z ? "" : "hidden"}">Forma de pago *<select id="fPago">${z ? z.pagos.map(x => `<option ${x===FORM.pago?"selected":""}>${x}</option>`).join("") : ""}</select></label>
+    <div class="note ${zona==="interior"?"warn":""} ${z ? "" : "hidden"}">${z ? esc(z.nota) : ""}</div>
+    <label class="check"><input type="checkbox" id="fFactura" ${FORM.factura ? "checked" : ""}> Quiero factura</label>
+    <div id="rowFactura" class="${FORM.factura ? "" : "hidden"}">
+      <label class="field">RUC o cédula *<input id="fRuc" value="${esc(FORM.ruc)}" placeholder="Ej: 1234567-8" inputmode="numeric" autocomplete="off"></label>
+      <label class="field">Nombre o razón social *<input id="fRazon" value="${esc(FORM.razon)}" placeholder="Como debe salir en la factura" autocomplete="organization"></label>
+    </div>
+    <button class="btn wa-btn" id="pedir"><svg viewBox="0 0 24 24" aria-hidden="true">${WA_PATH}</svg> Hacer pedido por WhatsApp</button>
+    <div class="sellos cart"><span>✓ Compra segura</span><span>✓ Envío gratis</span><span>✓ En Asunción y Central pagás al recibir</span></div>`;
+}
+$("cartBody").addEventListener("click", e => {
+  const up = e.target.closest("[data-up]");
+  if(up){ if(sumar(up.dataset.up, 1, up.dataset.op)){ guardar(); renderCart(); } return; }
+  const b = e.target.closest("[data-m],[data-p],[data-r]"); if(!b) return;
+  const id = b.dataset.id, op = b.dataset.op || "";
+  if(b.hasAttribute("data-m")) cambiar(id, op, -1); else if(b.hasAttribute("data-p")) cambiar(id, op, 1); else quitar(id, op);
+});
+$("cartFoot").addEventListener("input", e => {
+  const t = e.target, map = {fNombre:"nombre", fDir:"dir", fRuc:"ruc", fRazon:"razon"};
+  if(map[t.id]){ FORM[map[t.id]] = t.value; t.classList.remove("err"); guardarForm(); }
+});
+$("cartFoot").addEventListener("change", e => {
+  const t = e.target;
+  if(t.id === "fDepto"){ FORM.depto = t.value; FORM.ciudad = ""; FORM.pago = ""; guardarForm(); renderCart(); const c = $("fCiudad"); if(c && !c.disabled) c.focus(); }
+  if(t.id === "fCiudad"){ FORM.ciudad = t.value; t.classList.remove("err"); guardarForm(); }
+  if(t.id === "fPago"){ FORM.pago = t.value; guardarForm(); }
+  if(t.id === "fFactura"){ FORM.factura = t.checked; guardarForm(); $("rowFactura").classList.toggle("hidden", !t.checked); if(t.checked) $("fRuc").focus(); }
+});
+$("cartFoot").addEventListener("click", e => {
+  if(!e.target.closest("#pedir")) return;
+  const faltan = [], marcar = id => { const el = $(id); if(el) el.classList.add("err"); };
+  if(!FORM.nombre.trim()){ faltan.push("tu nombre"); marcar("fNombre"); }
+  if(!FORM.depto){ faltan.push("el departamento"); marcar("fDepto"); }
+  if(!FORM.ciudad){ faltan.push("la ciudad"); marcar("fCiudad"); }
+  if(FORM.factura){
+    if(!rucOK(FORM.ruc)){ faltan.push("un RUC o cédula válido"); marcar("fRuc"); }
+    if(!FORM.razon.trim()){ faltan.push("el nombre o razón social"); marcar("fRazon"); }
+  }
+  if(faltan.length){ toast("Completá " + faltan.join(", ") + "."); const p = $("cartFoot").querySelector(".err"); if(p) p.focus(); return; }
+  const zona = zonaDe(FORM.depto), z = ZONAS[zona], info = calcular();
+  const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre}${ci.op ? ` (${p.opTitulo}: ${ci.op})` : ""} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
+  const combos = info.combos.map(c => `${nomCombo(c.p)}${c.k > 1 ? " · " + c.k + " combos" : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
+  const ciudad = FORM.depto === "Asunción" ? "Asunción" : `${FORM.ciudad} (${FORM.depto})`;
+  const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "",
+    `*Total: ${gs(info.total)}* · Envío gratis`, "",
+    `Nombre: ${FORM.nombre.trim()}`, `Ciudad: ${ciudad}`, FORM.dir.trim() ? `Dirección: ${FORM.dir.trim()}` : "",
+    `Pago: ${FORM.pago || z.pagos[0]}${zona === "interior" ? " (por adelantado)" : ""}`,
+    FORM.factura ? `Factura: Sí · RUC/CI: ${FORM.ruc.replace(/\s/g, "")} · Razón social: ${FORM.razon.trim()}` : "Factura: No",
+    "", "¿Me confirman disponibilidad y horario de entrega?"].filter((l, i, a) => l !== "" || (a[i-1] !== "" && i > 0)).join("\n");
+  window.open(waLink(msg), "_blank", "noopener");
+});
+function abrirCarrito(){ cerrarFicha(); $("drawer").classList.add("on"); $("overlay").classList.add("on"); }
+function cerrarTodo(){ $("picker").classList.remove("on"); cerrarFicha(); $("drawer").classList.remove("on"); $("overlay").classList.remove("on"); }
+$("cartBtn").onclick = abrirCarrito; $("cartClose").onclick = cerrarTodo; $("overlay").onclick = cerrarTodo;
+document.addEventListener("keydown", e => { if(e.key === "Escape") cerrarTodo(); });
+
+/* =====================  PREGUNTAS FRECUENTES  ===================== */
+function pintarFAQ(lista){
+  $("faq").innerHTML = lista.map(f => `<details><summary>${esc(f.Pregunta)}</summary><div class="ans">${esc(f.Respuesta)}</div></details>`).join("");
+}
+async function cargarFAQ(){
+  pintarFAQ(FAQ_BASE);
+  if(!CONFIG.SHEET_ID || !CONFIG.FAQ_SHEET) return;
+  try{
+    const rows = await leerPestana(CONFIG.FAQ_SHEET);
+    // si la pestaña no existe, Google devuelve otra pestaña: solo se aceptan filas con Pregunta y Respuesta
+    const lista = rows.map(r => ({Pregunta: String(r.Pregunta || "").trim(), Respuesta: String(r.Respuesta || "").trim()})).filter(f => f.Pregunta && f.Respuesta);
+    if(lista.length) pintarFAQ(lista);
+  }catch(e){ /* se quedan las preguntas por defecto */ }
+}
+
+/* ---------- enlaces de WhatsApp y arranque ---------- */
+const waBase = waLink("Hola Nex Vital! Quiero hacer una consulta.");
+["heroWa","footWa","waFloat"].forEach(id => $(id).href = waBase);
+$("yr").textContent = new Date().getFullYear();
+/* cinta de anuncios: mensajes por defecto o de la pestaña "Anuncios" (columna Mensaje) */
+const ANUNCIOS = ["🚚 Envío gratis a todo Paraguay · por tiempo limitado", "💵 Pagás al recibir en Asunción y Central", "✨ Productos en tendencia para tu bienestar", "💬 Atención personalizada por WhatsApp"];
+function pintarCinta(msgs){
+  const una = msgs.map(m => `<span>${esc(m)}</span>`).join("");
+  $("cintaTrack").innerHTML = `<div>${una}</div><div aria-hidden="true">${una}</div>`;
+  $("cintaTrack").style.setProperty("--dur", Math.max(18, msgs.join(" ").length * 0.32) + "s");
+}
+async function cargarCinta(){
+  pintarCinta(ANUNCIOS);
+  if(!CONFIG.SHEET_ID) return;
+  try{
+    const rows = await leerPestana("Anuncios");
+    const msgs = rows.map(r => String(r.Mensaje || "").trim()).filter(Boolean);
+    if(msgs.length) pintarCinta(msgs);
+  }catch(e){}
+}
+/* portada: si no hay imagen, se muestra la portada de texto */
+function sinPortada(){ const b = $("banner"); if(b) b.classList.add("hidden"); $("hero").classList.remove("hidden"); }
+/* carruseles de beneficios y de "Cómo comprar": en celular pasan solos; se pausan si el usuario los toca o si no están en pantalla */
+function carrusel(idCaja, idPuntos, ms){
+  const box = $(idCaja), cont = $(idPuntos), dots = [...cont.children]; let i = 0, pausa = 0, visible = true;
+  const movil = () => getComputedStyle(cont).display !== "none";
+  const ir = n => { i = (n + dots.length) % dots.length; box.scrollTo({left: box.children[i].offsetLeft - box.children[0].offsetLeft, behavior: "smooth"}); };
+  box.addEventListener("scroll", () => { const n = Math.min(dots.length - 1, Math.round(box.scrollLeft / Math.max(1, box.clientWidth))); dots.forEach((d, j) => d.classList.toggle("on", j === n)); i = n; }, {passive: true});
+  ["touchstart","pointerdown"].forEach(ev => box.addEventListener(ev, () => pausa = Date.now() + 8000, {passive: true}));
+  dots.forEach((d, j) => d.onclick = () => { pausa = Date.now() + 8000; ir(j); });
+  if("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, {threshold: .5}).observe(box);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => { if(movil() && visible && Date.now() > pausa && !document.hidden) ir(i + 1); }, ms);
+}
+carrusel("perks", "perkDots", 3000);
+carrusel("steps", "stepDots", 4500);
+cargar();
+cargarFAQ();
+cargarCinta();
+</script>
+</body>
+</html>
