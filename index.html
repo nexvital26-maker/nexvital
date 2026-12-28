@@ -610,7 +610,7 @@ function normalizar(r, i){
   const precio = num(g("Precio","precio")), promoN = num(g("PrecioPromo","Promo","promo"));
   const stockTxt = g("Stock","stock"), stock = num(stockTxt);
   const nombre = g("Nombre","Producto","nombre");
-  const fotos = [g("Imagen","imagen","Foto"), g("Imagen2","Foto2"), g("Imagen3","Foto3"), g("Imagen4","Foto4")].map(fotoURL).filter(Boolean);
+  const fotos = [g("Imagen","imagen","Foto"), g("Imagen2","Foto2"), g("Imagen3","Foto3"), g("Imagen4","Foto4")].flatMap(x => x.split(/\s*[|,]\s*/)).map(fotoURL).filter(Boolean);
   const orden = num(g("Orden","orden"));
   const combo = num(g("PrecioCombo","PrecioPar","Combo"));
   const lista = t => String(t || "").split(/\r?\n|\s*\|\s*/).map(x => x.replace(/^[-•✓*\d.)\s]+/, "").trim()).filter(Boolean);
@@ -629,7 +629,9 @@ function normalizar(r, i){
     detalles: lista(g("Detalles","detalles")),
     incluye: lista(g("Incluye","QueIncluye","incluye")),
     preguntas: lista(g("PreguntasProducto","Preguntas")).map(t => { const m = t.match(/^(¿?[^?]+\?)\s*(.+)$/); return m ? {q: m[1].trim(), a: m[2].trim()} : null; }).filter(Boolean),
-    infoImgs: String(g("ImagenesInfo","Infografias")).split(/\r?\n|[|,]/).map(fotoURL).filter(Boolean),
+    infoImgs: String(g("ImagenesInfo","Infografias")).split(/\r?\n|[|,]/).map(x => {   // "uso: foto.jpg" va dentro de esa sección; sin prefijo, al final de la ficha
+      const m = x.trim().match(/^(beneficios|ideal|detalles|uso|incluye)\s*:\s*(.+)$/i);
+      return {sec: m ? m[1].toLowerCase() : "", src: fotoURL(m ? m[2] : x)}; }).filter(x => x.src),
     video: g("Video","video"),
     beneficios: lista(g("Beneficios","beneficios")),
     idealPara: lista(g("IdealPara","ParaQuien","Ideal para")),
@@ -660,6 +662,10 @@ const descuento = p => p.promo ? Math.round((1 - p.promo/p.precio)*100) : 0;
 const tieneCombo = p => p.combo > 0 && p.combo < final(p) * 2 && (!p.opciones.length || p.opciones.length >= 2);
 const ahorroCombo = p => tieneCombo(p) ? final(p) * 2 - p.combo : 0;
 const pctCombo = p => tieneCombo(p) ? Math.round((1 - p.combo / (p.precio * 2)) * 100) : 0;   // frente al precio original
+/* con opciones (lado, talle) el combo es "el par"; sin opciones son 2 unidades iguales */
+const esPar = p => p.opciones.length > 0;
+const nomCombo = p => esPar(p) ? "Combo par" : "Combo x2";
+const llevaCombo = p => esPar(p) ? "Llevá el par" : "Llevá 2";
 const textoCombo = p => p.comboTexto || (p.opciones.length ? `1 de cada ${p.opTitulo.toLowerCase()}` : "2 unidades");
 const opDisponibles = p => p.opciones.filter(o => o.stock === null || o.stock > 0);
 /* cantidad de combos armables: sin opciones, de a 2; con opciones, 2 opciones distintas por combo */
@@ -699,14 +705,14 @@ function cardHTML(p){
   if(agotado(p)) b.push(`<span class="badge out">Agotado</span>`);
   else{
     if(off) b.push(`<span class="badge">-${off}%</span>`);
-    if(tieneCombo(p)) b.push(`<span class="badge star">Combo par</span>`);
+    if(tieneCombo(p)) b.push(`<span class="badge star">${nomCombo(p)}</span>`);
     if(pocas(p)) b.push(`<span class="badge low">¡Últimas unidades!</span>`);
   }
   const btn = agotado(p) ? "Sin stock" : "Agregar al carrito";
   return `<article class="card" data-id="${esc(p.id)}">
     <div class="ph">${imgTag(p.fotos[0], p.nombre, true)}<div class="badges">${b.join("")}</div></div>
     <div class="info"><span class="cat">${esc(p.categoria)}</span><h3>${esc(p.nombre)}</h3>
-      <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}${tieneCombo(p) ? `<span class="combo-tag">Par: ${gs(p.combo)}</span>` : ""}</div>
+      <div class="price"><strong>${gs(final(p))}</strong>${p.promo ? `<s>${gs(p.precio)}</s>` : ""}${tieneCombo(p) ? `<span class="combo-tag">${esPar(p) ? "Par" : "x2"}: ${gs(p.combo)}</span>` : ""}</div>
       <span class="urg-mini">🚚 Envío gratis · por tiempo limitado</span>
       <button class="add" data-add="${esc(p.id)}" ${agotado(p)?"disabled":""}>${btn}</button></div>
   </article>`;
@@ -828,11 +834,11 @@ function ofertaHTML(p, tipo, sel){
   const precio = par ? p.combo : final(p);
   const tachado = par ? (p.promo ? p.precio * 2 : final(p) * 2) : (p.promo ? p.precio : 0);
   const pct = tachado ? Math.round((1 - precio / tachado) * 100) : 0;
-  const titulo = par ? "Llevá el par" : "Llevá 1";
+  const titulo = par ? llevaCombo(p) : "Llevá 1";
   const sub = par ? `${esc(textoCombo(p))} · Envío gratis` : "Envío gratis";
   return `<button class="oferta ${sel ? "on" : ""}" data-of="${tipo}" type="button">
     ${par ? `<span class="tag">Más conveniente</span>` : ""}
-    <span class="ofimg ${par ? "dos" : ""}">${foto}${par ? foto.replace("<img ", '<img class="espejo" ') : ""}</span>
+    <span class="ofimg ${par ? "dos" : ""}">${foto}${par ? (esPar(p) ? foto.replace("<img ", '<img class="espejo" ') : foto) : ""}</span>
     <span class="oftxt"><b>${titulo}</b>${pct > 0 ? ` <em>Ahorrá ${pct}%</em>` : ""}<small>${sub}</small></span>
     <span class="ofpre"><strong>${gs(precio)}</strong>${tachado > precio ? `<s>${gs(tachado)}</s>` : ""}</span>
   </button>`;
@@ -862,7 +868,8 @@ function abrirFicha(id, desdeLink){
   const detHTML = p.detalles.length ? sec("Características", `<div class="acc">${p.detalles.map(t => { const [ico, txt] = icoTxt(t); const k = txt.match(/^([^:]{2,60}):\s*(.+)$/);
       return k ? `<details><summary><i>${esc(ico)}</i>${esc(k[1])}</summary><p>${esc(k[2])}</p></details>` : `<details><summary><i>${esc(ico)}</i>${esc(txt)}</summary></details>`; }).join("")}</div>`) : "";
   const incHTML = p.incluye.length ? sec("📦 Qué incluye", lista(p.incluye)) : "";
-  const infoHTML = p.infoImgs.length ? `<div class="infoimgs">${p.infoImgs.map((f, i) => `<img loading="lazy" src="${esc(f)}" alt="${esc(p.nombre)} – información ${i+1}" onerror="this.remove()">`).join("")}</div>` : "";
+  let nInfo = 0;
+  const imgsDe = sec => { const l = p.infoImgs.filter(x => x.sec === sec); return l.length ? `<div class="infoimgs">${l.map(x => `<img loading="lazy" src="${esc(x.src)}" alt="${esc(p.nombre)} – información ${++nInfo}" onerror="this.remove()">`).join("")}</div>` : ""; };
   const pregHTML = p.preguntas.length ? `<div class="sec pq"><h4>Preguntas sobre este producto</h4><div class="faq">${p.preguntas.map(f => `<details><summary>${esc(f.q)}</summary><div class="ans">${esc(f.a)}</div></details>`).join("")}</div></div>` : "";
   /* galería: fotos + video (en 2.º lugar) */
   const media = fotos.map(f => ({t: "img", src: f}));
@@ -882,16 +889,16 @@ function abrirFicha(id, desdeLink){
         <p class="desc">${esc(p.descripcion || "Consultanos por WhatsApp para más detalles de este producto.")}</p>
         <div class="urg"><span>🚚 Envío gratis a todo Paraguay · por tiempo limitado</span></div>
         <div class="ofertas" id="mOfertas">${ofertaHTML(p, "1", OFERTA === "1")}${tieneCombo(p) ? ofertaHTML(p, "par", OFERTA === "par") : ""}</div>
-        ${tieneCombo(p) && !comboOK ? `<div class="stockline low">El par no está disponible por ahora: falta stock de un lado.</div>` : ""}
+        ${tieneCombo(p) && !comboOK ? `<div class="stockline low">${esPar(p) ? "El par no está disponible por ahora: falta stock de un lado." : "El combo x2 no está disponible por ahora."}</div>` : ""}
         <div id="mOptsWrap" class="${OFERTA === "1" ? "" : "hidden"}">${opsHTML}</div>
         <div class="stockline" id="mStock"></div>
         <button class="btn btn-pri" id="mAdd" ${ag?"disabled":""} style="justify-content:center;${ag?"opacity:.5;cursor:not-allowed":""}">${ag?"Sin stock por ahora":"Agregar al carrito"}</button>
         <div class="sellos"><span>✓ Compra segura: confirmás tu pedido por WhatsApp antes de pagar</span><span>✓ En Asunción y Central pagás al recibir</span></div>
-        ${benHTML}${idealHTML}${detHTML}${featsHTML}${usoHTML}${incHTML}
+        ${benHTML}${imgsDe("beneficios")}${idealHTML}${imgsDe("ideal")}${detHTML}${featsHTML}${imgsDe("detalles")}${usoHTML}${imgsDe("uso")}${incHTML}${imgsDe("incluye")}
       </div>
     </div>
     <div class="mlong">
-      ${infoHTML}
+      ${imgsDe("")}
       ${pregHTML}
       ${notaHTML}
       <div class="mbtns">
@@ -910,7 +917,7 @@ function abrirFicha(id, desdeLink){
   pintarStock();
   $("mClose").onclick = cerrarTodo;
   const pintarBarra = () => { if(!$("mBar")) return; const par = OFERTA === "par";
-    $("mBarLbl").textContent = par ? "Llevá el par" : (conOp && SEL ? `Llevá 1 · ${SEL}` : "Llevá 1"); $("mBarPre").textContent = gs(par ? p.combo : final(p)); };
+    $("mBarLbl").textContent = par ? llevaCombo(p) : (conOp && SEL ? `Llevá 1 · ${SEL}` : "Llevá 1"); $("mBarPre").textContent = gs(par ? p.combo : final(p)); };
   pintarBarra();
   if($("mBar")){
     $("mBarBtn").onclick = () => $("mAdd").click();
@@ -918,7 +925,7 @@ function abrirFicha(id, desdeLink){
       bar.classList.toggle("on", btn.getBoundingClientRect().bottom < $("modal").getBoundingClientRect().top + 10); };
   }
   $("mOfertas").onclick = e => { const b = e.target.closest("[data-of]"); if(!b) return;
-    if(b.dataset.of === "par" && !comboOK){ toast("El par no está disponible por ahora."); return; }
+    if(b.dataset.of === "par" && !comboOK){ toast(`${esPar(p) ? "El par" : "El combo x2"} no está disponible por ahora.`); return; }
     OFERTA = b.dataset.of; $("mOfertas").querySelectorAll(".oferta").forEach(x => x.classList.toggle("on", x === b));
     $("mOptsWrap").classList.toggle("hidden", OFERTA !== "1"); pintarStock(); pintarBarra(); };
   if(conOp) $("mOpts").onclick = e => { const b = e.target.closest("[data-op]"); if(!b || b.disabled) return; SEL = b.dataset.op;
@@ -1012,7 +1019,7 @@ function agregarCombo(p){
     if(ok.includes(false)){ toast("Ya tenés en el carrito todas las unidades disponibles de un lado."); return; }
     d.forEach(o => sumar(p.id, 1, o.nombre));
   } else if(!sumar(p.id, 2, "")) return;
-  guardar(); renderCart(); abrirCarrito(); toast(`¡Combo par agregado! Ahorrás ${gs(ahorroCombo(p))}`);
+  guardar(); renderCart(); abrirCarrito(); toast(`¡${nomCombo(p)} agregado! Ahorrás ${gs(ahorroCombo(p))}`);
 }
 function cambiar(id, op, d){
   const ci = enCarrito(id, op), p = find(id); if(!ci || !p) return;
@@ -1045,7 +1052,7 @@ function sugerenciaCombo(info){
     if(!tieneCombo(p) || agotado(p)) continue;
     const qs = Object.values(cant), tot = qs.reduce((s, n) => s + n, 0);
     if(combosEn(p, qs) * 2 === tot) continue;               // ya está todo en pares
-    if(!p.opciones.length) return {p, op: "", txt: `Sumá 1 más y llevá el par por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
+    if(!p.opciones.length) return {p, op: "", txt: `Sumá 1 más y llevá los 2 por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
     const falta = opDisponibles(p).filter(o => tope(p, o.nombre) > (cant[o.nombre] || 0))
       .sort((a, b) => (cant[a.nombre] || 0) - (cant[b.nombre] || 0))[0];
     if(falta && (cant[falta.nombre] || 0) < Math.max(...qs)) return {p, op: falta.nombre, txt: `Sumá ${p.opTitulo.toLowerCase()} ${falta.nombre.toLowerCase()} y llevá el par por ${gs(p.combo)} (ahorrás ${gs(ahorroCombo(p))})`};
@@ -1084,7 +1091,7 @@ function renderCart(){
   const ciudades = FORM.depto ? DEPTOS[FORM.depto] : [];
   foot.innerHTML = `
     <div class="tot" style="margin-top:2px"><span>Productos</span><span>${gs(info.bruto)}</span></div>
-    ${info.combos.map(c => `<div class="tot save"><span>Combo par${c.k > 1 ? " x" + c.k : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
+    ${info.combos.map(c => `<div class="tot save"><span>${nomCombo(c.p)}${c.k > 1 ? " (" + c.k + " combos)" : ""}</span><span>−${gs(c.k * ahorroCombo(c.p))}</span></div>`).join("")}
     <div class="tot save"><span>Envío <small class="tl">por tiempo limitado</small></span><span id="envioTxt">Gratis</span></div>
     <div class="tot big"><span>Total</span><span>${gs(info.total)}</span></div>
     <h4 class="fhead">Tus datos para el envío</h4>
@@ -1133,7 +1140,7 @@ $("cartFoot").addEventListener("click", e => {
   if(faltan.length){ toast("Completá " + faltan.join(", ") + "."); const p = $("cartFoot").querySelector(".err"); if(p) p.focus(); return; }
   const zona = zonaDe(FORM.depto), z = ZONAS[zona], info = calcular();
   const lineas = CART.map(ci => { const p = find(ci.id); return p ? `• ${ci.cantidad} x ${p.nombre}${ci.op ? ` (${p.opTitulo}: ${ci.op})` : ""} — ${gs(final(p) * ci.cantidad)}` : ""; }).filter(Boolean);
-  const combos = info.combos.map(c => `Combo par${c.k > 1 ? " x" + c.k : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
+  const combos = info.combos.map(c => `${nomCombo(c.p)}${c.k > 1 ? " · " + c.k + " combos" : ""} (${c.p.nombre}): −${gs(c.k * ahorroCombo(c.p))}`);
   const ciudad = FORM.depto === "Asunción" ? "Asunción" : `${FORM.ciudad} (${FORM.depto})`;
   const msg = [`Hola ${CONFIG.NEGOCIO}! Quiero hacer este pedido:`, "", ...lineas, ...(combos.length ? ["", ...combos] : []), "",
     `*Total: ${gs(info.total)}* · Envío gratis`, "",
